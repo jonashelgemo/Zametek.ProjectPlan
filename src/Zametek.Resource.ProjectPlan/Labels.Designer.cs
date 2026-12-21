@@ -2742,5 +2742,122 @@ namespace Zametek.Resource.ProjectPlan {
                 return ResourceManager.GetString("Label_NonWorkingDaysNamed", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add {0}.
+        /// </summary>
+        public static string Label_AddNamed {
+            get {
+                return ResourceManager.GetString("Label_AddNamed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Insert {0} above.
+        /// </summary>
+        public static string Label_InsertNamed {
+            get {
+                return ResourceManager.GetString("Label_InsertNamed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete selected {0}.
+        /// </summary>
+        public static string Label_DeleteSelected {
+            get {
+                return ResourceManager.GetString("Label_DeleteSelected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit selected {0}….
+        /// </summary>
+        public static string Label_EditSelected {
+            get {
+                return ResourceManager.GetString("Label_EditSelected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Duplicate {0}.
+        /// </summary>
+        public static string Label_DuplicateNamed {
+            get {
+                return ResourceManager.GetString("Label_DuplicateNamed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to activity.
+        /// </summary>
+        public static string Label_ItemActivity {
+            get {
+                return ResourceManager.GetString("Label_ItemActivity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to activities.
+        /// </summary>
+        public static string Label_ItemsActivities {
+            get {
+                return ResourceManager.GetString("Label_ItemsActivities", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to resource.
+        /// </summary>
+        public static string Label_ItemResource {
+            get {
+                return ResourceManager.GetString("Label_ItemResource", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to resources.
+        /// </summary>
+        public static string Label_ItemsResources {
+            get {
+                return ResourceManager.GetString("Label_ItemsResources", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to work stream.
+        /// </summary>
+        public static string Label_ItemWorkStream {
+            get {
+                return ResourceManager.GetString("Label_ItemWorkStream", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to work streams.
+        /// </summary>
+        public static string Label_ItemsWorkStreams {
+            get {
+                return ResourceManager.GetString("Label_ItemsWorkStreams", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to holiday.
+        /// </summary>
+        public static string Label_ItemHoliday {
+            get {
+                return ResourceManager.GetString("Label_ItemHoliday", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to holidays.
+        /// </summary>
+        public static string Label_ItemsHolidays {
+            get {
+                return ResourceManager.GetString("Label_ItemsHolidays", resourceCulture);
+            }
+        }
     }
 }

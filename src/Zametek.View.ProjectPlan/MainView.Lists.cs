@@ -1,0 +1,322 @@
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Layout;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Globalization;
+using System.Linq;
+using System.Windows.Input;
+using Zametek.Contract.ProjectPlan;
+using Labels = Zametek.Resource.ProjectPlan.Labels;
+
+namespace Zametek.View.ProjectPlan
+{
+    // The lists of the application (activities, resources, work streams and holidays) work in one way: the page shows
+    // an Add button, Cmd+Enter adds a row and puts the cursor in its name, Cmd+Backspace deletes the selected rows and
+    // Cmd+I opens the dialog for them.
+    public partial class MainView
+    {
+        private sealed record PageList(
+            string One,
+            string Many,
+            ICommand Add,
+            ICommand Delete,
+            ICommand Edit,
+            ICommand Duplicate,
+            ICommand? Insert,
+            Func<object, int> IdOf);
+
+        private const int c_AddWaitTicks = 60;
+        private static readonly TimeSpan s_AddWaitTick = TimeSpan.FromMilliseconds(50);
+
+        private static PageList? ListOf(object? content) => content switch
+        {
+            IActivitiesManagerViewModel x => new PageList(
+                Labels.Label_ItemActivity, Labels.Label_ItemsActivities,
+                x.AddManagedActivityCommand, x.RemoveManagedActivitiesCommand, x.EditManagedActivitiesCommand,
+                x.DuplicateManagedActivityCommand, x.InsertManagedActivityCommand,
+                item => ((IManagedActivityViewModel)item).Id),
+            IResourceSettingsManagerViewModel x => new PageList(
+                Labels.Label_ItemResource, Labels.Label_ItemsResources,
+                x.AddManagedResourceCommand, x.RemoveManagedResourcesCommand, x.EditManagedResourcesCommand,
+                x.DuplicateManagedResourceCommand, null,
+                item => ((IManagedResourceViewModel)item).Id),
+            IWorkStreamSettingsManagerViewModel x => new PageList(
+                Labels.Label_ItemWorkStream, Labels.Label_ItemsWorkStreams,
+                x.AddManagedWorkStreamCommand, x.RemoveManagedWorkStreamsCommand, x.EditManagedWorkStreamsCommand,
+                x.DuplicateManagedWorkStreamCommand, null,
+                item => ((IManagedWorkStreamViewModel)item).Id),
+            IHolidaySettingsManagerViewModel x => new PageList(
+                Labels.Label_ItemHoliday, Labels.Label_ItemsHolidays,
+                x.AddManagedHolidayCommand, x.RemoveManagedHolidaysCommand, x.EditManagedHolidayCommand,
+                x.DuplicateManagedHolidayCommand, null,
+                item => ((IManagedHolidayViewModel)item).Id),
+            _ => null,
+        };
+
+        private PageList? CurrentList() => ListOf(m_ViewModel?.Workspaces.SelectedWorkspace.SelectedPage.Content);
+
+        private bool IsTypingOutsideGrid() =>
+            TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is TextBox box
+            && box.FindAncestorOfType<DataGrid>() is null;
+
+        private DataGrid? CurrentGrid() =>
+            this.GetVisualDescendants().OfType<WorkspacePageView>().FirstOrDefault(x => x.IsEffectivelyVisible)?
+                .GetVisualDescendants().OfType<DataGrid>().FirstOrDefault(x => x.IsEffectivelyVisible);
+
+        // Runs a command that adds a row to the list of the page. Then it selects the new row and starts the edit of
+        // its name, so that the next key the user types names it.
+        private void AddRow(ICommand add)
+        {
+            PageList? list = CurrentList();
+            DataGrid? grid = CurrentGrid();
+            if (list is null || !add.CanExecute(null))
+            {
+                return;
+            }
+            grid?.CommitEdit(DataGridEditingUnit.Row, exitEditingMode: true);
+            HashSet<int> before = [.. Rows(grid).Select(list.IdOf)];
+            add.Execute(null);
+            if (grid is null)
+            {
+                return;
+            }
+
+            // The command does its work on the task pool, so the row arrives later.
+            int ticks = 0;
+            var timer = new DispatcherTimer { Interval = s_AddWaitTick };
+            timer.Tick += (_, _) =>
+            {
+                object? added = Rows(grid).Where(x => !before.Contains(list.IdOf(x))).MaxBy(list.IdOf);
+                if (added is null && ++ticks < c_AddWaitTicks)
+                {
+                    return;
+                }
+                timer.Stop();
+                if (added is not null)
+                {
+                    EditName(grid, added);
+                }
+            };
+            timer.Start();
+        }
+
+        private static IEnumerable<object> Rows(DataGrid? grid) =>
+            grid?.ItemsSource?.Cast<object>() ?? [];
+
+        private static void EditName(DataGrid grid, object row)
+        {
+            DataGridColumn? name = grid.Columns.FirstOrDefault(x => Equals(x.Tag, @"Name"));
+            grid.SelectedItem = row;
+            if (name is not null)
+            {
+                grid.CurrentColumn = name;
+            }
+
+            // After the grid has taken the new row into its layout: before, it cannot scroll to the row, and a row
+            // that is not on the screen cannot start an edit.
+            Dispatcher.UIThread.Post(() =>
+            {
+                grid.ScrollIntoView(row, name);
+                grid.Focus();
+                if (name is null)
+                {
+                    return;
+                }
+                Dispatcher.UIThread.Post(() =>
+                {
+                    void Prepare(object? sender, DataGridPreparingCellForEditEventArgs args)
+                    {
+                        grid.PreparingCellForEdit -= Prepare;
+                        if ((args.EditingElement as TextBox ?? args.EditingElement.GetVisualDescendants().OfType<TextBox>().FirstOrDefault()) is TextBox box)
+                        {
+                            Dispatcher.UIThread.Post(() =>
+                            {
+                                box.Focus();
+                                box.SelectAll();
+                            }, DispatcherPriority.Input);
+                        }
+                    }
+                    grid.PreparingCellForEdit += Prepare;
+                    if (!grid.BeginEdit())
+                    {
+                        grid.PreparingCellForEdit -= Prepare;
+                    }
+                }, DispatcherPriority.Background);
+            }, DispatcherPriority.Loaded);
+        }
+
+        // The actions of the lists for the palette: Add for each list, which also goes to its page, and the actions on
+        // the selection for the list of the page that shows.
+        private IEnumerable<QuickPickItem> ListItems()
+        {
+            if (m_ViewModel is null)
+            {
+                yield break;
+            }
+            IWorkspacesViewModel workspaces = m_ViewModel.Workspaces;
+            KeyModifiers command = CommandModifier;
+            PageList? current = CurrentList();
+
+            if (current is not null)
+            {
+                yield return Item(Labels.Label_AddNamed, current.One, FormatGesture(Key.Enter, command), () => AddRow(current.Add));
+                if (current.Insert is ICommand insert)
+                {
+                    yield return Item(Labels.Label_InsertNamed, current.One, FormatGesture(Key.Enter, command | KeyModifiers.Shift), () => AddRow(insert));
+                }
+                if (current.Edit.CanExecute(null))
+                {
+                    yield return Item(Labels.Label_EditSelected, current.Many, FormatGesture(Key.I, command), () => Execute(current.Edit, null));
+                }
+                if (current.Duplicate.CanExecute(null))
+                {
+                    yield return Item(Labels.Label_DuplicateNamed, current.One, string.Empty, () => AddRow(current.Duplicate));
+                }
+                if (current.Delete.CanExecute(null))
+                {
+                    yield return Item(Labels.Label_DeleteSelected, current.Many, FormatGesture(OperatingSystem.IsMacOS() ? Key.Back : Key.Delete, command), () => Execute(current.Delete, null));
+                }
+            }
+
+            foreach (IWorkspaceViewModel workspace in workspaces.Workspaces)
+            {
+                foreach (IWorkspacePageViewModel page in workspace.Pages)
+                {
+                    if (ListOf(page.Content) is PageList list && list.Add != current?.Add)
+                    {
+                        yield return Item(Labels.Label_AddNamed, list.One, $@"{workspace.Title} › {page.Title}", () =>
+                        {
+                            GoTo(workspace, page);
+                            // After the page shows, so that its grid can take the new row.
+                            Dispatcher.UIThread.Post(() => AddRow(list.Add), DispatcherPriority.Loaded);
+                        });
+                    }
+                }
+            }
+
+            static QuickPickItem Item(string format, string noun, string detail, Action run) =>
+                new(string.Format(CultureInfo.CurrentCulture, format, noun), detail, _ => run());
+        }
+
+        // The Add button of the page header names the list of the page, and shows its key.
+        private void UpdateAddButton()
+        {
+            PageList? list = CurrentList();
+            AddButton.IsVisible = list is not null;
+            if (list is null)
+            {
+                return;
+            }
+            AddButton.Content = new StackPanel
+            {
+                Orientation = Orientation.Horizontal,
+                Spacing = 8,
+                Children =
+                {
+                    new TextBlock { Text = $@"+ {string.Format(CultureInfo.CurrentCulture, Labels.Label_AddNamed, list.One)}" },
+                    new TextBlock { Text = FormatGesture(Key.Enter, CommandModifier), Opacity = 0.7 },
+                },
+            };
+        }
+
+        private void AddButton_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        {
+            if (CurrentList() is PageList list)
+            {
+                AddRow(list.Add);
+            }
+        }
+
+        // The change of the finish, the duration and the cost from the previous compilation, next to their values in
+        // the summary: each edit shows at once what it did to the plan. A new project starts again from nothing.
+        private int? m_LastDuration;
+        private double? m_LastCost;
+        private INotifyPropertyChanged? m_WatchedMetrics;
+
+        private void WatchMetrics(IMainViewModel main)
+        {
+            if (m_WatchedMetrics is not null)
+            {
+                m_WatchedMetrics.PropertyChanged -= Metrics_PropertyChanged;
+            }
+            m_WatchedMetrics = main.Workspaces.Metrics as INotifyPropertyChanged;
+            if (m_WatchedMetrics is not null)
+            {
+                m_WatchedMetrics.PropertyChanged += Metrics_PropertyChanged;
+            }
+            m_LastDuration = main.Workspaces.Metrics.NetworkDuration;
+            m_LastCost = main.Workspaces.Metrics.TotalCost;
+        }
+
+        private void ForgetMetricChanges()
+        {
+            if (m_ViewModel is not null)
+            {
+                m_LastDuration = m_ViewModel.Workspaces.Metrics.NetworkDuration;
+                m_LastCost = m_ViewModel.Workspaces.Metrics.TotalCost;
+            }
+            Dispatcher.UIThread.Post(() =>
+            {
+                DurationChange.Text = string.Empty;
+                CostChange.Text = string.Empty;
+            });
+        }
+
+        private void Metrics_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (m_ViewModel is null)
+            {
+                return;
+            }
+            IMetricManagerViewModel metrics = m_ViewModel.Workspaces.Metrics;
+            if (e.PropertyName == nameof(IMetricManagerViewModel.NetworkDuration))
+            {
+                int? now = metrics.NetworkDuration;
+                string text = ChangeText(m_LastDuration, now, @"N0");
+                m_LastDuration = now ?? m_LastDuration;
+                if (now is not null)
+                {
+                    Dispatcher.UIThread.Post(() => ShowChange(DurationChange, text));
+                }
+            }
+            else if (e.PropertyName == nameof(IMetricManagerViewModel.TotalCost))
+            {
+                double? now = metrics.TotalCost;
+                string text = ChangeText(m_LastCost, now, @"N0");
+                m_LastCost = now ?? m_LastCost;
+                if (now is not null)
+                {
+                    Dispatcher.UIThread.Post(() => ShowChange(CostChange, text));
+                }
+            }
+        }
+
+        private static string ChangeText(double? before, double? now, string format)
+        {
+            if (before is not double b || now is not double n)
+            {
+                return string.Empty;
+            }
+            double change = n - b;
+            string number = Math.Abs(change).ToString(format, CultureInfo.CurrentCulture);
+            return number == 0.ToString(format, CultureInfo.CurrentCulture) ? string.Empty : change > 0 ? $@"▲{number}" : $@"▼{number}";
+        }
+
+        private static void ShowChange(TextBlock block, string text)
+        {
+            // A compilation that gives the same value again keeps the change of the edit that made it.
+            if (text.Length == 0)
+            {
+                return;
+            }
+            block.Text = text;
+            // Longer and dearer is worse.
+            block.Classes.Set(@"worse", text.StartsWith('▲'));
+            block.Classes.Set(@"better", text.StartsWith('▼'));
+        }
+    }
+}

@@ -5,6 +5,7 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
 using System.Text;
@@ -29,6 +30,7 @@ namespace Zametek.View.ProjectPlan
             Func<bool>? IsAvailable = null);
 
         private List<AppCommand> m_Commands = [];
+        private bool m_IsListWatchSetUp;
 
         private static KeyModifiers CommandModifier =>
             OperatingSystem.IsMacOS() ? KeyModifiers.Meta : KeyModifiers.Control;
@@ -42,7 +44,31 @@ namespace Zametek.View.ProjectPlan
             AddHandler(KeyDownEvent, MainView_KeyDown, RoutingStrategies.Tunnel);
             WorkspaceList.KeyDown -= WorkspaceList_KeyDown;
             WorkspaceList.KeyDown += WorkspaceList_KeyDown;
+            UpdateAddButton();
+            if (m_IsListWatchSetUp)
+            {
+                return;
+            }
+            m_IsListWatchSetUp = true;
+            WorkspaceList.SelectionChanged += (_, _) => UpdateAddButton();
+            PageTabs.SelectionChanged += (_, _) => UpdateAddButton();
+            WatchMetrics(main);
+            if (main is INotifyPropertyChanged notifying)
+            {
+                string project = ProjectOf(main);
+                notifying.PropertyChanged += (_, e) =>
+                {
+                    if (e.PropertyName == nameof(IMainViewModel.ProjectTitle) && ProjectOf(main) != project)
+                    {
+                        project = ProjectOf(main);
+                        ForgetMetricChanges();
+                    }
+                };
+            }
         }
+
+        // The title without the mark of unsaved edits: another project, or another scenario, starts the changes again.
+        private static string ProjectOf(IMainViewModel main) => main.ProjectTitle.TrimEnd('*', ' ');
 
         private List<AppCommand> BuildCommands(IMainViewModel main)
         {
@@ -92,19 +118,22 @@ namespace Zametek.View.ProjectPlan
             Add(Menus.Menu_AutoCompile, main.ToggleAutoCompileCommand);
             Add(Menus.Menu_TransitiveReduction, main.TransitiveReductionCommand);
 
-            // The activities, where the grid of the activities shows.
+            // The lists. The keys work on the list of the page that shows, and Cmd+Enter also works while a cell of
+            // it is being edited: it ends that edit, so that the next row follows at once.
+            Func<bool> canAdd = () => CurrentList() is not null && !IsTypingOutsideGrid();
+            Func<bool> canChange = () => CurrentList() is not null && !IsTyping();
+            commands.Add(new AppCommand(string.Empty, () => AddRow(CurrentList()!.Add), Key.Enter, command, canAdd));
+            commands.Add(new AppCommand(string.Empty, () => AddRow(CurrentList()!.Insert!), Key.Enter, commandShift, () => CurrentList()?.Insert is not null && canAdd()));
+            commands.Add(new AppCommand(string.Empty, () => Execute(CurrentList()!.Delete, null), isMac ? Key.Back : Key.Delete, command, canChange));
+            commands.Add(new AppCommand(string.Empty, () => Execute(CurrentList()!.Edit, null), Key.I, command, canChange));
+
             if (Activities(workspaces) is IActivitiesManagerViewModel activities)
             {
-                Func<bool> inGrid = () => IsActivitiesPage(workspaces) && !IsTyping();
+                Func<bool> onActivities = () => IsActivitiesPage(workspaces);
                 commands.Add(new AppCommand(Labels.Label_EditDependencies, () => OpenDependencyPicker(workspaces, activities), Key.E, command));
-                commands.Add(new AppCommand(Menus.Menu_AddManagedActivity, () => Execute(activities.AddManagedActivityCommand, null), Key.Enter, command, inGrid));
-                commands.Add(new AppCommand(Menus.Menu_DeleteManagedActivities, () => Execute(activities.RemoveManagedActivitiesCommand, null), isMac ? Key.Back : Key.Delete, command, inGrid));
-                Add(Menus.Menu_InsertManagedActivity, activities.InsertManagedActivityCommand);
-                Add(Menus.Menu_AddMilestone, activities.AddMilestoneCommand);
-                Add(Menus.Menu_EditManagedActivities, activities.EditManagedActivitiesCommand);
-                Add(Menus.Menu_DuplicateManagedActivity, activities.DuplicateManagedActivityCommand);
-                Add(Menus.Menu_RenumberActivities, activities.RenumberActivitiesCommand);
-                Add(Menus.Menu_ResetEstimates, activities.ResetEstimatesCommand);
+                commands.Add(new AppCommand(Menus.Menu_AddMilestone, () => AddRow(activities.AddMilestoneCommand), IsAvailable: onActivities));
+                commands.Add(new AppCommand(Menus.Menu_RenumberActivities, () => Execute(activities.RenumberActivitiesCommand, null), IsAvailable: onActivities));
+                commands.Add(new AppCommand(Menus.Menu_ResetEstimates, () => Execute(activities.ResetEstimatesCommand, null), IsAvailable: onActivities));
             }
 
             // The view.
@@ -226,6 +255,7 @@ namespace Zametek.View.ProjectPlan
         {
             List<QuickPickItem> items =
             [
+                .. ListItems(),
                 .. m_Commands
                     .Where(x => !string.IsNullOrEmpty(x.Title) && (x.IsAvailable?.Invoke() ?? true))
                     .GroupBy(x => x.Title)

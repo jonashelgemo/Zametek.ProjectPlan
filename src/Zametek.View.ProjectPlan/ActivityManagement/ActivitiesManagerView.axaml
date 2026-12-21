@@ -256,7 +256,7 @@
 				
 				
 				
-				<DataGridTemplateColumn CanUserResize="True"
+				<DataGridTemplateColumn Tag="Name" CanUserResize="True"
 										CanUserReorder="True"
 										CanUserSort="True"
 										CustomSortComparer="{StaticResource nameSortComparer}"

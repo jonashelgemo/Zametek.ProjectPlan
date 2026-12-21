@@ -680,5 +680,14 @@ namespace Zametek.Resource.ProjectPlan {
                 return ResourceManager.GetString("ToolTip_StatusErrors", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The change from the previous compilation.
+        /// </summary>
+        public static string ToolTip_SummaryChange {
+            get {
+                return ResourceManager.GetString("ToolTip_SummaryChange", resourceCulture);
+            }
+        }
     }
 }

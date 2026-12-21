@@ -324,4 +324,7 @@
   <data name="ToolTip_StatusErrors" xml:space="preserve">
     <value>The plan has errors. Click to see them.</value>
   </data>
+  <data name="ToolTip_SummaryChange" xml:space="preserve">
+    <value>The change from the previous compilation</value>
+  </data>
 </root>

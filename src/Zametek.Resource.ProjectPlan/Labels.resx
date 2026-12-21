@@ -1011,4 +1011,43 @@
   <data name="Label_NonWorkingDaysNamed" xml:space="preserve">
     <value>Non-working days: {0}</value>
   </data>
+  <data name="Label_AddNamed" xml:space="preserve">
+    <value>Add {0}</value>
+  </data>
+  <data name="Label_InsertNamed" xml:space="preserve">
+    <value>Insert {0} above</value>
+  </data>
+  <data name="Label_DeleteSelected" xml:space="preserve">
+    <value>Delete selected {0}</value>
+  </data>
+  <data name="Label_EditSelected" xml:space="preserve">
+    <value>Edit selected {0}…</value>
+  </data>
+  <data name="Label_DuplicateNamed" xml:space="preserve">
+    <value>Duplicate {0}</value>
+  </data>
+  <data name="Label_ItemActivity" xml:space="preserve">
+    <value>activity</value>
+  </data>
+  <data name="Label_ItemsActivities" xml:space="preserve">
+    <value>activities</value>
+  </data>
+  <data name="Label_ItemResource" xml:space="preserve">
+    <value>resource</value>
+  </data>
+  <data name="Label_ItemsResources" xml:space="preserve">
+    <value>resources</value>
+  </data>
+  <data name="Label_ItemWorkStream" xml:space="preserve">
+    <value>work stream</value>
+  </data>
+  <data name="Label_ItemsWorkStreams" xml:space="preserve">
+    <value>work streams</value>
+  </data>
+  <data name="Label_ItemHoliday" xml:space="preserve">
+    <value>holiday</value>
+  </data>
+  <data name="Label_ItemsHolidays" xml:space="preserve">
+    <value>holidays</value>
+  </data>
 </root>

@@ -47,6 +47,18 @@
 			<Setter Property="FontWeight" Value="SemiBold" />
 			<Setter Property="VerticalAlignment" Value="Center" />
 		</Style>
+		<!-- The change of a value from the previous compilation: longer and dearer is worse. -->
+		<Style Selector="TextBlock.change">
+			<Setter Property="VerticalAlignment" Value="Center" />
+			<Setter Property="Margin" Value="5,0,0,0" />
+			<Setter Property="FontSize" Value="11" />
+		</Style>
+		<Style Selector="TextBlock.change.worse">
+			<Setter Property="Foreground" Value="{DynamicResource SemiColorDanger}" />
+		</Style>
+		<Style Selector="TextBlock.change.better">
+			<Setter Property="Foreground" Value="{DynamicResource SemiColorSuccess}" />
+		</Style>
 		<Style Selector="Button.status">
 			<Setter Property="Padding" Value="10,3" />
 			<Setter Property="CornerRadius" Value="12" />
@@ -404,6 +416,9 @@
 										   Text="{x:Static resources:Labels.Label_SummaryDuration}" />
 								<TextBlock Classes="summaryValue"
 										   Text="{Binding Path=Workspaces.Metrics.NetworkDuration, Mode=OneWay, StringFormat={}{0:N0}}" />
+								<TextBlock Name="DurationChange"
+										   Classes="change"
+										   ToolTip.Tip="{x:Static resources:ToolTips.ToolTip_SummaryChange}" />
 							</StackPanel>
 							<StackPanel Orientation="Horizontal"
 										IsVisible="{Binding Path=!Workspaces.Metrics.HideCost, Mode=OneWay}">
@@ -411,6 +426,9 @@
 										   Text="{x:Static resources:Labels.Label_SummaryCost}" />
 								<TextBlock Classes="summaryValue"
 										   Text="{Binding Path=Workspaces.Metrics.TotalCost, Mode=OneWay, StringFormat={}{0:N0}}" />
+								<TextBlock Name="CostChange"
+										   Classes="change"
+										   ToolTip.Tip="{x:Static resources:ToolTips.ToolTip_SummaryChange}" />
 							</StackPanel>
 							<StackPanel Orientation="Horizontal">
 								<TextBlock Classes="summaryName"
@@ -457,17 +475,28 @@
 				</Border>
 
 				<!-- The pages of the workspace, when it has more than one. Ctrl+Tab and Ctrl+Shift+Tab move between them. -->
-				<TabStrip DockPanel.Dock="Top"
-						  Margin="12,4,12,0"
-						  IsVisible="{Binding Path=Workspaces.SelectedWorkspace.HasManyPages, Mode=OneWay}"
-						  ItemsSource="{Binding Path=Workspaces.SelectedWorkspace.Pages, Mode=OneWay}"
-						  SelectedItem="{Binding Path=Workspaces.SelectedWorkspace.SelectedPage, Mode=TwoWay}">
-					<TabStrip.ItemTemplate>
-						<DataTemplate x:DataType="contract:IWorkspacePageViewModel">
-							<TextBlock Text="{Binding Path=Title, Mode=OneWay}" />
-						</DataTemplate>
-					</TabStrip.ItemTemplate>
-				</TabStrip>
+				<DockPanel DockPanel.Dock="Top"
+						   Margin="12,4,12,0">
+					<!-- Adds a row to the list of the page (see MainView.Lists.cs). -->
+					<Button Name="AddButton"
+							DockPanel.Dock="Right"
+							VerticalAlignment="Center"
+							Margin="8,0,0,4"
+							Classes="Primary Small"
+							Theme="{DynamicResource SolidButton}"
+							IsVisible="False"
+							Click="AddButton_Click" />
+					<TabStrip Name="PageTabs"
+							  IsVisible="{Binding Path=Workspaces.SelectedWorkspace.HasManyPages, Mode=OneWay}"
+							  ItemsSource="{Binding Path=Workspaces.SelectedWorkspace.Pages, Mode=OneWay}"
+							  SelectedItem="{Binding Path=Workspaces.SelectedWorkspace.SelectedPage, Mode=TwoWay}">
+						<TabStrip.ItemTemplate>
+							<DataTemplate x:DataType="contract:IWorkspacePageViewModel">
+								<TextBlock Text="{Binding Path=Title, Mode=OneWay}" />
+							</DataTemplate>
+						</TabStrip.ItemTemplate>
+					</TabStrip>
+				</DockPanel>
 
 				<!-- Every workspace, of which only the selected one shows (see WorkspaceView). -->
 				<ItemsControl Margin="8,6,8,8"
