@@ -163,6 +163,12 @@ namespace Zametek.ViewModel.ProjectPlan
                     func = jString => Converter.Upgrade(
                         JsonConvert.DeserializeObject<Data.ProjectPlan.v0_6_2.ProjectModel>(jString, s_ReadSettings)
                         ?? new Data.ProjectPlan.v0_6_2.ProjectModel());
+                })
+                .Case(Versions.v0_6_3, x =>
+                {
+                    func = jString => Converter.Upgrade(
+                        JsonConvert.DeserializeObject<Data.ProjectPlan.v0_6_3.ProjectModel>(jString, s_ReadSettings)
+                        ?? new Data.ProjectPlan.v0_6_3.ProjectModel());
                 });
 
             return await Task.Run(() => func(jsonString));

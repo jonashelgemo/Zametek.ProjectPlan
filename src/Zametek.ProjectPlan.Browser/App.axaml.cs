@@ -90,6 +90,7 @@ namespace Zametek.ProjectPlan.Browser
                     // A browser tab is closed by the browser, not by the page inside it, so File | Exit
                     // is hidden rather than left to do nothing.
                     CanExit = false,
+                    CanHostAgents = false,
                 };
 
                 // The shell is the root of the visual tree here, so it is what popups hang from - the

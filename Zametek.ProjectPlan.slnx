@@ -33,6 +33,9 @@
     <Project Path="src/Zametek.Graphs.Avalonia/Zametek.Graphs.Avalonia.csproj">
       <Platform Solution="*|ARM64" Project="ARM64" />
     </Project>
+    <Project Path="src/Zametek.Mcp.ProjectPlan/Zametek.Mcp.ProjectPlan.csproj">
+      <Platform Solution="*|ARM64" Project="ARM64" />
+    </Project>
     <Project Path="src/Zametek.ProjectPlan.CommandLine/Zametek.ProjectPlan.CommandLine.csproj">
       <Platform Solution="*|ARM64" Project="ARM64" />
       <Platform Solution="*|x64" Project="x64" />
@@ -70,6 +73,9 @@
       <Platform Solution="*|x86" Project="x86" />
     </Project>
     <Project Path="test/Zametek.Graphs.Avalonia.Tests/Zametek.Graphs.Avalonia.Tests.csproj">
+      <Platform Solution="*|ARM64" Project="ARM64" />
+    </Project>
+    <Project Path="test/Zametek.Mcp.ProjectPlan.Tests/Zametek.Mcp.ProjectPlan.Tests.csproj">
       <Platform Solution="*|ARM64" Project="ARM64" />
     </Project>
     <Project Path="test/Zametek.ProjectPlan.CommandLine.Tests/Zametek.ProjectPlan.CommandLine.Tests.csproj">

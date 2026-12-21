@@ -293,3 +293,8 @@ __pycache__/
 
 # A local link to the source of Zametek.Maths.Graphs (see Directory.Build.targets)
 Zametek.Maths.Graphs.local.targets
+
+# devenv
+.devenv*
+devenv.local.nix
+.direnv

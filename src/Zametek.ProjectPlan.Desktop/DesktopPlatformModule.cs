@@ -1,6 +1,8 @@
 using Autofac;
+using Microsoft.Extensions.Logging;
 using System;
 using Zametek.Contract.ProjectPlan;
+using Zametek.Mcp.ProjectPlan;
 using Zametek.View.ProjectPlan;
 using Zametek.ViewModel.ProjectPlan;
 
@@ -10,7 +12,8 @@ namespace Zametek.ProjectPlan.Desktop
     /// The three services <see cref="Shell.ProjectPlan.CompositionRoot"/> cannot register for
     /// itself, in their desktop forms: settings persisted as JSON files under the user's profile,
     /// dialogs and file pickers owned by a real window, and MS Project import through MPXJ. It also
-    /// registers the recovery copies, which only the desktop keeps: in a folder under the user's profile.
+    /// registers the recovery copies, which only the desktop keeps: in a folder under the user's profile. And it
+    /// registers the host of the agents (MCP), which only the desktop has: on a socket in the same folder.
     /// </summary>
     public sealed class DesktopPlatformModule
         : Module
@@ -46,6 +49,19 @@ namespace Zametek.ProjectPlan.Desktop
 
             builder.RegisterType<ProjectRecovery>()
                 .As<IProjectRecovery>()
+                .SingleInstance();
+
+            // The agents work with the open plan through the same view models as the panels. The host listens only
+            // while the user lets it (see App).
+            builder.RegisterType<PlanAgentManager>()
+                .As<IPlanAgentManager>()
+                .SingleInstance();
+
+            builder.Register(c => new AgentSocketHost(
+                    SettingFileHelper.DefaultAgentSocketLocation(),
+                    c.Resolve<IPlanAgentManager>(),
+                    c.Resolve<ILoggerFactory>()))
+                .AsSelf()
                 .SingleInstance();
         }
     }

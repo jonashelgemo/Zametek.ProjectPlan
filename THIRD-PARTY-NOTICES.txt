@@ -340,6 +340,11 @@ MicroCom.Runtime 0.11.6
   License: MIT
   Copyright: Copyright 2021 © Nikita Tsukanov
 
+Microsoft.Extensions.AI.Abstractions 10.11.0
+  License: MIT
+  Copyright: © Microsoft Corporation. All rights reserved.
+  Project: https://dot.net/
+
 Microsoft.Extensions.DependencyInjection 10.0.0
   License: MIT
   Copyright: © Microsoft Corporation. All rights reserved.
@@ -379,6 +384,11 @@ Microsoft.IO.RecyclableMemoryStream 3.0.1
   License: MIT
   Copyright: © Microsoft Corporation. All rights reserved.
   Project: https://github.com/Microsoft/Microsoft.IO.RecyclableMemoryStream
+
+ModelContextProtocol.Core 2.4.0
+  License: Apache-2.0
+  Copyright: © Model Context Protocol a Series of LF Projects, LLC.
+  Project: https://csharp.sdk.modelcontextprotocol.io/
 
 MPXJ.Net 16.9.0
   License: LGPL-2.1-or-later

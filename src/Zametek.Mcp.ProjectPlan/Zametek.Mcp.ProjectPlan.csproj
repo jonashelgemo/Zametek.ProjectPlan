@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Platforms>AnyCPU;ARM64</Platforms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The agents' way into the open plan (see docs/MCP-PLAN.md): the MCP tools, the manager they call, and the host
+         that serves them on a socket of the user. Only the core of the SDK: the desktop gives each connection its own
+         server over the stream of the connection, and so it needs none of the SDK's hosting. -->
+    <PackageReference Include="ModelContextProtocol.Core" Version="2.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Zametek.ViewModel.ProjectPlan\Zametek.ViewModel.ProjectPlan.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Zametek.Mcp.ProjectPlan.Tests" />
+  </ItemGroup>
+
+</Project>

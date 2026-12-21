@@ -15,6 +15,7 @@ using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using Zametek.Common.ProjectPlan;
 using Zametek.Contract.ProjectPlan;
+using Zametek.Mcp.ProjectPlan;
 using Zametek.Shell.ProjectPlan;
 using Zametek.View.ProjectPlan;
 using Zametek.ViewModel.ProjectPlan;
@@ -51,6 +52,37 @@ namespace Zametek.ProjectPlan.Desktop
         // Keeps a recovery copy of a project with changes, when the process ends on an exception of a thread that is not
         // the UI thread. Nothing can stop that end, and no message can show. The next start offers the copy.
         private static Action? s_KeepCopyBeforeTheEnd;
+
+        // How long the end of the application waits for the host of the agents to close its connections and remove its
+        // socket. A socket that stays is removed at the next start.
+        private static readonly TimeSpan s_AgentHostStopLimit = TimeSpan.FromSeconds(2);
+
+        // The host listens while the setting is on: now, and each time the user toggles it. A start or a stop that fails
+        // is in the log, and the application goes on.
+        private static void FollowAgentSetting(
+            IMainViewModel mainViewModel,
+            AgentSocketHost agentHost)
+        {
+            void Apply()
+            {
+                bool listen = mainViewModel.AllowAgentConnections;
+
+                // On the thread pool, never on the UI thread that raised the change (see AgentSocketHost.StartAsync).
+                Task.Run(() => agentHost.SetListeningAsync(listen)).ContinueWith(
+                    task => Log.Error(task.Exception, "The host of the agents could not change"),
+                    TaskContinuationOptions.OnlyOnFaulted);
+            }
+
+            ((INotifyPropertyChanged)mainViewModel).PropertyChanged += (_, args) =>
+            {
+                if (args.PropertyName == nameof(IMainViewModel.AllowAgentConnections))
+                {
+                    Apply();
+                }
+            };
+
+            Apply();
+        }
 
         /// <summary>
         /// Takes the exceptions that leave a command or a subscription of ReactiveUI. ReactiveUI gives them on the thread
@@ -178,8 +210,14 @@ namespace Zametek.ProjectPlan.Desktop
                         // agreed to lose the changes. A run that ends after an exception keeps it for the next run.
                         IProjectRecovery projectRecovery = GetRequiredService<IProjectRecovery>();
 
+                        // The host of the agents (MCP). It listens while the setting is on, and it removes its socket when
+                        // the application ends.
+                        AgentSocketHost agentHost = GetRequiredService<AgentSocketHost>();
+
                         desktopLifetime.Exit += (a, b) =>
                         {
+                            // On the thread pool: the stop awaits its connections, and the UI thread waits here.
+                            Task.Run(agentHost.StopAsync).Wait(s_AgentHostStopLimit);
                             projectRecovery.End(keepCopy: s_ErrorHandler?.IsEnding == true);
                             mainViewModel.CloseLayout();
                             Log.Information("Application shutting down");
@@ -256,6 +294,8 @@ namespace Zametek.ProjectPlan.Desktop
                         mainWindow.Show();
 
                         projectRecovery.Start();
+
+                        FollowAgentSetting(mainViewModel, agentHost);
 
                         if (input is not null)
                         {

@@ -68,6 +68,8 @@ namespace Zametek.ProjectPlan.CommandLine
             @"      The same, run on a server started with zpp serve.",
             @"  zpp serve [options]",
             @"      Run zpp as a server, which takes its jobs over HTTP (zpp serve --help).",
+            @"  zpp mcp",
+            @"      Connect an agent (MCP) to the plan open in the desktop (zpp mcp --help).",
         ];
 
         [Option('i', c_InputLongName, Group = "file-in", HelpText = "Input file path")]

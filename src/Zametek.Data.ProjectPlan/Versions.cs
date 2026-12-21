@@ -18,8 +18,9 @@
         public const string v0_6_0 = @"v0.6.0";
         public const string v0_6_1 = @"v0.6.1";
         public const string v0_6_2 = @"v0.6.2";
+        public const string v0_6_3 = @"v0.6.3";
 
-        public const string ProjectLatest = v0_6_2;
+        public const string ProjectLatest = v0_6_3;
         public const string AppSettingsLatest = v0_6_1;
     }
 }

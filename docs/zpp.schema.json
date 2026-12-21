@@ -1,13 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/countincognito/Zametek.ProjectPlan/blob/master/docs/zpp.schema.json",
-  "title": "zpp project file v0.6.2",
-  "description": "A project file of Zametek.ProjectPlan (.zpp), version v0.6.2. zpp and the application read the older versions too, and they save each project in this version. docs/PROJECT-FILE.md gives the rules that a schema cannot say.",
+  "title": "zpp project file v0.6.3",
+  "description": "A project file of Zametek.ProjectPlan (.zpp), version v0.6.3. zpp and the application read the older versions too, and they save each project in this version. docs/PROJECT-FILE.md gives the rules that a schema cannot say.",
   "type": "object",
   "properties": {
     "Version": {
       "type": "string",
-      "const": "v0.6.2",
+      "const": "v0.6.3",
       "description": "The version of the format. zpp reads the file as this version."
     },
     "Id": {
@@ -61,6 +61,10 @@
           "ModifiedOn": {
             "type": "string",
             "format": "date-time"
+          },
+          "IsAgentEditable": {
+            "type": "boolean",
+            "description": "Agents may change the scenario through the MCP server. Only the user turns it on or off."
           }
         },
         "additionalProperties": false,

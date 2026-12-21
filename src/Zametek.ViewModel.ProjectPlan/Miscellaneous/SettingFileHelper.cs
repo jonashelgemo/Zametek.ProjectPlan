@@ -1,9 +1,8 @@
-using System;
-using System.IO;
-
-namespace Zametek.ProjectPlan.Desktop
+namespace Zametek.ViewModel.ProjectPlan
 {
-    public class SettingFileHelper
+    // Where the desktop application keeps what belongs to the user and not to a project: the settings, the layouts, the
+    // recovery copies and the socket for agents. zpp reads the place of the socket from here too, so that both find it.
+    public static class SettingFileHelper
     {
         private const string c_AppData = @"APPDATA";
         private const string c_Home = @"HOME";
@@ -14,6 +13,7 @@ namespace Zametek.ProjectPlan.Desktop
         private const string c_DockLayout = @"DockLayout.json";
         private const string c_DataGridLayout = @"DataGridLayout.json";
         private const string c_Recovery = @"recovery";
+        private const string c_AgentSocket = @"mcp.sock";
 
         public static string? UserProfileFolderLocation()
         {
@@ -102,6 +102,14 @@ namespace Zametek.ProjectPlan.Desktop
         {
             string productFolderPath = ProductSettingsFolderLocation();
             return Path.Combine(productFolderPath, c_Recovery);
+        }
+
+        // The Unix domain socket on which the desktop application takes agents (MCP), when the user lets it. zpp mcp
+        // connects to it. It is next to the settings, in a folder of the user, and only the user can connect to it.
+        public static string DefaultAgentSocketLocation()
+        {
+            string productFolderPath = ProductSettingsFolderLocation();
+            return Path.Combine(productFolderPath, c_AgentSocket);
         }
     }
 }

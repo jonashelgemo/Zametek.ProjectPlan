@@ -54,6 +54,13 @@ namespace Zametek.ProjectPlan.CommandLine
                 return (int)await JobServer.RunAsync(args[1..], console);
             }
 
+            // zpp mcp connects an agent to the desktop application instead, and builds no engine.
+            if (args is [string agentCommand, ..]
+                && string.Equals(agentCommand, AgentBridge.Command, StringComparison.OrdinalIgnoreCase))
+            {
+                return (int)await AgentBridge.RunAsync(args[1..], console, cancellationToken);
+            }
+
             try
             {
                 // What the parser would let pass - an option without its value, or given twice, or a word that is

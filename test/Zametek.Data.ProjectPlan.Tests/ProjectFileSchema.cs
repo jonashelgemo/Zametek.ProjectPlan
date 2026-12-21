@@ -29,8 +29,8 @@ namespace Zametek.Data.ProjectPlan.Tests
         // The members that a plan cannot do without, by the class that has them.
         public static IReadOnlyDictionary<string, string[]> Required { get; } = new Dictionary<string, string[]>
         {
-            [@"v0_6_2.ProjectModel"] = [@"Version"],
-            [@"v0_6_0.ProjectScenarioNodeModel"] = [@"Id", @"ParentId", @"NodeType"],
+            [@"v0_6_3.ProjectModel"] = [@"Version"],
+            [@"v0_6_3.ProjectScenarioNodeModel"] = [@"Id", @"ParentId", @"NodeType"],
             [@"v0_6_2.ProjectScenarioFileModel"] = [@"NodeId", @"Scenario"],
             [@"v0_6_2.DependentActivityModel"] = [@"Activity"],
             [@"v0_6_2.ActivityModel"] = [@"Id"],
@@ -41,16 +41,17 @@ namespace Zametek.Data.ProjectPlan.Tests
         // What a member means, where its name does not say enough, by the class that has it and its name.
         public static IReadOnlyDictionary<string, string> Descriptions { get; } = new Dictionary<string, string>
         {
-            [@"v0_6_2.ProjectModel.Version"] = @"The version of the format. zpp reads the file as this version.",
-            [@"v0_6_2.ProjectModel.Id"] = @"The id of the project.",
-            [@"v0_6_2.ProjectModel.Root"] = @"The id of the root of the tree of scenarios. The root is not a node. A node at the top of the tree has this id as its ParentId.",
-            [@"v0_6_2.ProjectModel.Current"] = @"The id of the scenario that zpp and the application load. When no item of Files has this id, they load the scenario of the last node, if it has an item.",
-            [@"v0_6_2.ProjectModel.Nodes"] = @"The tree of scenarios: each folder and each scenario. A plan with no nodes gets one new, empty scenario, and zpp ignores Files.",
-            [@"v0_6_2.ProjectModel.Files"] = @"The data of each scenario: one item for each node of the type File. A folder has no item.",
-            [@"v0_6_2.ProjectModel.Tags"] = @"The labels of the nodes.",
-            [@"v0_6_0.ProjectScenarioNodeModel.ParentId"] = @"The id of the folder that the node is in, or Root.",
-            [@"v0_6_0.ProjectScenarioNodeModel.NodeType"] = @"A scenario has an item in Files, and a folder has none.",
-            [@"v0_6_0.ProjectScenarioNodeModel.IsTracked"] = @"The scenario chart shows the scenario as a point.",
+            [@"v0_6_3.ProjectModel.Version"] = @"The version of the format. zpp reads the file as this version.",
+            [@"v0_6_3.ProjectModel.Id"] = @"The id of the project.",
+            [@"v0_6_3.ProjectModel.Root"] = @"The id of the root of the tree of scenarios. The root is not a node. A node at the top of the tree has this id as its ParentId.",
+            [@"v0_6_3.ProjectModel.Current"] = @"The id of the scenario that zpp and the application load. When no item of Files has this id, they load the scenario of the last node, if it has an item.",
+            [@"v0_6_3.ProjectModel.Nodes"] = @"The tree of scenarios: each folder and each scenario. A plan with no nodes gets one new, empty scenario, and zpp ignores Files.",
+            [@"v0_6_3.ProjectModel.Files"] = @"The data of each scenario: one item for each node of the type File. A folder has no item.",
+            [@"v0_6_3.ProjectModel.Tags"] = @"The labels of the nodes.",
+            [@"v0_6_3.ProjectScenarioNodeModel.ParentId"] = @"The id of the folder that the node is in, or Root.",
+            [@"v0_6_3.ProjectScenarioNodeModel.NodeType"] = @"A scenario has an item in Files, and a folder has none.",
+            [@"v0_6_3.ProjectScenarioNodeModel.IsTracked"] = @"The scenario chart shows the scenario as a point.",
+            [@"v0_6_3.ProjectScenarioNodeModel.IsAgentEditable"] = @"Agents may change the scenario through the MCP server. Only the user turns it on or off.",
             [@"v0_6_2.ProjectScenarioFileModel.NodeId"] = @"The id of the node of the scenario.",
             [@"v0_6_2.ProjectScenarioModel.ProjectStart"] = @"The start that the plan asks for. Day 0 of the schedule is the first working day on this date or after it (EffectiveProjectStart).",
             [@"v0_6_2.ProjectScenarioModel.EffectiveProjectStart"] = @"Calculated: the first working day on ProjectStart or after it, which is day 0 of the schedule. A time of an activity is a number of working days from it. zpp calculates it again when it reads the file.",
@@ -95,7 +96,7 @@ namespace Zametek.Data.ProjectPlan.Tests
             [@"v0_6_2.ActivityModel.MaximumLatestFinishTime"] = 0,
         };
 
-        public static Type Root => typeof(v0_6_2.ProjectModel);
+        public static Type Root => typeof(v0_6_3.ProjectModel);
 
         // The schema, with each member and class that it found a description or a list of required members for.
         public static (JsonObject Schema, IReadOnlySet<string> Used) Build()
@@ -190,7 +191,7 @@ namespace Zametek.Data.ProjectPlan.Tests
                 string key = $@"{Key(declaringType)}.{property.Name}";
 
                 if (declaringType == Root
-                    && property.Name == nameof(v0_6_2.ProjectModel.Version))
+                    && property.Name == nameof(v0_6_3.ProjectModel.Version))
                 {
                     schema[@"type"] = @"string";
                     schema[@"const"] = Versions.ProjectLatest;
@@ -214,7 +215,7 @@ namespace Zametek.Data.ProjectPlan.Tests
             return schema;
         }
 
-        // The class as the maps name it: its version and its name, as v0_6_2.ProjectModel.
+        // The class as the maps name it: its version and its name, as v0_6_3.ProjectModel.
         private static string Key(Type type)
         {
             string name = type.FullName ?? type.Name;

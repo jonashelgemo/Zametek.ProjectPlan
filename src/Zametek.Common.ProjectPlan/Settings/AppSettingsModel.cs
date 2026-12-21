@@ -36,5 +36,9 @@
         // Whether the application writes a recovery copy of a plan with changes, at an interval. A settings file
         // from before this setting has no word of it, and so the copies are on.
         public bool KeepRecoveryCopy { get; init; } = true;
+
+        // Whether the application takes agents (MCP) on its socket, so that an agent can work with the open plan. It is
+        // off until the user turns it on, and a settings file from before this setting has no word of it.
+        public bool AllowAgentConnections { get; init; } = false;
     }
 }

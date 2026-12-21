@@ -45,6 +45,7 @@ namespace Zametek.ViewModel.ProjectPlan.Tests
             public ProjectScenarioNodeModel Node => throw new NotSupportedException();
             public ProjectScenarioFileModel File => throw new NotSupportedException();
             public bool IsTracked { get => throw new NotSupportedException(); set => throw new NotSupportedException(); }
+            public bool IsAgentEditable { get => throw new NotSupportedException(); set => throw new NotSupportedException(); }
             public bool IsUpdated { get => throw new NotSupportedException(); set => throw new NotSupportedException(); }
             public bool IsLoaded { get => throw new NotSupportedException(); set => throw new NotSupportedException(); }
             public IReadOnlyList<string> RawLabels => throw new NotSupportedException();

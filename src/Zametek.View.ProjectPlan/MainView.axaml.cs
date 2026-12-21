@@ -24,6 +24,7 @@ namespace Zametek.View.ProjectPlan
         private IMainViewModel? m_ViewModel;
         private WindowToastManager? m_ToastManager;
         private bool m_CanExit;
+        private bool m_CanHostAgents;
         const int c_MaxToastItems = 3;
 
         public MainView()
@@ -33,6 +34,7 @@ namespace Zametek.View.ProjectPlan
             Unloaded += MainView_Unloaded;
             InitialTheme = string.Empty;
             m_CanExit = true;
+            m_CanHostAgents = true;
         }
 
         // This has to be set here because of how the ThemeToggleButton loads.
@@ -64,6 +66,20 @@ namespace Zametek.View.ProjectPlan
                 m_CanExit = value;
                 ExitMenuItem.IsVisible = value;
                 ExitSeparator.IsVisible = value;
+            }
+        }
+
+        /// <summary>
+        /// Whether the host can take agents (MCP) on a socket, which only the desktop can. The browser head
+        /// clears this, and the menu loses the setting that switches it on. Applied as <see cref="CanExit"/> is.
+        /// </summary>
+        public bool CanHostAgents
+        {
+            get => m_CanHostAgents;
+            set
+            {
+                m_CanHostAgents = value;
+                AllowAgentConnectionsMenuItem.IsVisible = value;
             }
         }
 

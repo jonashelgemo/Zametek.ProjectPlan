@@ -92,6 +92,10 @@ namespace Zametek.Data.ProjectPlan.Tests
             @"$.DisplaySettings.ResourceChartShowHidden",
         ];
 
+        // The switch that lets agents change a scenario arrived in v0.6.3, so no earlier version holds it. A node that comes
+        // back from an earlier version has it off.
+        private const string c_AgentEditable = @"$.Nodes[].IsAgentEditable";
+
         // A resource's activity trackers record which activity was worked on by id; the
         // name shown beside it is looked up when the plan is loaded rather than stored.
         private const string c_TrackedActivityName =
@@ -105,15 +109,85 @@ namespace Zametek.Data.ProjectPlan.Tests
 
         #endregion
 
-        #region Current <-> v0.6.2
+        #region Current <-> v0.6.3
 
         /// <summary>
-        /// The v0.6.2 models mirror the current ones, so a project that goes down to
-        /// v0.6.2 and comes back is the project it started as, apart from the version
+        /// The v0.6.3 models mirror the current ones, so a project that goes down to
+        /// v0.6.3 and comes back is the project it started as, apart from the version
         /// stamp and the values no version stores.
         /// </summary>
         [Fact]
-        public void Project_RoundTrippedThroughV0_6_2_Then_NothingIsLost()
+        public void Project_RoundTrippedThroughV0_6_3_Then_NothingIsLost()
+        {
+            var mapper = new VersionMapper();
+            ProjectModel original = ModelReflection.Fill<ProjectModel>();
+
+            ProjectModel roundTripped =
+                mapper.FromV0_6_3ToCurrent(mapper.FromCurrentToV0_6_3(original));
+
+            ModelReflection
+                .Differences(original, roundTripped, [c_VersionStamp, .. ForFilesIn(original, StoredScenarioLosses())])
+                .ShouldBeEmpty();
+
+            roundTripped.Version.ShouldBe(@"v0.6.3");
+
+            // Guards the guard: the switch is what v0.6.3 added, so the filled project has to be carrying it, or keeping
+            // it would prove nothing.
+            original.Nodes.ShouldNotBeEmpty();
+            original.Nodes.ShouldAllBe(x => x.IsAgentEditable);
+        }
+
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void ScenarioNode_RoundTrippedThroughV0_6_3_Then_TheAgentSwitchSurvives(bool isAgentEditable)
+        {
+            var mapper = new VersionMapper();
+            var original = new ProjectScenarioNodeModel { Id = Guid.NewGuid(), Name = @"Plan", IsAgentEditable = isAgentEditable };
+
+            ProjectScenarioNodeModel roundTripped =
+                mapper.FromV0_6_3ToCurrent(mapper.FromCurrentToV0_6_3(original));
+
+            roundTripped.ShouldBe(original);
+        }
+
+        /// <summary>
+        /// Upgrading from v0.6.2. The switch is new, so every node comes back from
+        /// v0.6.2 with it off, and only the user turns it on.
+        /// </summary>
+        [Fact]
+        public void Project_UpgradedFromV0_6_2_Then_NoNodeIsAgentEditable()
+        {
+            var mapper = new VersionMapper();
+            ProjectModel original = ModelReflection.Fill<ProjectModel>();
+
+            v0_6_2.ProjectModel stored = mapper.FromCurrentToV0_6_2(original);
+            ProjectModel upgraded =
+                mapper.FromV0_6_3ToCurrent(v0_6_3.Converter.Upgrade(mapper, stored));
+
+            original.Nodes.ShouldAllBe(x => x.IsAgentEditable);
+            upgraded.Nodes.ShouldNotBeEmpty();
+            upgraded.Nodes.ShouldAllBe(x => !x.IsAgentEditable);
+
+            // Everything else came across: the only difference is the switch, which
+            // the project was never holding in v0.6.2, and the values no version stores.
+            ModelReflection
+                .Differences(original, upgraded, [c_VersionStamp, c_AgentEditable, .. ForFilesIn(original, StoredScenarioLosses())])
+                .ShouldBeEmpty();
+        }
+
+        #endregion
+
+        #region Current <-> v0.6.2
+
+        /// <summary>
+        /// The v0.6.2 models mirror the current ones, apart from the switch that lets
+        /// agents change a scenario. So a project that goes down to v0.6.2 and comes back
+        /// is the project it started as, apart from the version stamp, the switch and the
+        /// values no version stores.
+        /// </summary>
+        [Fact]
+        public void Project_RoundTrippedThroughV0_6_2_Then_LosesOnlyTheAgentSwitch()
         {
             var mapper = new VersionMapper();
             ProjectModel original = ModelReflection.Fill<ProjectModel>();
@@ -122,7 +196,7 @@ namespace Zametek.Data.ProjectPlan.Tests
                 mapper.FromV0_6_2ToCurrent(mapper.FromCurrentToV0_6_2(original));
 
             ModelReflection
-                .Differences(original, roundTripped, [c_VersionStamp, .. ForFilesIn(original, StoredScenarioLosses())])
+                .Differences(original, roundTripped, [c_VersionStamp, c_AgentEditable, .. ForFilesIn(original, StoredScenarioLosses())])
                 .ShouldBeEmpty();
 
             roundTripped.Version.ShouldBe(@"v0.6.2");
@@ -341,10 +415,11 @@ namespace Zametek.Data.ProjectPlan.Tests
         #region Current <-> v0.6.1, and what that version cannot hold
 
         /// <summary>
-        /// The v0.6.1 models mirror the current ones, apart from the estimates of a
-        /// duration. So a project that goes down to v0.6.1 and comes back is the project it
-        /// started as, apart from the version stamp, the estimates and the values no
-        /// version stores.
+        /// The v0.6.1 models mirror the current ones, apart from what v0.6.2 and v0.6.3
+        /// added (the estimates of a duration, and the switch that lets agents change a
+        /// scenario, among others). So a project that goes down to v0.6.1 and comes back is
+        /// the project it started as, apart from the version stamp, those members and the
+        /// values no version stores.
         /// </summary>
         [Fact]
         public void Project_RoundTrippedThroughV0_6_1_Then_LosesOnlyTheEstimates()
@@ -356,7 +431,7 @@ namespace Zametek.Data.ProjectPlan.Tests
                 mapper.FromV0_6_1ToCurrent(mapper.FromCurrentToV0_6_1(original));
 
             ModelReflection
-                .Differences(original, roundTripped, [c_VersionStamp, .. ForFilesIn(original, StoredScenarioLosses([.. s_ActivityEstimates, .. s_Simulation, .. s_Headcount, .. s_EffectiveStart, .. s_HiddenFromCharts]))])
+                .Differences(original, roundTripped, [c_VersionStamp, c_AgentEditable, .. ForFilesIn(original, StoredScenarioLosses([.. s_ActivityEstimates, .. s_Simulation, .. s_Headcount, .. s_EffectiveStart, .. s_HiddenFromCharts]))])
                 .ShouldBeEmpty();
 
             roundTripped.Version.ShouldBe(@"v0.6.1");
@@ -607,6 +682,7 @@ namespace Zametek.Data.ProjectPlan.Tests
                 RecentProjectFilePaths = [],
                 CompilationTimeoutMilliseconds = defaults.CompilationTimeoutMilliseconds,
                 KeepRecoveryCopy = defaults.KeepRecoveryCopy,
+                AllowAgentConnections = defaults.AllowAgentConnections,
             };
 
             ModelReflection.Differences(expected, roundTripped, c_VersionStamp).ShouldBeEmpty();

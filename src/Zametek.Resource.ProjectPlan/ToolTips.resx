@@ -312,4 +312,7 @@
   <data name="ToolTip_AddActivity" xml:space="preserve">
     <value>Track the resource's time against another activity</value>
   </data>
+  <data name="ToolTip_AgentEditable" xml:space="preserve">
+    <value>Agents may change this scenario (MCP)</value>
+  </data>
 </root>

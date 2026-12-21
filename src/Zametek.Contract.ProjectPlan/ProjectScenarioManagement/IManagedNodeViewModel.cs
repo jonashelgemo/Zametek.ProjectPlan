@@ -27,6 +27,9 @@ namespace Zametek.Contract.ProjectPlan
 
         bool IsTracked { get; set; }
 
+        // Agents may change the scenario through the MCP server. A folder is never agent-editable.
+        bool IsAgentEditable { get; set; }
+
         bool IsUpdated { get; set; }
 
         bool IsLoaded { get; set; }

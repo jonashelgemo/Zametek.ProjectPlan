@@ -1888,6 +1888,142 @@ namespace Zametek.ViewModel.ProjectPlan
         // Public because headless hosts (the CLI) kill the reactive subscriptions
         // that would otherwise invoke this, and drive each build step explicitly
         // instead - the same pattern as the Build* methods on ICoreViewModel.
+        public Guid BranchLoadedProjectScenario(string name, IEnumerable<string> labels)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(name);
+            ArgumentNullException.ThrowIfNull(labels);
+            Guid parentId;
+            Guid branchId;
+
+            try
+            {
+                lock (m_Lock)
+                {
+                    BeginBusy();
+                    BuildProject(); // The scenario on show goes to its file with its edits, and the copy takes them.
+                    Guid sourceId = m_SettingService.ScenarioId;
+
+                    if (GetNode(sourceId) is not IManagedNodeViewModel source
+                        || source.IsFolder)
+                    {
+                        throw new InvalidOperationException(Resource.ProjectPlan.Messages.Message_AgentNoScenarioOnShow);
+                    }
+
+                    parentId = source.ParentId;
+                    List<ProjectScenarioNodeModel> allNodes = [.. m_ManagedNodeLookup.Values.Select(x => x.Node)];
+
+                    Dictionary<Guid, ProjectScenarioModel> scenarioLookup = m_FileScenarioLookup
+                        .ToDictionary(kvp => kvp.Key, kvp => kvp.Value.Scenario);
+
+                    List<ProjectScenarioTagModel> tagModels = [.. m_NodeTagLookup
+                        .SelectMany(kvp => kvp.Value.Select(label => new ProjectScenarioTagModel
+                        {
+                            NodeId = kvp.Key,
+                            Label = label,
+                        }))];
+
+                    NodeCloneResult cloneResult = ProjectScenarioNodeHelper.CloneSubtrees(
+                        allNodes,
+                        scenarioLookup,
+                        tagModels,
+                        [sourceId],
+                        parentId,
+                        ExistingNodeNames(parentId),
+                        Guid.NewGuid,
+                        m_DateTimeCalculator.GetLocalNow(),
+                        preserveCreatedOn: false);
+
+                    branchId = cloneResult.IdMap[sourceId];
+                    string branchName = SuggestNodeName(name.Trim(), ExistingNodeNames(parentId));
+                    HashSet<string> existingLabels = [.. cloneResult.Tags.Where(x => x.NodeId == branchId).Select(x => x.Label)];
+
+                    List<ProjectScenarioNodeModel> nodes = [.. cloneResult.Nodes
+                        .Select(x => x.Id == branchId ? x with { Name = branchName, IsAgentEditable = true } : x)];
+
+                    List<ProjectScenarioTagModel> tags =
+                    [
+                        .. cloneResult.Tags,
+                        .. labels
+                            .Select(x => x.Trim())
+                            .Where(x => x.Length > 0 && existingLabels.Add(x))
+                            .Select(x => new ProjectScenarioTagModel { NodeId = branchId, Label = x }),
+                    ];
+
+                    AddTagLabels(tags);
+                    AddScenarioFiles(cloneResult.Files);
+                    AddManagedNodes(nodes);
+                    LoadProjectScenarioFileInternal(GetNode(branchId));
+
+                    IsProjectUpdated = true;
+                    IsReadyToReviseTitle = ReadyToRevise.Yes;
+                    IsReadyToReviseTrackedMetrics = ReadyToRevise.Yes;
+                }
+
+                ReloadSiblings(parentId);
+                return branchId;
+            }
+            finally
+            {
+                EndBusy();
+            }
+        }
+
+        public void LoadProjectScenario(Guid nodeId)
+        {
+            if (GetNode(nodeId) is not IManagedNodeViewModel managedNode
+                || managedNode.IsFolder)
+            {
+                throw new InvalidOperationException(string.Format(Resource.ProjectPlan.Messages.Message_AgentNoScenario, nodeId));
+            }
+
+            LoadProjectScenarioFileInternal(managedNode);
+        }
+
+        public void RenameProjectScenarioNode(Guid nodeId, string name)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(name);
+
+            try
+            {
+                lock (m_Lock)
+                {
+                    BeginBusy();
+
+                    if (GetNode(nodeId) is not IManagedNodeViewModel managedNode)
+                    {
+                        throw new InvalidOperationException(string.Format(Resource.ProjectPlan.Messages.Message_AgentNoScenario, nodeId));
+                    }
+
+                    string newName = name.Trim();
+                    Guid parentId = managedNode.ParentId;
+
+                    if (newName == managedNode.Name)
+                    {
+                        return;
+                    }
+
+                    if (ExistingNodeNames(parentId).Contains(newName))
+                    {
+                        throw new InvalidOperationException(string.Format(Resource.ProjectPlan.Messages.Message_AgentNameTaken, newName));
+                    }
+
+                    managedNode.Name = newName;
+
+                    if (managedNode.Id == m_SettingService.ScenarioId)
+                    {
+                        m_SettingService.SetProjectScenarioTitle(newName);
+                    }
+
+                    IsProjectUpdated = true;
+                    IsReadyToReviseTitle = ReadyToRevise.Yes;
+                }
+            }
+            finally
+            {
+                EndBusy();
+            }
+        }
+
         public void BuildTrackedMetrics()
         {
             CascadeDiagnostics.RecordBuild($@"{nameof(ProjectScenarioManagerViewModel)}.{nameof(BuildTrackedMetrics)}");
@@ -1928,7 +2064,7 @@ namespace Zametek.ViewModel.ProjectPlan
             }
         }
 
-        private string GetNodePath(Guid id)
+        public string GetNodePath(Guid id)
         {
             lock (m_Lock)
             {

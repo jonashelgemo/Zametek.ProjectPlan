@@ -489,5 +489,31 @@ namespace Zametek.Data.ProjectPlan.Tests
             // recorded, and the application works it out again from the estimates.
             first.Duration.ShouldBe((int)chosen[0]["Duration"]!);
         }
+
+        [Fact]
+        public void Converter_Given_v0_6_2_Input_Then_ConvertsTo_v0_6_3()
+        {
+            v0_6_2.ProjectModel? project_v0_6_2 = JsonConvert.DeserializeObject<v0_6_2.ProjectModel>(m_Fixture.V0_6_2_JsonString);
+            v0_6_3.ProjectModel? project_v0_6_3 = JsonConvert.DeserializeObject<v0_6_3.ProjectModel>(m_Fixture.V0_6_3_JsonString);
+            var mapper = new VersionMapper();
+            v0_6_3.ProjectModel project_v0_6_2_upgraded = v0_6_3.Converter.Upgrade(mapper, project_v0_6_2!);
+
+            // The fixture is the v0.6.2 fixture with the switch on for its node, so that the switch has to survive a load.
+            project_v0_6_3!.Nodes.ShouldContain(x => x.IsAgentEditable);
+            project_v0_6_2_upgraded.ShouldBeEquivalentTo(project_v0_6_3 with
+            {
+                Nodes = [.. project_v0_6_3.Nodes.Select(x => x with { IsAgentEditable = false })],
+            });
+
+            ProjectModel model1 = Converter.Upgrade(project_v0_6_2!);
+            ProjectModel model2 = Converter.Upgrade(project_v0_6_3);
+            CompareModels(model1, model2);
+
+            // A node of an older file has the switch off: only the user turns it on.
+            model1.Nodes.ShouldNotBeEmpty();
+            model1.Nodes.ShouldAllBe(x => !x.IsAgentEditable);
+            model2.Nodes.Select(x => x.IsAgentEditable)
+                .ShouldBe(project_v0_6_3.Nodes.Select(x => x.IsAgentEditable));
+        }
     }
 }

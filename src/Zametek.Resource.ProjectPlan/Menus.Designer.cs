@@ -223,6 +223,15 @@ namespace Zametek.Resource.ProjectPlan {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Allow Agent Connections (MCP).
+        /// </summary>
+        public static string Menu_AllowAgentConnections {
+            get {
+                return ResourceManager.GetString("Menu_AllowAgentConnections", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Keep a Recovery Copy.
         /// </summary>
         public static string Menu_KeepRecoveryCopy {

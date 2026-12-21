@@ -17,6 +17,7 @@
     <None Remove="TestFiles\test_v0_3_2.zpp" />
     <None Remove="TestFiles\test_v0_6_0.zpp" />
     <None Remove="TestFiles\test_v0_6_2.zpp" />
+    <None Remove="TestFiles\test_v0_6_3.zpp" />
   </ItemGroup>
 
   <ItemGroup>
@@ -69,6 +70,9 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="TestFiles\test_v0_3_2.zpp">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestFiles\test_v0_6_3.zpp">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="TestFiles\test_v0_6_2.zpp">

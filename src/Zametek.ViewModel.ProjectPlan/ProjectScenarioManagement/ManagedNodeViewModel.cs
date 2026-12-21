@@ -239,6 +239,21 @@ namespace Zametek.ViewModel.ProjectPlan
             }
         }
 
+        public bool IsAgentEditable
+        {
+            get => !IsFolder && m_ProjectScenarioNodeModel.IsAgentEditable;
+            set
+            {
+                if (IsFolder || m_ProjectScenarioNodeModel.IsAgentEditable == value)
+                {
+                    return;
+                }
+                m_ProjectScenarioNodeModel = m_ProjectScenarioNodeModel with { IsAgentEditable = value };
+                m_ProjectScenarioManagerViewModel.IsProjectUpdated = true;
+                this.RaisePropertyChanged();
+            }
+        }
+
         private bool m_IsUpdated;
         public bool IsUpdated
         {

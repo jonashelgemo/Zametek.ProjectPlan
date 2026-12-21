@@ -126,6 +126,23 @@ namespace Zametek.Contract.ProjectPlan
 
         IManagedNodeViewModel? GetNodeParent(Guid nodeId);
 
+        // The names of the node and of the folders above it, from the top, with " > " between them: as the scenario chart
+        // names a scenario.
+        string GetNodePath(Guid id);
+
+        // The seams of the agents (docs/MCP-PLAN.md). Each one does what a command of the browser does, with no dialog, and
+        // throws an InvalidOperationException with a message for the agent when it cannot.
+
+        // Copies the scenario on show, with its edits, next to it, under a free name made from the name that is given. The
+        // copy gets the labels, and agents may change it. Then it is shown. Gives the id of the copy.
+        Guid BranchLoadedProjectScenario(string name, IEnumerable<string> labels);
+
+        // Shows the scenario. The scenario on show keeps its edits, as when the user shows another scenario.
+        void LoadProjectScenario(Guid nodeId);
+
+        // Gives the node a new name, which no node next to it has.
+        void RenameProjectScenarioNode(Guid nodeId, string name);
+
         void BuildTrackedMetrics();
 
         ProjectModel BuildProject();

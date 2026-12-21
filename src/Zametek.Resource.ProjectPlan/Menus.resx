@@ -450,4 +450,7 @@
   <data name="Menu_KeepRecoveryCopy" xml:space="preserve">
     <value>Keep a Recovery Copy</value>
   </data>
+  <data name="Menu_AllowAgentConnections" xml:space="preserve">
+    <value>Allow Agent Connections (MCP)</value>
+  </data>
 </root>

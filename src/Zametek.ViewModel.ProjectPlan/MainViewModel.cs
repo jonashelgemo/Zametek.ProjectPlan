@@ -216,6 +216,7 @@ namespace Zametek.ViewModel.ProjectPlan
             CompileCommand = ReactiveCommand.CreateFromTask(ForceCompileAsync);
             ToggleAutoCompileCommand = ReactiveCommand.Create(ToggleAutoCompile);
             ToggleKeepRecoveryCopyCommand = ReactiveCommand.Create(ToggleKeepRecoveryCopy);
+            ToggleAllowAgentConnectionsCommand = ReactiveCommand.Create(ToggleAllowAgentConnections);
             TransitiveReductionCommand = ReactiveCommand.CreateFromTask(RunTransitiveReductionAsync);
             SyncTodayCommand = ReactiveCommand.Create(SyncToday);
 
@@ -519,6 +520,8 @@ namespace Zametek.ViewModel.ProjectPlan
         private void ToggleAutoCompile() => AutoCompile = !AutoCompile;
 
         private void ToggleKeepRecoveryCopy() => KeepRecoveryCopy = !KeepRecoveryCopy;
+
+        private void ToggleAllowAgentConnections() => AllowAgentConnections = !AllowAgentConnections;
 
         private void SyncToday() => Today = new DateTimeOffset(DateTime.Today);
 
@@ -1039,6 +1042,20 @@ namespace Zametek.ViewModel.ProjectPlan
             }
         }
 
+        // The setting is the value. The host of the agents listens while it is on (see App).
+        public bool AllowAgentConnections
+        {
+            get => m_SettingService.AllowAgentConnections;
+            set
+            {
+                if (m_SettingService.AllowAgentConnections != value)
+                {
+                    m_SettingService.AllowAgentConnections = value;
+                    this.RaisePropertyChanged();
+                }
+            }
+        }
+
         public string SelectedTheme
         {
             get => m_SelectedTheme.Value;
@@ -1105,6 +1122,8 @@ namespace Zametek.ViewModel.ProjectPlan
         public ICommand ToggleAutoCompileCommand { get; }
 
         public ICommand ToggleKeepRecoveryCopyCommand { get; }
+
+        public ICommand ToggleAllowAgentConnectionsCommand { get; }
 
         public ICommand TransitiveReductionCommand { get; }
 

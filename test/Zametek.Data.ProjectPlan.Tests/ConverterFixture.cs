@@ -28,6 +28,7 @@ namespace Zametek.Data.ProjectPlan.Tests
             V0_6_0_JsonString = ReadJsonFile(@"test_v0_6_0.zpp");
             V0_6_1_JsonString = ReadJsonFile(@"test_v0_6_1.zpp");
             V0_6_2_JsonString = ReadJsonFile(@"test_v0_6_2.zpp");
+            V0_6_3_JsonString = ReadJsonFile(@"test_v0_6_3.zpp");
 
             // The text of the file as it is, as ProjectFileOpen gives it to the converters. JObject.Parse read a text that
             // looks like a date as a moment, in the time zone of the computer, and wrote it again with the offset of that
@@ -59,6 +60,7 @@ namespace Zametek.Data.ProjectPlan.Tests
         public string V0_6_0_JsonString { get; init; }
         public string V0_6_1_JsonString { get; init; }
         public string V0_6_2_JsonString { get; init; }
+        public string V0_6_3_JsonString { get; init; }
 
         public void Dispose()
         {

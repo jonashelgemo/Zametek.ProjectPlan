@@ -987,4 +987,94 @@
   <data name="Message_StartupFailed" xml:space="preserve">
     <value>The application cannot start: {0}</value>
   </data>
+  <data name="Message_AgentBridgeNoDesktop" xml:space="preserve">
+    <value>zpp mcp cannot reach the desktop application on {0}: {1}. Start ProjectPlan.NET and turn on Settings &gt; Allow Agent Connections (MCP).</value>
+  </data>
+  <data name="Message_AgentBridgeArgumentNotValid" xml:space="preserve">
+    <value>zpp mcp takes only --socket &lt;path&gt; and --help, and not "{0}".</value>
+  </data>
+  <data name="Message_AgentNoScenarioOnShow" xml:space="preserve">
+    <value>No scenario is on show. Call load_scenario first.</value>
+  </data>
+  <data name="Message_AgentNoScenario" xml:space="preserve">
+    <value>No scenario has the id {0}. Call get_project for the ids.</value>
+  </data>
+  <data name="Message_AgentNameTaken" xml:space="preserve">
+    <value>Another scenario in the same folder is named "{0}". Give another name.</value>
+  </data>
+  <data name="Message_AgentScenarioReadOnly" xml:space="preserve">
+    <value>Agents may not change the scenario "{0}". Call branch_scenario to make a copy that agents may change, or ask the user to allow agents on this scenario.</value>
+  </data>
+  <data name="Message_AgentProjectHasChanges" xml:space="preserve">
+    <value>The open project has changes that are not saved. Ask the user to save or close it, or call branch_scenario to work in the open project.</value>
+  </data>
+  <data name="Message_AgentNameNeeded" xml:space="preserve">
+    <value>Give a name.</value>
+  </data>
+  <data name="Message_AgentNameNeededFor" xml:space="preserve">
+    <value>Give a name for the new item {0}.</value>
+  </data>
+  <data name="Message_AgentNothingGiven" xml:space="preserve">
+    <value>Give at least one item.</value>
+  </data>
+  <data name="Message_AgentIdNeeded" xml:space="preserve">
+    <value>Give the id of each activity to change.</value>
+  </data>
+  <data name="Message_AgentIdNotValid" xml:space="preserve">
+    <value>The id {0} is not valid. An id is a whole number above 0.</value>
+  </data>
+  <data name="Message_AgentIdTwice" xml:space="preserve">
+    <value>The id {0} is in the call more than once.</value>
+  </data>
+  <data name="Message_AgentActivityExists" xml:space="preserve">
+    <value>Activity {0} exists already. Leave the id out to take the next free id, or call update_activities to change it.</value>
+  </data>
+  <data name="Message_AgentActivityNameEmpty" xml:space="preserve">
+    <value>The name of activity {0} is empty.</value>
+  </data>
+  <data name="Message_AgentNoActivity" xml:space="preserve">
+    <value>No activity has the id {0}.</value>
+  </data>
+  <data name="Message_AgentDurationNeeded" xml:space="preserve">
+    <value>Give the duration of the new activity {0}.</value>
+  </data>
+  <data name="Message_AgentEstimatesNotValid" xml:space="preserve">
+    <value>The estimates of activity {0} are not valid: optimistic {1}, most likely {2}, pessimistic {3}. The rule is 0 &lt;= optimistic &lt;= most likely &lt;= pessimistic.</value>
+  </data>
+  <data name="Message_AgentDependsOnItself" xml:space="preserve">
+    <value>Activity {0} cannot depend on itself.</value>
+  </data>
+  <data name="Message_AgentNoDependency" xml:space="preserve">
+    <value>Activity {0} depends on {1}, which is not an activity of the plan or of this call.</value>
+  </data>
+  <data name="Message_AgentNoResource" xml:space="preserve">
+    <value>No resource has the id {0}.</value>
+  </data>
+  <data name="Message_AgentNoWorkStream" xml:space="preserve">
+    <value>No work stream has the id {0}.</value>
+  </data>
+  <data name="Message_AgentNoPhase" xml:space="preserve">
+    <value>No work stream that is a phase has the id {0}.</value>
+  </data>
+  <data name="Message_AgentNoHoliday" xml:space="preserve">
+    <value>No holiday has the id {0}.</value>
+  </data>
+  <data name="Message_AgentNegative" xml:space="preserve">
+    <value>The amount {0} is below 0.</value>
+  </data>
+  <data name="Message_AgentHolidayNeeds" xml:space="preserve">
+    <value>Give the name and the start date of the new holiday {0}.</value>
+  </data>
+  <data name="Message_AgentHolidayRuleNotAllowed" xml:space="preserve">
+    <value>The rule of holiday {0} is not allowed: "{1}". A rule may repeat at most each day.</value>
+  </data>
+  <data name="Message_AgentHolidayRuleUnreadable" xml:space="preserve">
+    <value>The rule of holiday {0} cannot be read: "{1}". {2}</value>
+  </data>
+  <data name="Message_AgentMilestoneNeedsCompile" xml:space="preserve">
+    <value>The plan has compilation errors. Correct them before add_milestone.</value>
+  </data>
+  <data name="Message_AgentSimulationNeedsPlan" xml:space="preserve">
+    <value>The plan has no activities or has compilation errors, and so it cannot be simulated.</value>
+  </data>
 </root>

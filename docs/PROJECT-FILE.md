@@ -8,7 +8,7 @@ This page gives the rules of the format that a schema cannot say. The [glossary]
 
 [`zpp.schema.json`](zpp.schema.json) is the JSON Schema (draft 2020-12) of the file. `zpp serve` also gives it, at [`GET /v1/schemas/project`](API.md#fetch-the-schema-of-a-project-file).
 
-- The schema describes the latest version of the format, `v0.6.2`. `zpp` and the application also read the older versions, and they save each project in the latest version. Thus, `zpp -i old.zpp -o new.zpp` changes a file to the latest version.
+- The schema describes the latest version of the format, `v0.6.3`. `zpp` and the application also read the older versions, and they save each project in the latest version. Thus, `zpp -i old.zpp -o new.zpp` changes a file to the latest version.
 - The schema is strict about the names of the members. `zpp` ignores a member that it does not know, and it finds a name in capitals or in small letters. Thus, a misspelt member changes nothing, and `zpp` does not tell you. Check a plan against the schema before you send it.
 - The schema requires only the members that a plan cannot do without. These are the version, and the ids of the nodes, the files, the activities, the resources and the work streams. `zpp` gives each other member its default. A scenario with no `GraphSettings`, or with an empty list in them, gets the default list, as an import does.
 - An enumeration is a number. The description of each enumeration in the schema gives the name of each number.
@@ -21,7 +21,7 @@ This plan has one scenario with three activities in a chain:
 
 ```json
 {
-  "Version": "v0.6.2",
+  "Version": "v0.6.3",
   "Root": "6f1c2a3b-0000-4000-8000-000000000001",
   "Current": "6f1c2a3b-0000-4000-8000-000000000002",
   "Nodes": [
@@ -58,6 +58,7 @@ This plan has one scenario with three activities in a chain:
 - `Current` is the id of the scenario that `zpp` and the application load. When no item of `Files` has this id, they load the scenario of the last node, if it has an item.
 - A plan with no nodes gets one new, empty scenario. Then `zpp` ignores `Files`.
 - `Tags` has the labels of the nodes.
+- `IsAgentEditable` of a node lets agents change that scenario through the MCP server. Only the user turns it on or off, and a scenario that an agent makes has it on. A compile does not read it. Its default is `false`, and a file of a version before `v0.6.3` has no such member.
 
 ## The durations of an activity
 

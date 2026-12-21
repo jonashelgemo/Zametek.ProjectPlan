@@ -744,9 +744,12 @@ namespace Zametek.Data.ProjectPlan
         [MapperIgnoreTarget(nameof(ProjectScenarioModel.EffectiveProjectStart))]
         public partial ProjectScenarioModel FromV0_6_0ToCurrent(v0_6_0.ProjectScenarioModel src);
 
+        // The switch that lets agents change a scenario is new in v0.6.3, so a v0.6.0 node has it off. Going the other
+        // way drops it.
         [MapperRequiredMapping(RequiredMappingStrategy.Target)]
         public partial v0_6_0.ProjectScenarioNodeModel FromCurrentToV0_6_0(ProjectScenarioNodeModel src);
         [MapperRequiredMapping(RequiredMappingStrategy.Target)]
+        [MapperIgnoreTarget(nameof(ProjectScenarioNodeModel.IsAgentEditable))]
         public partial ProjectScenarioNodeModel FromV0_6_0ToCurrent(v0_6_0.ProjectScenarioNodeModel src);
 
         [MapperRequiredMapping(RequiredMappingStrategy.Target)]
@@ -792,6 +795,7 @@ namespace Zametek.Data.ProjectPlan
         [MapperIgnoreTarget(nameof(AppSettingsModel.RecentProjectFilePaths))]
         [MapperIgnoreTarget(nameof(AppSettingsModel.CompilationTimeoutMilliseconds))]
         [MapperIgnoreTarget(nameof(AppSettingsModel.KeepRecoveryCopy))]
+        [MapperIgnoreTarget(nameof(AppSettingsModel.AllowAgentConnections))]
         public partial AppSettingsModel FromV0_6_0ToCurrent(v0_6_0.AppSettingsModel src);
 
         [MapProperty(nameof(v0_4_4.AppSettingsModel.DefaultUseBusinessDays), nameof(v0_6_0.AppSettingsModel.DefaultNonWorkingDayMode), Use = nameof(MapUseBusinessDays))]
@@ -1016,5 +1020,29 @@ namespace Zametek.Data.ProjectPlan
         public partial v0_6_2.MetricsModel FromV0_5_0ToV0_6_2(v0_5_0.MetricsModel src);
         [MapperIgnoreSource(nameof(v0_6_2.MetricsModel.Headcount))]
         public partial v0_5_0.MetricsModel FromV0_6_2ToV0_5_0(v0_6_2.MetricsModel src);
+
+
+        // ---------------------------------------------------------------------
+        // v0.6.3 <-> Current and v0.6.2
+        // ---------------------------------------------------------------------
+
+        // v0.6.3 adds IsAgentEditable to the nodes: agents may change the scenario through the MCP server. Its project and
+        // node models mirror the Current models 1:1, so the Current<->v0.6.3 pairs opt into Target-required mapping to flag
+        // any future drift. Everything else a project holds is still the model of the version that last changed it, and the
+        // mappings for those are the ones above.
+        [MapperRequiredMapping(RequiredMappingStrategy.Target)]
+        public partial v0_6_3.ProjectModel FromCurrentToV0_6_3(ProjectModel src);
+        [MapperRequiredMapping(RequiredMappingStrategy.Target)]
+        public partial ProjectModel FromV0_6_3ToCurrent(v0_6_3.ProjectModel src);
+
+        [MapperRequiredMapping(RequiredMappingStrategy.Target)]
+        public partial v0_6_3.ProjectScenarioNodeModel FromCurrentToV0_6_3(ProjectScenarioNodeModel src);
+        [MapperRequiredMapping(RequiredMappingStrategy.Target)]
+        public partial ProjectScenarioNodeModel FromV0_6_3ToCurrent(v0_6_3.ProjectScenarioNodeModel src);
+
+        // Upgrading from v0.6.2 (the nodes are those of v0.6.0): the switch is intentionally left off, and only the user
+        // turns it on. Going the other way drops it.
+        public partial v0_6_3.ProjectScenarioNodeModel FromV0_6_0ToV0_6_3(v0_6_0.ProjectScenarioNodeModel src);
+        public partial v0_6_0.ProjectScenarioNodeModel FromV0_6_3ToV0_6_0(v0_6_3.ProjectScenarioNodeModel src);
     }
 }

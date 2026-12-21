@@ -644,5 +644,14 @@ namespace Zametek.Resource.ProjectPlan {
                 return ResourceManager.GetString("ToolTip_WorkStreamName", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Agents may change this scenario (MCP).
+        /// </summary>
+        public static string ToolTip_AgentEditable {
+            get {
+                return ResourceManager.GetString("ToolTip_AgentEditable", resourceCulture);
+            }
+        }
     }
 }

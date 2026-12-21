@@ -176,7 +176,7 @@ namespace Zametek.ViewModel.ProjectPlan.Tests
             using MemoryStream stream = await SaveToStreamAsync(model);
 
             JObject json = JObject.Parse(ReadAllText(stream));
-            json["Version"]!.ToString().ShouldBe(Versions.v0_6_2);
+            json["Version"]!.ToString().ShouldBe(Versions.v0_6_3);
         }
 
         [Fact]
@@ -321,7 +321,7 @@ namespace Zametek.ViewModel.ProjectPlan.Tests
 
             ProjectModel loaded = await RoundTripAsync(original);
 
-            loaded.Version.ShouldBe(Versions.v0_6_2);
+            loaded.Version.ShouldBe(Versions.v0_6_3);
         }
 
         [Fact]
@@ -421,7 +421,7 @@ namespace Zametek.ViewModel.ProjectPlan.Tests
             ProjectModel loaded1 = await RoundTripAsync(original);
             ProjectModel loaded2 = await RoundTripAsync(loaded1);
 
-            loaded2.Version.ShouldBe(Versions.v0_6_2);
+            loaded2.Version.ShouldBe(Versions.v0_6_3);
         }
 
         [Fact]
@@ -471,7 +471,7 @@ namespace Zametek.ViewModel.ProjectPlan.Tests
         }
 
         [Fact]
-        public async Task OpenProject_Given_AV0_6_1File_Then_ItOpensAsV0_6_2WithTheSameDurationsAndNoEstimates()
+        public async Task OpenProject_Given_AV0_6_1File_Then_ItOpensAsV0_6_3WithTheSameDurationsAndNoEstimates()
         {
             // The file of every plan that exists today. It has no estimates, and its Duration
             // is the duration that was scheduled, which must stay the duration.
@@ -485,12 +485,58 @@ namespace Zametek.ViewModel.ProjectPlan.Tests
             using var stream = new MemoryStream(Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(stored)));
             ProjectModel loaded = await m_Opener.OpenProjectFileAsync(stream);
 
-            loaded.Version.ShouldBe(Versions.v0_6_2);
+            loaded.Version.ShouldBe(Versions.v0_6_3);
             List<ActivityModel> activities = [.. loaded.Files[0].Scenario.DependentActivities.Select(x => x.Activity)];
             activities.Select(x => x.Duration).ShouldBe([6, 0]);
             activities.ShouldAllBe(x => x.MostLikelyDuration == null
                 && x.OptimisticDuration == null
                 && x.PessimisticDuration == null);
+        }
+
+        #endregion
+
+        #region The switch that lets agents change a scenario
+
+        [Fact]
+        public async Task RoundTrip_Preserves_TheAgentSwitch()
+        {
+            ProjectModel minimal = BuildMinimalProjectModel();
+            ProjectModel original = minimal with
+            {
+                Nodes =
+                [
+                    minimal.Nodes[0] with { IsAgentEditable = true },
+                    minimal.Nodes[0] with { Id = Guid.NewGuid(), Name = "Scenario 2" },
+                ],
+            };
+
+            using MemoryStream stream = await SaveToStreamAsync(original);
+            JObject json = JObject.Parse(ReadAllText(stream));
+            var written = (JArray)json["Nodes"]!;
+
+            // A bool is written also when it is false, as IsTracked is.
+            written[0]["IsAgentEditable"]!.Value<bool>().ShouldBeTrue();
+            written[1]["IsAgentEditable"]!.Value<bool>().ShouldBeFalse();
+
+            stream.Position = 0;
+            ProjectModel loaded = await m_Opener.OpenProjectFileAsync(stream);
+
+            loaded.Nodes.Select(x => x.IsAgentEditable).ShouldBe([true, false]);
+        }
+
+        [Fact]
+        public async Task OpenProject_Given_AV0_6_2File_Then_ItOpensAsV0_6_3WithNoScenarioThatAgentsMayChange()
+        {
+            ProjectModel minimal = BuildMinimalProjectModel();
+            ProjectModel current = minimal with { Nodes = [minimal.Nodes[0] with { IsAgentEditable = true }] };
+            Data.ProjectPlan.v0_6_2.ProjectModel stored = new VersionMapper().FromCurrentToV0_6_2(current);
+            stored.Version.ShouldBe(Versions.v0_6_2);
+
+            using var stream = new MemoryStream(Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(stored)));
+            ProjectModel loaded = await m_Opener.OpenProjectFileAsync(stream);
+
+            loaded.Version.ShouldBe(Versions.v0_6_3);
+            loaded.Nodes.ShouldHaveSingleItem().IsAgentEditable.ShouldBeFalse();
         }
 
         #endregion

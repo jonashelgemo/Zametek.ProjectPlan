@@ -1,9 +1,7 @@
 using Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets;
 using System.Net;
 using System.Net.Sockets;
-using System.Runtime.Versioning;
-using System.Security.AccessControl;
-using System.Security.Principal;
+using Zametek.ViewModel.ProjectPlan;
 
 namespace Zametek.ProjectPlan.CommandLine
 {
@@ -117,36 +115,12 @@ namespace Zametek.ProjectPlan.CommandLine
 
             try
             {
-                if (OperatingSystem.IsWindows())
-                {
-                    RestrictToCurrentUser(socket);
-                }
-                else
-                {
-                    File.SetUnixFileMode(socket, UnixFileMode.UserRead | UnixFileMode.UserWrite);
-                }
+                LocalSocketFile.RestrictToOwner(socket);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
                 throw new IOException(string.Format(Resource.ProjectPlan.Messages.Message_ServeUnixSocketCannotRestrict, socket, ex.Message), ex);
             }
-        }
-
-        [SupportedOSPlatform("windows")]
-        private static void RestrictToCurrentUser(string socket)
-        {
-            using WindowsIdentity user = WindowsIdentity.GetCurrent();
-
-            // A new access list rather than the socket's own, which has its folder's entries: the user, with all access,
-            // and protected from inheriting any other.
-            var security = new FileSecurity();
-            security.SetAccessRuleProtection(isProtected: true, preserveInheritance: false);
-            security.AddAccessRule(new FileSystemAccessRule(
-                user.User ?? throw new InvalidOperationException(),
-                FileSystemRights.FullControl,
-                AccessControlType.Allow));
-
-            new FileInfo(socket).SetAccessControl(security);
         }
 
         // Whether a server is listening on the socket: yes if one answers, or does not answer in time, and no if the
@@ -158,46 +132,19 @@ namespace Zametek.ProjectPlan.CommandLine
             TimeSpan answerLimit,
             CancellationToken cancellationToken)
         {
-            using var probe = new Socket(AddressFamily.Unix, SocketType.Stream, ProtocolType.Unspecified);
-            using var limit = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-
-            // A limit of nothing has run out already, whatever the system would have said.
-            if (answerLimit > TimeSpan.Zero)
-            {
-                limit.CancelAfter(answerLimit);
-            }
-            else
-            {
-                await limit.CancelAsync();
-            }
-
             try
             {
-                await probe.ConnectAsync(new UnixDomainSocketEndPoint(socket), limit.Token);
-                return true;
-            }
-            catch (SocketException ex) when (ex.SocketErrorCode == SocketError.ConnectionRefused)
-            {
-                return false;
+                return await LocalSocketFile.IsServedAsync(socket, answerLimit, cancellationToken);
             }
             catch (SocketException ex)
             {
                 throw new IOException(string.Format(Resource.ProjectPlan.Messages.Message_ServeUnixSocketCannotTell, socket, ex.Message), ex);
-            }
-            catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
-            {
-                return true;
             }
         }
 
         // Whether the file is what a server that was killed leaves behind: empty, and, where the system says what kind
         // of file it is, a socket - which on Windows is a reparse point that is no link. Elsewhere there is no telling an
         // empty file from a socket without a native call, so an empty file is taken for one.
-        private static bool IsLeftBehind(FileInfo file)
-        {
-            return file.Length == 0
-                && (!OperatingSystem.IsWindows()
-                    || (file.Attributes.HasFlag(FileAttributes.ReparsePoint) && file.LinkTarget is null));
-        }
+        private static bool IsLeftBehind(FileInfo file) => LocalSocketFile.IsLeftBehind(file);
     }
 }

@@ -2125,6 +2125,24 @@ namespace Zametek.Resource.ProjectPlan {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to zpp mcp cannot reach the desktop application on {0}: {1}. Start ProjectPlan.NET and turn on Settings &gt; Allow Agent Connections (MCP)..
+        /// </summary>
+        public static string Message_AgentBridgeNoDesktop {
+            get {
+                return ResourceManager.GetString("Message_AgentBridgeNoDesktop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to zpp mcp takes only --socket &lt;path&gt; and --help, and not "{0}"..
+        /// </summary>
+        public static string Message_AgentBridgeArgumentNotValid {
+            get {
+                return ResourceManager.GetString("Message_AgentBridgeArgumentNotValid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to zpp serve cannot tell whether a server is listening on the socket {0}: {1}.
         /// </summary>
         public static string Message_ServeUnixSocketCannotTell {
@@ -2680,6 +2698,258 @@ namespace Zametek.Resource.ProjectPlan {
         public static string Message_VertexGraphDataContainsNoStartNodes {
             get {
                 return ResourceManager.GetString("Message_VertexGraphDataContainsNoStartNodes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No scenario is on show. Call load_scenario first..
+        /// </summary>
+        public static string Message_AgentNoScenarioOnShow {
+            get {
+                return ResourceManager.GetString("Message_AgentNoScenarioOnShow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No scenario has the id {0}. Call get_project for the ids..
+        /// </summary>
+        public static string Message_AgentNoScenario {
+            get {
+                return ResourceManager.GetString("Message_AgentNoScenario", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Another scenario in the same folder is named "{0}". Give another name..
+        /// </summary>
+        public static string Message_AgentNameTaken {
+            get {
+                return ResourceManager.GetString("Message_AgentNameTaken", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Agents may not change the scenario "{0}". Call branch_scenario to make a copy that agents may change, or ask the user to allow agents on this scenario..
+        /// </summary>
+        public static string Message_AgentScenarioReadOnly {
+            get {
+                return ResourceManager.GetString("Message_AgentScenarioReadOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The open project has changes that are not saved. Ask the user to save or close it, or call branch_scenario to work in the open project..
+        /// </summary>
+        public static string Message_AgentProjectHasChanges {
+            get {
+                return ResourceManager.GetString("Message_AgentProjectHasChanges", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Give a name..
+        /// </summary>
+        public static string Message_AgentNameNeeded {
+            get {
+                return ResourceManager.GetString("Message_AgentNameNeeded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Give a name for the new item {0}..
+        /// </summary>
+        public static string Message_AgentNameNeededFor {
+            get {
+                return ResourceManager.GetString("Message_AgentNameNeededFor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Give at least one item..
+        /// </summary>
+        public static string Message_AgentNothingGiven {
+            get {
+                return ResourceManager.GetString("Message_AgentNothingGiven", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Give the id of each activity to change..
+        /// </summary>
+        public static string Message_AgentIdNeeded {
+            get {
+                return ResourceManager.GetString("Message_AgentIdNeeded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The id {0} is not valid. An id is a whole number above 0..
+        /// </summary>
+        public static string Message_AgentIdNotValid {
+            get {
+                return ResourceManager.GetString("Message_AgentIdNotValid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The id {0} is in the call more than once..
+        /// </summary>
+        public static string Message_AgentIdTwice {
+            get {
+                return ResourceManager.GetString("Message_AgentIdTwice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Activity {0} exists already. Leave the id out to take the next free id, or call update_activities to change it..
+        /// </summary>
+        public static string Message_AgentActivityExists {
+            get {
+                return ResourceManager.GetString("Message_AgentActivityExists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The name of activity {0} is empty..
+        /// </summary>
+        public static string Message_AgentActivityNameEmpty {
+            get {
+                return ResourceManager.GetString("Message_AgentActivityNameEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No activity has the id {0}..
+        /// </summary>
+        public static string Message_AgentNoActivity {
+            get {
+                return ResourceManager.GetString("Message_AgentNoActivity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Give the duration of the new activity {0}..
+        /// </summary>
+        public static string Message_AgentDurationNeeded {
+            get {
+                return ResourceManager.GetString("Message_AgentDurationNeeded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The estimates of activity {0} are not valid: optimistic {1}, most likely {2}, pessimistic {3}. The rule is 0 &lt;= optimistic &lt;= most likely &lt;= pessimistic..
+        /// </summary>
+        public static string Message_AgentEstimatesNotValid {
+            get {
+                return ResourceManager.GetString("Message_AgentEstimatesNotValid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Activity {0} cannot depend on itself..
+        /// </summary>
+        public static string Message_AgentDependsOnItself {
+            get {
+                return ResourceManager.GetString("Message_AgentDependsOnItself", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Activity {0} depends on {1}, which is not an activity of the plan or of this call..
+        /// </summary>
+        public static string Message_AgentNoDependency {
+            get {
+                return ResourceManager.GetString("Message_AgentNoDependency", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No resource has the id {0}..
+        /// </summary>
+        public static string Message_AgentNoResource {
+            get {
+                return ResourceManager.GetString("Message_AgentNoResource", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No work stream has the id {0}..
+        /// </summary>
+        public static string Message_AgentNoWorkStream {
+            get {
+                return ResourceManager.GetString("Message_AgentNoWorkStream", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No work stream that is a phase has the id {0}..
+        /// </summary>
+        public static string Message_AgentNoPhase {
+            get {
+                return ResourceManager.GetString("Message_AgentNoPhase", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No holiday has the id {0}..
+        /// </summary>
+        public static string Message_AgentNoHoliday {
+            get {
+                return ResourceManager.GetString("Message_AgentNoHoliday", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The amount {0} is below 0..
+        /// </summary>
+        public static string Message_AgentNegative {
+            get {
+                return ResourceManager.GetString("Message_AgentNegative", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Give the name and the start date of the new holiday {0}..
+        /// </summary>
+        public static string Message_AgentHolidayNeeds {
+            get {
+                return ResourceManager.GetString("Message_AgentHolidayNeeds", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The rule of holiday {0} is not allowed: "{1}". A rule may repeat at most each day..
+        /// </summary>
+        public static string Message_AgentHolidayRuleNotAllowed {
+            get {
+                return ResourceManager.GetString("Message_AgentHolidayRuleNotAllowed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The rule of holiday {0} cannot be read: "{1}". {2}.
+        /// </summary>
+        public static string Message_AgentHolidayRuleUnreadable {
+            get {
+                return ResourceManager.GetString("Message_AgentHolidayRuleUnreadable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The plan has compilation errors. Correct them before add_milestone..
+        /// </summary>
+        public static string Message_AgentMilestoneNeedsCompile {
+            get {
+                return ResourceManager.GetString("Message_AgentMilestoneNeedsCompile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The plan has no activities or has compilation errors, and so it cannot be simulated..
+        /// </summary>
+        public static string Message_AgentSimulationNeedsPlan {
+            get {
+                return ResourceManager.GetString("Message_AgentSimulationNeedsPlan", resourceCulture);
             }
         }
     }

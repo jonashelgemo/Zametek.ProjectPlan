@@ -2,6 +2,10 @@
 
 This file lists the maintainer-internal engineering intents that must version with the source code. GitHub issues take the bugs and the feature requests of users. Items that stay valid after the spin-out of Zametek.Graphs.Avalonia belong in [src/Zametek.Graphs.Avalonia/TODO.md](../src/Zametek.Graphs.Avalonia/TODO.md). Put a date on each entry when you add it. Delete the entry when you complete the work.
 
+- [ ] **Take a file that is not a socket for a socket that nothing listens on, on macOS** *(2026-12-02, from the work on the MCP server)*
+
+  `LocalSocketFile.IsServedAsync` takes only `ECONNREFUSED` for "nothing listens". On macOS, a connection to a file that is not a socket gives `ENOTSOCK` ("Socket operation on non-socket"), and the check throws. Thus, on macOS, three tests fail: `PrepareAsync_Given_AFileWithContent_Then_UsageExceptionAndTheFileIsLeftAlone` and `PrepareAsync_Given_AnEmptyFile_Then_RemovedWhereTheSystemCannotTellItFromASocket` of `UnixSocketFileHelperTests`, and `RunAsync_Given_AFileWhereTheSocketIs_Then_UsageErrorSayingSoAndTheFileIsLeftAlone` of `JobServerTests`. They failed in the same way before the rules moved to `LocalSocketFile`. Take `ENOTSOCK` as "nothing listens" too, and let `IsLeftBehind` decide what is removed.
+
 - [ ] **Say on a chart that it does not show hidden parts** *(2026-11-25, from the review of the branch)*
 
   Since 0.11.0-beta.3, a plan can hide an activity, a resource or a work stream from the Gantt chart and the resource chart (`IsHiddenFromCharts`). A chart that does not show a part does not say so. Thus, the resource chart can then give a smaller headcount than the metrics, and an exported or copied image does not tell its reader. The user decided to add a note "filtered" after 0.11.0-beta.3.

@@ -327,6 +327,22 @@ namespace Zametek.ProjectPlan.Desktop
             }
         }
 
+        public override bool AllowAgentConnections
+        {
+            get
+            {
+                return m_AppSettingsModel.AllowAgentConnections;
+            }
+            set
+            {
+                lock (m_Lock)
+                {
+                    m_AppSettingsModel = m_AppSettingsModel with { AllowAgentConnections = value };
+                    SaveSettings();
+                }
+            }
+        }
+
         public override IReadOnlyList<string> RecentProjectFilePaths
         {
             get
