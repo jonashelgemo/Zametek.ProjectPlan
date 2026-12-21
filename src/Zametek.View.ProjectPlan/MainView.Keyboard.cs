@@ -3,6 +3,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using Splat;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -112,6 +113,18 @@ namespace Zametek.View.ProjectPlan
             Add(Menus.Menu_Import, main.ImportProjectScenarioFileCommand);
             Add(Menus.Menu_Export, main.ExportProjectScenarioFileCommand);
             Add(Menus.Menu_Close, main.CloseProjectCommand, Key.W, command);
+
+            // The history of the edits. A text box that has the keyboard keeps Cmd+Z for its own text.
+            if (Locator.Current.GetService<IUndoViewModel>() is IUndoViewModel undo)
+            {
+                Func<bool> notTyping = () => !IsTyping();
+                commands.Add(new AppCommand(Labels.Label_Undo, () => Execute(undo.UndoCommand, null), Key.Z, command, () => notTyping() && undo.CanUndo));
+                commands.Add(new AppCommand(Labels.Label_Redo, () => Execute(undo.RedoCommand, null), Key.Z, commandShift, () => notTyping() && undo.CanRedo));
+                if (!isMac)
+                {
+                    commands.Add(new AppCommand(Labels.Label_Redo, () => Execute(undo.RedoCommand, null), Key.Y, command, () => notTyping() && undo.CanRedo));
+                }
+            }
 
             // The plan.
             Add(Menus.Menu_Compile, main.CompileCommand, Key.F5);

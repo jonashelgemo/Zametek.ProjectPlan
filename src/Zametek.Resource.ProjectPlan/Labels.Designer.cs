@@ -2967,5 +2967,23 @@ namespace Zametek.Resource.ProjectPlan {
                 return ResourceManager.GetString("Label_ScenarioNameWatermark", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Undo.
+        /// </summary>
+        public static string Label_Undo {
+            get {
+                return ResourceManager.GetString("Label_Undo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Redo.
+        /// </summary>
+        public static string Label_Redo {
+            get {
+                return ResourceManager.GetString("Label_Redo", resourceCulture);
+            }
+        }
     }
 }

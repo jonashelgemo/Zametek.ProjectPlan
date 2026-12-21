@@ -662,3 +662,13 @@ The handler writes the exception to the log, and it keeps a recovery copy of a p
 The handler does its work one time. An exception that comes while the message shows goes to the log. A view that fails at each frame can keep the user from the message. Thus, after five exceptions, the application ends without the answer of the user. The host gives the handler its parts: the copy, the dialog and the end. Thus, the handler has tests, and `App` only connects the parts.
 
 An exception on a thread that is not the UI thread ends the process, and nothing can stop that. The handler of `AppDomain.UnhandledException` keeps a recovery copy first, with the same time limit, and it shows no message. An exception in the `Tick` of a `DispatcherTimer` does not reach `UnhandledErrorHandler`. In a check with the built application, the application went on after such an exception, and the log had no line of it ([TODO](TODO.md)).
+
+## 15. Undo and redo
+
+[`UndoViewModel`](../src/Zametek.ViewModel.ProjectPlan/Undo/UndoViewModel.cs) keeps the history of the scenario on show. It keeps whole copies of the scenario, and no list of commands. Thus each kind of edit has an undo: the grids, the dialogs, the dates, the settings and the edits of agents.
+
+**A step is a copy.** The history hears `ProjectScenarioRevision`, `ProjectScenarioUpdateRevision` and `IsBusy` of the core (section 9). When none of them changes for 400 ms (`UndoViewModel.SettleTime`), and the core is not busy, the history takes a copy with `BuildProjectScenarioCopy`, as the recovery copy does. The copy before goes on the undo stack, and the redo stack empties. The history keeps 100 steps (`UndoViewModel.Capacity`).
+
+**The publication of a compilation is no step.** Some of the work after a compilation marks the scenario, and so moves `ProjectScenarioUpdateRevision`. The history compares the copies without the outputs of the compilation: the metrics, the times and slacks of the activities, the resource dependencies and allocations, the successors and the layouts of the graphs. A copy that is the same as the one before replaces it, and it is no step.
+
+**An undo is a load.** It gives the copy before to `ProcessProjectScenario`, with the id and the title of the scenario on show. This is what an import that fails does to go back (`RestoreProjectScenario`). Then it marks the scenario as modified. The load moves `ProjectScenarioRevision`, and the history takes the new value as its own, so that the load does not start a new history. A load of another scenario, a new project and a close start the history again. A load is a full compilation: on a plan of 1,000 activities, a step takes 1 to 3 seconds.

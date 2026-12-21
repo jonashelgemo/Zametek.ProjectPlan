@@ -1086,4 +1086,10 @@
   <data name="Label_ScenarioNameWatermark" xml:space="preserve">
     <value>Name of the scenario</value>
   </data>
+  <data name="Label_Undo" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="Label_Redo" xml:space="preserve">
+    <value>Redo</value>
+  </data>
 </root>
