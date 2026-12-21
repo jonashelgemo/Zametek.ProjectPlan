@@ -320,15 +320,6 @@ namespace Zametek.Resource.ProjectPlan {
                 return ResourceManager.GetString("Menu_Reset", resourceCulture);
             }
         }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Reset Layout.
-        /// </summary>
-        public static string Menu_ResetDockLayout {
-            get {
-                return ResourceManager.GetString("Menu_ResetDockLayout", resourceCulture);
-            }
-        }
 
         /// <summary>
         ///   Looks up a localized string similar to _Save.
@@ -1065,6 +1056,15 @@ namespace Zametek.Resource.ProjectPlan {
         public static string Menu_ScaleToOwnPlan {
             get {
                 return ResourceManager.GetString("Menu_ScaleToOwnPlan", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reset Layout.
+        /// </summary>
+        public static string Menu_ResetLayout {
+            get {
+                return ResourceManager.GetString("Menu_ResetLayout", resourceCulture);
             }
         }
     }

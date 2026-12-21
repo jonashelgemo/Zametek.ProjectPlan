@@ -137,11 +137,9 @@ namespace Zametek.Contract.ProjectPlan
 
         ICommand OpenAboutCommand { get; }
 
+        IWorkspacesViewModel Workspaces { get; }
+
         void SaveLayout();
-
-        void RestoreLayout();
-
-        void CloseLayout();
 
         void ResetLayout();
 

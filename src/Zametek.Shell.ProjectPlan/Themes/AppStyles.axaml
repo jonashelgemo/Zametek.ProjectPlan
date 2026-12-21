@@ -2,7 +2,6 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:semi="https://irihi.tech/semi"
         xmlns:u-semi="https://irihi.tech/ursa/themes/semi"
-        xmlns:idc="clr-namespace:Dock.Avalonia.Controls;assembly=Dock.Avalonia"
         xmlns:mbc="clr-namespace:MsBox.Avalonia.Controls;assembly=MsBox.Avalonia">
 
 	<!-- Every head includes this file from its own Application.Styles, so the whole application shares one
@@ -17,7 +16,6 @@
 	<semi:SemiTheme Locale="en-US" />
 	<semi:UrsaSemiTheme Locale="en-US"/>
 
-	<DockSimpleTheme CacheDocumentTabContent="True" />
 	<StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Simple.xaml"/>
 
 	<StyleInclude Source="avares://Semi.Avalonia.ColorPicker/Index.axaml" />
@@ -38,10 +36,6 @@
 		<Setter Property="VerticalContentAlignment" Value="Center"/>
 		<Setter Property="HorizontalAlignment" Value="Stretch"/>
 		<Setter Property="HorizontalContentAlignment" Value="Left"/>
-	</Style>
-
-	<Style Selector="idc|RootDockControl">
-		<Setter Property="Margin" Value="0,0,0,7"/>
 	</Style>
 
 	<!--For some reason this isn't working at expected on Windows-->

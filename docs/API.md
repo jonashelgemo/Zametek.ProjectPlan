@@ -186,7 +186,7 @@ A **CSV file** holds the names of the project as data, as RFC 4180 writes them. 
 
 #### The simulation
 
-The simulation draws the duration of each activity from its three-point estimate, in each iteration. An activity that has no estimate keeps its duration. The simulation schedules the resources again in each iteration, and it finds the finish and the critical path. A request does not give the settings of the simulation. They are in the project. A person sets them in the dock "Simulation" of the application, and `zpp -o` saves them. They are the iterations, the distribution, the shape value of the modified beta-PERT distribution, the seed, whether to draw a new seed each time, and the target finish.
+The simulation draws the duration of each activity from its three-point estimate, in each iteration. An activity that has no estimate keeps its duration. The simulation schedules the resources again in each iteration, and it finds the finish and the critical path. A request does not give the settings of the simulation. They are in the project. A person sets them in the workspace "Risk" of the application, and `zpp -o` saves them. They are the iterations, the distribution, the shape value of the modified beta-PERT distribution, the seed, whether to draw a new seed each time, and the target finish.
 
 - `runSimulation` runs the simulation with those settings. It uses the seed that the project saved, also when the project draws a new seed each time. Thus the same project gives the same result each time. A project that was saved before the simulation has the settings of a new scenario (5000 iterations, the distribution `betaPert`, and the seed 1).
 - The server runs at most `maxSimulationIterations` iterations. A project with more than that, and a request with `runSimulation`, is a problem with the type `validation-failed`, at `#/options/runSimulation`. The settings that a run cannot use (no iterations, or a shape value that is not above 0) are the problem `simulation-not-possible`.
@@ -288,7 +288,7 @@ The panel of the application, `zpp` and this API make these numbers in the same 
 
 #### Scenario chart
 
-The answer has `scenarioChart` when two conditions are true. The job compiled the tracked scenarios (`compileTracked`, or the output `scenarioChart`). The chart of the project has a metric for the axis of X, and for one or two axes of Y. The axes, the fits and the option for absolute values are the settings of the chart that the project keeps. A person sets them in the dock "Scenario Chart" of the application. Thus, the data and the chart always agree:
+The answer has `scenarioChart` when two conditions are true. The job compiled the tracked scenarios (`compileTracked`, or the output `scenarioChart`). The chart of the project has a metric for the axis of X, and for one or two axes of Y. The axes, the fits and the option for absolute values are the settings of the chart that the project keeps. A person sets them in the workspace "Scenarios" of the application. Thus, the data and the chart always agree:
 
 ```json
 "scenarioChart": {

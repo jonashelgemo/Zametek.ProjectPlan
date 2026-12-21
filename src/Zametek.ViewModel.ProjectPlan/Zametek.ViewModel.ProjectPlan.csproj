@@ -31,11 +31,9 @@
          of XlsxGraphicEngine, so that it does not search the fonts of the system. -->
     <PackageReference Include="ClosedXML" Version="0.105.1" />
     <!-- DynamicData is explicit because ReactiveUI 24+ no longer ships it transitively. DynamicData
-         and Dock.Model.ReactiveUI both still hard-depend on System.Reactive (as of 2026-08); once
-         both go Rx-free, examine removing System.Reactive from the solution entirely (the
+         still hard-depends on System.Reactive (as of 2026-08); once
+         it goes Rx-free, examine removing System.Reactive from the solution entirely (the
          ObservableExtensions.ObserveOn bridge is the seam to unwind). -->
-    <PackageReference Include="Dock.Model.ReactiveUI" Version="12.1.0.6" />
-    <PackageReference Include="Dock.Serializer.Newtonsoft" Version="12.1.0.6" />
     <PackageReference Include="DynamicData" Version="9.4.33" />
     <PackageReference Include="Ical.Net" Version="5.2.3" />
     <!-- Used directly (ScenarioChartManagerViewModel, ResourceSchedulingService). It came with NPOI until NPOI was

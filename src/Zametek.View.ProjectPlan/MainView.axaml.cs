@@ -6,6 +6,7 @@ using Avalonia.Interactivity;
 using Avalonia.Styling;
 using ReactiveUI;
 using System;
+using System.Collections.Generic;
 using System.Reactive.Linq;
 using Ursa.Controls;
 using Zametek.Common.ProjectPlan;
@@ -21,6 +22,12 @@ namespace Zametek.View.ProjectPlan
         private IDisposable? m_UpdateCursorSub;
         private IDisposable? m_UpdateThemeSub;
         private IDisposable? m_CompilationErrorSub;
+        private IDisposable? m_ProjectStartSub;
+        private IDisposable? m_TodaySub;
+        private readonly Dictionary<CalendarDatePicker, DateTime> m_PickerDates = [];
+
+        // A load shows the date of a reset for a moment. The pickers wait for the date to settle, and so they do not show it.
+        private static readonly TimeSpan PickerSettleTime = TimeSpan.FromMilliseconds(100);
         private IMainViewModel? m_ViewModel;
         private WindowToastManager? m_ToastManager;
         private bool m_CanExit;
@@ -96,6 +103,8 @@ namespace Zametek.View.ProjectPlan
                 m_UpdateCursorSub?.Dispose();
                 m_UpdateThemeSub?.Dispose();
                 m_CompilationErrorSub?.Dispose();
+                m_ProjectStartSub?.Dispose();
+                m_TodaySub?.Dispose();
                 m_ToastManager?.Uninstall();
 
                 // Qualified because this control is no longer a TopLevel itself, as it was when it
@@ -128,6 +137,16 @@ namespace Zametek.View.ProjectPlan
                     .ObserveOn(RxSchedulers.MainThreadScheduler)
                     .Subscribe(ShowCompilationError);
 
+                m_ProjectStartSub = m_ViewModel.WhenAnyValue(main => main.ProjectStart)
+                    .Throttle(PickerSettleTime)
+                    .ObserveOn(RxSchedulers.MainThreadScheduler)
+                    .Subscribe(date => SetPicker(ProjectStartPicker, date));
+
+                m_TodaySub = m_ViewModel.WhenAnyValue(main => main.Today)
+                    .Throttle(PickerSettleTime)
+                    .ObserveOn(RxSchedulers.MainThreadScheduler)
+                    .Subscribe(date => SetPicker(TodayPicker, date));
+
                 m_ViewModel.SelectedTheme = InitialTheme;
             }
         }
@@ -139,8 +158,44 @@ namespace Zametek.View.ProjectPlan
             m_UpdateCursorSub?.Dispose();
             m_UpdateThemeSub?.Dispose();
             m_CompilationErrorSub?.Dispose();
+            m_ProjectStartSub?.Dispose();
+            m_TodaySub?.Dispose();
             m_ToastManager?.Uninstall();
         }
+
+        // The plan sets the pickers (SetPicker), and only a date that the user picks changes the plan. A load on another
+        // thread can show the date of a reset for a moment: with a binding, the picker then wrote that date to the plan.
+        // The picker raises SelectedDateChanged later, through the dispatcher, and so a flag around the set cannot tell
+        // the two apart: the date that the plan gave last can. The event of a reset can come when the plan has its next
+        // date, but before the picker shows it.
+        private void ProjectStart_SelectedDateChanged(object? sender, SelectionChangedEventArgs e)
+        {
+            if (m_ViewModel is not null && PickedDay(ProjectStartPicker, m_ViewModel.ProjectStart) is DateTimeOffset date)
+            {
+                m_ViewModel.ProjectStart = date;
+            }
+        }
+
+        private void Today_SelectedDateChanged(object? sender, SelectionChangedEventArgs e)
+        {
+            if (m_ViewModel is not null && PickedDay(TodayPicker, m_ViewModel.Today) is DateTimeOffset date)
+            {
+                m_ViewModel.Today = date;
+            }
+        }
+
+        private void SetPicker(CalendarDatePicker picker, DateTimeOffset date)
+        {
+            m_PickerDates[picker] = date.Date;
+            picker.SelectedDate = date.Date;
+        }
+
+        private DateTimeOffset? PickedDay(CalendarDatePicker picker, DateTimeOffset current) =>
+            picker.SelectedDate is DateTime day
+            && day.Date != current.Date
+            && !(m_PickerDates.TryGetValue(picker, out DateTime given) && given == day.Date)
+                ? new DateTimeOffset(day.Date, current.Offset)
+                : null;
 
         private void Exit_Click(object? sender, RoutedEventArgs e)
         {

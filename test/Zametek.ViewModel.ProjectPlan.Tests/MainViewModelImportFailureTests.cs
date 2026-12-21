@@ -1,4 +1,3 @@
-using Dock.Model.Core;
 using Microsoft.Extensions.Logging.Abstractions;
 using ReactiveUI;
 using Shouldly;
@@ -283,8 +282,7 @@ namespace Zametek.ViewModel.ProjectPlan.Tests
                     new DateTimeCalculator(TimeProvider.System),
                     CoreViewModelFixture.CreateUIDispatcher());
                 Main = new MainViewModel(
-                    DoNothingProxy.Of<IFactory>(),
-                    DoNothingProxy.Of<IDockSerializer>(),
+                    DoNothingProxy.Of<IWorkspacesViewModel>(),
                     DoNothingProxy.Of<IDataGridLayoutManager>(),
                     Manager,
                     core,

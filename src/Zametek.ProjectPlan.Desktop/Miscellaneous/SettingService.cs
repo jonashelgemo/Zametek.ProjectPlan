@@ -16,7 +16,6 @@ namespace Zametek.ProjectPlan.Desktop
         #region Fields
 
         private readonly Lock m_Lock;
-        private string m_DockLayout;
         private readonly List<DataGridModel> m_DataGridLayouts;
 
         #endregion
@@ -25,17 +24,13 @@ namespace Zametek.ProjectPlan.Desktop
 
         public SettingService(
             string settingsFilename,
-            string dockLayoutFilename,
             string dataGridLayoutFilename)
             : base(settingsFilename)
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(settingsFilename);
-            ArgumentException.ThrowIfNullOrWhiteSpace(dockLayoutFilename);
             ArgumentException.ThrowIfNullOrWhiteSpace(dataGridLayoutFilename);
-            DockLayoutFilename = dockLayoutFilename;
             DataGridLayoutFilename = dataGridLayoutFilename;
             m_Lock = new();
-            m_DockLayout = string.Empty;
             m_DataGridLayouts = [];
             string? directory = Path.GetDirectoryName(SettingsFilename);
 
@@ -53,13 +48,6 @@ namespace Zametek.ProjectPlan.Desktop
                     "Could not read the settings file {SettingsFile}, and so the default settings are in use. The file is now {UnreadableSettingsFile}",
                     SettingsFilename,
                     UnreadableSettingsFilename ?? SettingsFilename);
-            }
-
-            if (File.Exists(DockLayoutFilename))
-            {
-                using StreamReader reader = File.OpenText(DockLayoutFilename);
-                string content = reader.ReadToEnd();
-                m_DockLayout = content;
             }
 
             if (File.Exists(DataGridLayoutFilename))
@@ -89,20 +77,8 @@ namespace Zametek.ProjectPlan.Desktop
 
         #endregion
 
-        // Each of the three files goes to a temporary file first, which then takes the place of the file. Thus, a write
+        // Each of the two files goes to a temporary file first, which then takes the place of the file. Thus, a write
         // that does not finish leaves the file that was there (see FileStreamHelper.Replace).
-
-        private void SaveDockLayout()
-        {
-            lock (m_Lock)
-            {
-                FileStreamHelper.Replace(DockLayoutFilename, stream =>
-                {
-                    using var writer = new StreamWriter(stream, leaveOpen: true);
-                    writer.WriteLine(DockLayout);
-                });
-            }
-        }
 
         private void SaveDataGridLayout()
         {
@@ -153,22 +129,6 @@ namespace Zametek.ProjectPlan.Desktop
                 {
                     m_AppSettingsModel = m_AppSettingsModel with { ProjectDirectory = value };
                     SaveSettings();
-                }
-            }
-        }
-
-        public override string DockLayout
-        {
-            get
-            {
-                return m_DockLayout;
-            }
-            set
-            {
-                lock (m_Lock)
-                {
-                    m_DockLayout = value;
-                    SaveDockLayout();
                 }
             }
         }

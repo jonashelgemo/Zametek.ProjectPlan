@@ -4,7 +4,7 @@ This document describes how a change of project state moves through the applicat
 
 > **Transparency note:** Claude AI (Anthropic) worked alongside the maintainer to develop many of the refinements in this document. These refinements are the bulk-update gating, `MuteWhile`, the threading discipline, and the performance rework that they came from. Claude AI also helped to develop this document itself.
 
-Everything in this document is about [`CoreViewModel`](../src/Zametek.ViewModel.ProjectPlan/Core/CoreViewModel.cs). It is the hub that owns the project model. The manager view models connect to it: the Gantt, resource, earned-value and scenario charts, the arrow and vertex graphs, tracking, output and metrics. The schedule simulation also connects to it, but it is not part of the cascade (rule 13). Three docks show it: "Simulation", "Simulation Chart" and "Simulation Metrics".
+Everything in this document is about [`CoreViewModel`](../src/Zametek.ViewModel.ProjectPlan/Core/CoreViewModel.cs). It is the hub that owns the project model. The manager view models connect to it: the Gantt, resource, earned-value and scenario charts, the arrow and vertex graphs, tracking, output and metrics. The schedule simulation also connects to it, but it is not part of the cascade (rule 13). The workspace "Risk" shows it: the settings and the chart of the page "Simulation", and the page "Simulation Metrics".
 
 ---
 
@@ -297,7 +297,7 @@ These rules are important. Several of them came from deadlocks and double-build 
 
     The core owns the settings of the simulation (`SimulationSettings`) and its last result (`SimulationSummary`), as it owns the metrics. Both belong to the scenario, and the project file holds them. A setter marks the scenario as modified, except while a scenario loads or resets, and a getter takes no lock. `ResetProjectScenario()` puts back the defaults and no result, and it adds one to `ProjectScenarioRevision`. A run records that revision. When it changes, the run stops and its result is thrown away.
 
-    The panel keeps no state of its own for this. Three docks show the one view model, `SimulationChartManagerViewModel`. It is the dock "Simulation Chart". The docks "Simulation" and "Simulation Metrics" are thin view models that hold it. The name of the scenario in the first of them follows `TitleRevision`, as the title bar does. A result that a file holds reaches the panel through a pipeline of its own. The panel decides whether it made a result with `ReferenceEquals`, and not with the pipeline that presents the display settings.
+    The panel keeps no state of its own for this. Three panels of the workspace "Risk" show the one view model, `SimulationChartManagerViewModel`. It is the chart of the page "Simulation". The settings beside that chart and the page "Simulation Metrics" are thin view models that hold it. The name of the scenario in the first of them follows `TitleRevision`, as the title bar does. A result that a file holds reaches the panel through a pipeline of its own. The panel decides whether it made a result with `ReferenceEquals`, and not with the pipeline that presents the display settings.
 
 14. **A compilation and its cascade run without `m_Lock`. Four checks decide what happens to their results.**
 
@@ -631,7 +631,7 @@ A change that an event carries is not moved. The state of a command (`CanExecute
 
 The large projects group their files by function. The command line, view model and view projects each have a folder for every feature. They also have a folder for every group of classes that work together. Examples are `ActivityManagement`, `Xlsx`, `Server`, `Charts` and `DataGrid`. Records, helpers and enums of one function sit side by side in its folder.
 
-`Miscellaneous` holds only the files that have no function of their own. These are the stand-ins of the host, such as `AvaloniaUIDispatcher` and `DialogService`, and small helpers for dates and text. A helper that one dock alone uses sits in the folder of that dock. A helper that several folders use stays in `Miscellaneous`, unless it has a function of its own.
+`Miscellaneous` holds only the files that have no function of their own. These are the stand-ins of the host, such as `AvaloniaUIDispatcher` and `DialogService`, and small helpers for dates and text. A helper that one panel alone uses sits in the folder of that panel. A helper that several folders use stays in `Miscellaneous`, unless it has a function of its own.
 
 `Contracts` and `Exceptions` stay folders by kind, even when they hold one file. The root of a project holds its top-level classes, such as `Program` and `MainViewModel`. A small project, such as the engine, groups its files by kind: `Contracts`, `Models`, `Exceptions` and `Miscellaneous`.
 

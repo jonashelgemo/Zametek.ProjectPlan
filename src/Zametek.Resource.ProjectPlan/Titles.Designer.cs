@@ -411,5 +411,131 @@ namespace Zametek.Resource.ProjectPlan {
                 return ResourceManager.GetString("Title_WorkStreamSettingsView", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Plan.
+        /// </summary>
+        public static string Title_WorkspacePlan {
+            get {
+                return ResourceManager.GetString("Title_WorkspacePlan", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Graphs.
+        /// </summary>
+        public static string Title_WorkspaceGraphs {
+            get {
+                return ResourceManager.GetString("Title_WorkspaceGraphs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Resources.
+        /// </summary>
+        public static string Title_WorkspaceResources {
+            get {
+                return ResourceManager.GetString("Title_WorkspaceResources", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tracking.
+        /// </summary>
+        public static string Title_WorkspaceTracking {
+            get {
+                return ResourceManager.GetString("Title_WorkspaceTracking", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Risk.
+        /// </summary>
+        public static string Title_WorkspaceRisk {
+            get {
+                return ResourceManager.GetString("Title_WorkspaceRisk", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Scenarios.
+        /// </summary>
+        public static string Title_WorkspaceScenarios {
+            get {
+                return ResourceManager.GetString("Title_WorkspaceScenarios", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Settings.
+        /// </summary>
+        public static string Title_WorkspaceSettings {
+            get {
+                return ResourceManager.GetString("Title_WorkspaceSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Calendar.
+        /// </summary>
+        public static string Title_PageCalendar {
+            get {
+                return ResourceManager.GetString("Title_PageCalendar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Work Streams.
+        /// </summary>
+        public static string Title_PageWorkStreams {
+            get {
+                return ResourceManager.GetString("Title_PageWorkStreams", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Resources.
+        /// </summary>
+        public static string Title_PageResources {
+            get {
+                return ResourceManager.GetString("Title_PageResources", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Progress.
+        /// </summary>
+        public static string Title_PageProgress {
+            get {
+                return ResourceManager.GetString("Title_PageProgress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Effort.
+        /// </summary>
+        public static string Title_PageEffort {
+            get {
+                return ResourceManager.GetString("Title_PageEffort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Earned Value.
+        /// </summary>
+        public static string Title_PageEarnedValue {
+            get {
+                return ResourceManager.GetString("Title_PageEarnedValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Simulation.
+        /// </summary>
+        public static string Title_PageSimulation {
+            get {
+                return ResourceManager.GetString("Title_PageSimulation", resourceCulture);
+            }
+        }
     }
 }

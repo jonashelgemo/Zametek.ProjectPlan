@@ -220,7 +220,6 @@ namespace Zametek.ProjectPlan.Desktop
                             // On the thread pool: the stop awaits its connections, and the UI thread waits here.
                             Task.Run(agentHost.StopAsync).Wait(s_AgentHostStopLimit);
                             projectRecovery.End(keepCopy: s_ErrorHandler?.IsEnding == true);
-                            mainViewModel.CloseLayout();
                             Log.Information("Application shutting down");
                             Log.CloseAndFlush();
                         };
@@ -248,7 +247,6 @@ namespace Zametek.ProjectPlan.Desktop
                                 Resource.ProjectPlan.Messages.Message_ProjectUnsavedChanges),
                             close: () =>
                             {
-                                mainViewModel.CloseLayout();
                                 mainWindow.Close();
                             },
                             reportFailure: ex => Log.Error(ex, "The check before the close of the main window failed"));

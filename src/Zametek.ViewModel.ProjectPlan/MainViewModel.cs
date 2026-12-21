@@ -1,6 +1,3 @@
-using Dock.Model.Controls;
-using Dock.Model.Core;
-using Dock.Model.ReactiveUI.Controls;
 using Microsoft.Extensions.Logging;
 using ReactiveUI;
 using System.Diagnostics;
@@ -79,8 +76,6 @@ namespace Zametek.ViewModel.ProjectPlan
                 }
             ];
 
-        private readonly IFactory m_DockFactory;
-        private readonly IDockSerializer m_DockSerializer;
         private readonly IDataGridLayoutManager m_DataGridLayoutManager;
         private readonly IProjectScenarioManagerViewModel m_ProjectScenarioManagerViewModel;
         private readonly ICoreViewModel m_CoreViewModel;
@@ -101,8 +96,7 @@ namespace Zametek.ViewModel.ProjectPlan
         #region Ctors
 
         public MainViewModel(
-            IFactory dockFactory,
-            IDockSerializer dockSerializer,
+            IWorkspacesViewModel workspaces,
             IDataGridLayoutManager dataGridLayoutManager,
             IProjectScenarioManagerViewModel projectScenarioManagerViewModel,
             ICoreViewModel coreViewModel,
@@ -113,8 +107,7 @@ namespace Zametek.ViewModel.ProjectPlan
             IServiceProvider serviceProvider,
             ILogger<MainViewModel> logger)
         {
-            ArgumentNullException.ThrowIfNull(dockFactory);
-            ArgumentNullException.ThrowIfNull(dockSerializer);
+            ArgumentNullException.ThrowIfNull(workspaces);
             ArgumentNullException.ThrowIfNull(dataGridLayoutManager);
             ArgumentNullException.ThrowIfNull(projectScenarioManagerViewModel);
             ArgumentNullException.ThrowIfNull(coreViewModel);
@@ -126,8 +119,7 @@ namespace Zametek.ViewModel.ProjectPlan
             ArgumentNullException.ThrowIfNull(logger);
             m_Lock = new();
             m_Logger = logger;
-            m_DockFactory = dockFactory;
-            m_DockSerializer = dockSerializer;
+            Workspaces = workspaces;
             m_DataGridLayoutManager = dataGridLayoutManager;
             m_ProjectScenarioManagerViewModel = projectScenarioManagerViewModel;
             m_CoreViewModel = coreViewModel;
@@ -347,22 +339,13 @@ namespace Zametek.ViewModel.ProjectPlan
             m_CoreViewModel.AutoCompile = true;
 
             ResetProject();
-#if DEBUG
-            DebugFactoryEvents(m_DockFactory);
-#endif
-            RestoreLayout();
         }
 
         #endregion
 
         #region Properties
 
-        private IRootDock? m_Layout;
-        public IRootDock? Layout
-        {
-            get => m_Layout;
-            set => this.RaiseAndSetIfChanged(ref m_Layout, value);
-        }
+        public IWorkspacesViewModel Workspaces { get; }
 
         private bool m_IsMainBusy;
         private bool IsMainBusy
@@ -374,102 +357,6 @@ namespace Zametek.ViewModel.ProjectPlan
         #endregion
 
         #region Private Methods
-
-        private static void DebugFactoryEvents(IFactory factory)
-        {
-            factory.ActiveDockableChanged += (_, args) =>
-            {
-                Debug.WriteLine($"[ActiveDockableChanged] Title='{args.Dockable?.Title}'");
-            };
-
-            factory.FocusedDockableChanged += (_, args) =>
-            {
-                Debug.WriteLine($"[FocusedDockableChanged] Title='{args.Dockable?.Title}'");
-            };
-
-            factory.DockableAdded += (_, args) =>
-            {
-                Debug.WriteLine($"[DockableAdded] Title='{args.Dockable?.Title}'");
-            };
-
-            factory.DockableRemoved += (_, args) =>
-            {
-                Debug.WriteLine($"[DockableRemoved] Title='{args.Dockable?.Title}'");
-            };
-
-            factory.DockableClosed += (_, args) =>
-            {
-                Debug.WriteLine($"[DockableClosed] Title='{args.Dockable?.Title}'");
-            };
-
-            factory.DockableMoved += (_, args) =>
-            {
-                Debug.WriteLine($"[DockableMoved] Title='{args.Dockable?.Title}'");
-            };
-
-            factory.DockableSwapped += (_, args) =>
-            {
-                Debug.WriteLine($"[DockableSwapped] Title='{args.Dockable?.Title}'");
-            };
-
-            factory.DockablePinned += (_, args) =>
-            {
-                Debug.WriteLine($"[DockablePinned] Title='{args.Dockable?.Title}'");
-            };
-
-            factory.DockableUnpinned += (_, args) =>
-            {
-                Debug.WriteLine($"[DockableUnpinned] Title='{args.Dockable?.Title}'");
-            };
-
-            factory.WindowOpened += (_, args) =>
-            {
-                Debug.WriteLine($"[WindowOpened] Title='{args.Window?.Title}'");
-            };
-
-            factory.WindowClosed += (_, args) =>
-            {
-                Debug.WriteLine($"[WindowClosed] Title='{args.Window?.Title}'");
-            };
-
-            factory.WindowClosing += (_, args) =>
-            {
-                // NOTE: Set to True to cancel window closing.
-#if false
-                args.Cancel = true;
-#endif
-                Debug.WriteLine($"[WindowClosing] Title='{args.Window?.Title}', Cancel={args.Cancel}");
-            };
-
-            factory.WindowAdded += (_, args) =>
-            {
-                Debug.WriteLine($"[WindowAdded] Title='{args.Window?.Title}'");
-            };
-
-            factory.WindowRemoved += (_, args) =>
-            {
-                Debug.WriteLine($"[WindowRemoved] Title='{args.Window?.Title}'");
-            };
-
-            factory.WindowMoveDragBegin += (_, args) =>
-            {
-                // NOTE: Set to True to cancel window dragging.
-#if false
-                args.Cancel = true;
-#endif
-                Debug.WriteLine($"[WindowMoveDragBegin] Title='{args.Window?.Title}', Cancel={args.Cancel}, X='{args.Window?.X}', Y='{args.Window?.Y}'");
-            };
-
-            factory.WindowMoveDrag += (_, args) =>
-            {
-                Debug.WriteLine($"[WindowMoveDrag] Title='{args.Window?.Title}', X='{args.Window?.X}', Y='{args.Window?.Y}");
-            };
-
-            factory.WindowMoveDragEnd += (_, args) =>
-            {
-                Debug.WriteLine($"[WindowMoveDragEnd] Title='{args.Window?.Title}', X='{args.Window?.X}', Y='{args.Window?.Y}");
-            };
-        }
 
         private void ToggleShowDates() => ShowDates = !ShowDates;
 
@@ -1145,12 +1032,6 @@ namespace Zametek.ViewModel.ProjectPlan
         {
             lock (m_Lock)
             {
-                // Docks.
-                //DockSerializer serializer = new(m_ServiceProvider);
-                string layoutContent = m_DockSerializer.Serialize(Layout);
-                m_SettingService.DockLayout = layoutContent;
-
-                // DataGrids.
                 m_DataGridLayoutManager.SaveDataGridModels();
             }
         }
@@ -1177,90 +1058,10 @@ namespace Zametek.ViewModel.ProjectPlan
             }
         }
 
-        public void RestoreLayout()
-        {
-            lock (m_Lock)
-            {
-                // Docks.
-                string layoutContent = m_SettingService.DockLayout;
-
-                if (!string.IsNullOrWhiteSpace(layoutContent))
-                {
-                    //DockSerializer serializer = new(m_ServiceProvider);
-                    try
-                    {
-                        m_Layout = m_DockSerializer.Deserialize<RootDock>(layoutContent);
-                    }
-                    catch (Exception ex)
-                    {
-                        // The persisted dock layout is corrupt or incompatible - reset to default.
-                        m_Logger.LogWarning(ex, "Could not read the saved dock layout, and so the default layout is in use");
-                        m_Layout = null;
-                    }
-                }
-
-                if (m_Layout is not null)
-                {
-                    // A layout persisted by an earlier app version may lack tools
-                    // that the current version adds. Discard it in that case so the
-                    // default layout is used and the new tools actually appear.
-                    IRootDock? defaultLayout = m_DockFactory.CreateLayout();
-
-                    if (defaultLayout is not null
-                        && !DockLayoutHelper.CollectToolIds(defaultLayout).IsSubsetOf(DockLayoutHelper.CollectToolIds(m_Layout)))
-                    {
-                        m_Logger.LogWarning("The saved dock layout does not have each tool of this version, and so the default layout is in use");
-                        m_Layout = defaultLayout;
-                    }
-                }
-
-                m_Layout ??= m_DockFactory.CreateLayout();
-
-                if (m_Layout is not null)
-                {
-                    m_DockFactory.InitLayout(m_Layout);
-                }
-
-                // DataGrids.
-                // DataGrids are restored automatically during initialization.
-            }
-        }
-
-        public void CloseLayout()
-        {
-            lock (m_Lock)
-            {
-                if (Layout is IDock dock)
-                {
-                    if (dock.Close.CanExecute(null))
-                    {
-                        dock.Close.Execute(null);
-                    }
-                }
-            }
-        }
-
         public void ResetLayout()
         {
             lock (m_Lock)
             {
-                // Docks.
-                if (Layout is not null)
-                {
-                    if (Layout.Close.CanExecute(null))
-                    {
-                        Layout.Close.Execute(null);
-                    }
-                }
-
-                IRootDock? layout = m_DockFactory.CreateLayout();
-                if (layout is not null)
-                {
-                    Layout = layout;
-                    m_DockFactory.InitLayout(layout);
-                }
-
-                // DataGrids.
                 m_DataGridLayoutManager.ResetDataGridModels();
             }
         }

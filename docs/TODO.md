@@ -40,7 +40,7 @@ This file lists the maintainer-internal engineering intents that must version wi
 
 - [ ] **Let one reader read the holiday rules** *(2026-11-23, from the review of `src`, `test` and `pkg`)*
 
-  The calendar reads a holiday rule with Ical.Net. The dock of the holidays reads the same text with a reader of its own, `RecurrencePatternHelper`, which knows less of RFC 5545. Two results:
+  The calendar reads a holiday rule with Ical.Net. The page "Calendar" of the workspace "Settings" reads the same text with a reader of its own, `RecurrencePatternHelper`, which knows less of RFC 5545. Two results:
 
   1. **A rule that changes.** `ParseDay` gives Monday for a day that it does not know, and thus `BYDAY=-1FR` becomes `BYDAY=MO`. `ToRule` ignores the parts that it does not know. After an add, a remove or an edit of one holiday, `UpdateHolidaySettingsToCore` writes each holiday again, from the rule that the reader made. The schedule then changes with no message.
   2. **The edit dialog.** The review reported that the dialog keeps only the first value of `BYMONTHDAY`, `BYMONTH` and `BYSETPOS`.
@@ -51,7 +51,7 @@ This file lists the maintainer-internal engineering intents that must version wi
 
   *(2026-11-24)* The reader of the calendar (Ical.Net) takes less than the other two. It takes no prefix `RRULE:` and no space before a name or around `=`. It also takes no part that RFC 5545 does not have, and no value out of its range. The other two took such a rule, and the load of a scenario with the custom calendar then ended with the exception of Ical.Net. Since 0.11.0-beta.3, the check, the import and the desktop also read each rule with Ical.Net (`HolidayRuleCheck.FindCalendarProblem`). They refuse a rule that it cannot read, in each mode of the calendar.
 
-  *(2026-11-23)* Since 0.11.0-beta.3, the desktop refuses a file, a recovery copy or an import with a rule that `RecurrencePatternHelper` cannot read (`HolidayRuleCheck.FindReadProblem`). Before, the dock of the holidays threw on the main thread with no catch, and the application ended. `zpp` does not do this check. When the dock can show each rule that the calendar reads, remove this refusal.
+  *(2026-11-23)* Since 0.11.0-beta.3, the desktop refuses a file, a recovery copy or an import with a rule that `RecurrencePatternHelper` cannot read (`HolidayRuleCheck.FindReadProblem`). Before, the holidays view threw on the main thread with no catch, and the application ended. `zpp` does not do this check. When the page "Calendar" can show each rule that the calendar reads, remove this refusal.
 
   Keep the text of the rule as the model. Show a rule that the dialog cannot make as text that the user cannot change there.
 
@@ -161,7 +161,7 @@ This file lists the maintainer-internal engineering intents that must version wi
 
   The desktop application does not call `PlanCheck`. `SimulationTargetHelper.FinishTimeByEndOf` adds one day to the target date, and the getter of `TargetFinishTime` calculates the target at each read. Thus, a target date at the end of the range of dates throws in the getter and in each save. The setter reads the getter first, so the user cannot change the target. Only a program writes a target date today, and thus the risk is low. Nobody ran this.
 
-  *(2026-11-23)* Since 0.11.0-beta.3, the desktop does one check before the load of a file and of a recovery copy (`HolidayRuleCheck.FindProblem`). The check reads the holiday rules and the number of the holidays. It also refuses a rule that the dock of the holidays cannot read, for an import too. It still does none of the checks of `PlanCheck`.
+  *(2026-11-23)* Since 0.11.0-beta.3, the desktop does one check before the load of a file and of a recovery copy (`HolidayRuleCheck.FindProblem`). The check reads the holiday rules and the number of the holidays. It also refuses a rule that the page "Calendar" cannot read, for an import too. It still does none of the checks of `PlanCheck`.
 
   Decide if the application does the checks of the dates of `PlanCheck` at the load of a file too.
 
@@ -195,9 +195,9 @@ This file lists the maintainer-internal engineering intents that must version wi
 
 - [ ] **Run Reset Layout and Save Layout on the UI thread** *(2026-11-14, from the review of `src`)*
 
-  `ResetLayoutAsync` and `SaveLayoutAsync` of `MainViewModel` call `ResetLayout` and `SaveLayout` through `Task.Run`. On the pool thread, `ResetLayout` holds `m_Lock` of `MainViewModel`. Under the lock, it closes the dock layout, sets `Layout`, starts the new layout and calls `DataGridLayoutManager.ResetDataGridModels()`. Each reset action is `DataGridPersistLayoutBehavior.ResetDataGridModel`, which calls `Dispatcher.UIThread.Invoke` and waits. The setters of `ShowDates` and `UseClassicDates`, and `CloseLayout`, take the same lock on the UI thread. If the UI thread waits for the lock at that moment, the two threads wait for each other, and the application stops.
+  `ResetLayoutAsync` and `SaveLayoutAsync` of `MainViewModel` call `ResetLayout` and `SaveLayout` through `Task.Run`. On the pool thread, `ResetLayout` holds `m_Lock` of `MainViewModel`. Under the lock, it calls `DataGridLayoutManager.ResetDataGridModels()`. Each reset action is `DataGridPersistLayoutBehavior.ResetDataGridModel`, which calls `Dispatcher.UIThread.Invoke` and waits. The setters of `ShowDates` and `UseClassicDates` take the same lock on the UI thread. If the UI thread waits for the lock at that moment, the two threads wait for each other, and the application stops.
 
-  The two methods also use Dock objects off the UI thread. `ResetActions` is a plain list, and the UI thread changes it when a grid attaches or detaches. Call the two methods on the UI thread, without `Task.Run`. Then the lock is not necessary around the Dock calls. The Debug assertion of the entry "Add a Debug assertion for the locks that the application holds when it announces a change" finds this site. Nobody reproduced the deadlock.
+  The two methods also read `ResetActions` off the UI thread. It is a plain list, and the UI thread changes it when a grid attaches or detaches. Call the two methods on the UI thread, without `Task.Run`. The Debug assertion of the entry "Add a Debug assertion for the locks that the application holds when it announces a change" finds this site. Nobody reproduced the deadlock.
 
 - [ ] **Do not read `OrderableActivities` on the thread of a compile** *(2026-11-14, from the review of `src`)*
 
@@ -221,10 +221,9 @@ This file lists the maintainer-internal engineering intents that must version wi
 
   The cascades of the core use `IsBulkUpdating` and `MuteWhile` for this purpose. Find what the check protects. Then replace it with these two, or arm again at the end of the busy scope.
 
-- [ ] **Do two smaller things for input that is not trusted** *(2026-11-14, from the review of `src`)*
+- [ ] **Read only the MS Project format that the import offers** *(2026-11-14, from the review of `src`)*
 
-  1. **The dock layout.** `MainViewModel.RestoreLayout` gives `DockLayout.json` to the `DockSerializer` of `Dock.Serializer.Newtonsoft`. The review reported that this serializer reads type names from the file, with no binder. Nobody confirmed this in the source code of the package. The file is in the settings folder of the user, and thus the risk is low. If the report is correct, do a check of the type names against the types of Dock before the read.
-  2. **The MS Project reader.** `MicrosoftProjectFileImporter` uses `UniversalProjectReader`, which finds the format from the contents of the file. It reads many formats that the import dialog does not offer. Use a reader for the one format, if MPXJ.Net has one. If it has none, do a check of the first bytes of the file before the read.
+  `MicrosoftProjectFileImporter` uses `UniversalProjectReader`, which finds the format from the contents of the file. It reads many formats that the import dialog does not offer. Use a reader for the one format, if MPXJ.Net has one. If it has none, do a check of the first bytes of the file before the read.
 
 - [ ] **Change a day number to a date for a chart without a count from the project start** *(2026-11-14, from the review of `src`)*
 
@@ -274,7 +273,7 @@ This file lists the maintainer-internal engineering intents that must version wi
 
   Each project file gives the versions of its packages. Avalonia and ReactiveUI.Avalonia are in six project files each. A bump must change each file, and nothing stops two projects with two versions. No lock file exists, and thus a restore can take another transitive version on another day. `dependabot.yml` watches only `github-actions`.
 
-  Add `Directory.Packages.props` (central package management). Then decide about lock files (`RestorePackagesWithLockFile`) for the programs. Add the `nuget` ecosystem to Dependabot, with `ignore` rules for the packages that the repository holds on purpose. These are Dock (after 12.1.0.6, it needs ReactiveUI 26), SkiaSharp 4 and Svg.Skia from 5.2 (they break Linux), `Microsoft.Extensions.*` 11 and xunit v3.
+  Add `Directory.Packages.props` (central package management). Then decide about lock files (`RestorePackagesWithLockFile`) for the programs. Add the `nuget` ecosystem to Dependabot, with `ignore` rules for the packages that the repository holds on purpose. These are SkiaSharp 4 and Svg.Skia from 5.2 (they break Linux), `Microsoft.Extensions.*` 11 and xunit v3.
 
   On 2026-11-14, the packages that follow were behind, and the review knows no reason to hold them. Each line gives the version in use, and then the newest version. Do a check of each one before a bump.
 
@@ -417,13 +416,13 @@ This file lists the maintainer-internal engineering intents that must version wi
 
   The last two changes make a maximum finish a deadline in a simulation. In a compile, a maximum finish pins the activity, and a plan that cannot meet it has an error. For a deadline of the whole project, the target of the simulation already gives the chance without this problem. Decide which change to make.
 
-- [ ] **Let the date of the target in the dock "Simulation" write the target date** *(2026-11-15, left from the target date of the simulation)*
+- [ ] **Let the date of the target in the simulation settings write the target date** *(2026-11-15, left from the target date of the simulation)*
 
   Since 0.11.0-beta.2, `SimulationSettings` can give the target as a date (`TargetFinishDateTime`). The project is done by the end of that date: "done by June 30" is "done by the end of June 30". `zpp`, the server and the application use the date, and a save keeps it. [The project file](PROJECT-FILE.md#times-and-constraints) gives the rule.
 
-  The dock "Simulation" does not write the date. Its date gives a number of days, as before, and a number from the user removes the target date of a file. Thus, a target that a user gives as a date in the dock does not follow a change of the calendar.
+  The simulation settings (workspace "Risk") do not write the date. Its date gives a number of days, as before, and a number from the user removes the target date of a file. Thus, a target that a user gives as a date in the settings does not follow a change of the calendar.
 
-  Let the date of the dock write `TargetFinishDateTime`. The date of the dock is the date that the application shows for a finish. Without classic dates, that is the first working day after the target date. The Excel export and import have only the number of days. Decide if they need the date.
+  Let the date of the settings write `TargetFinishDateTime`. The date of the settings is the date that the application shows for a finish. Without classic dates, that is the first working day after the target date. The Excel export and import have only the number of days. Decide if they need the date.
 
 - [ ] **Put Inter into the chart SVG files** *(2026-11-12, from the smoke test of v0.11.0-beta)*
 
@@ -467,13 +466,9 @@ This file lists the maintainer-internal engineering intents that must version wi
 
   Righting Software compresses a plan with better resources. A senior developer finishes an activity sooner, but costs more. zpp cannot show this today. A factor on the resource, for example 0.8, can scale the duration of each activity that the resource does. With the operator `OR`, the duration then depends on the resource that the scheduler selects, and the priority list must allow for this. The simulation and the Rust port must give the same result. Until then, a client gives the activities of the senior shorter estimates and targets them at that resource.
 
-- [ ] **Remove System.Reactive when DynamicData and Dock have no dependency on Rx** *(2026-08-02, last checked 2026-11-20)*
+- [ ] **Remove System.Reactive when DynamicData has no dependency on Rx** *(2026-08-02, last checked 2026-11-20)*
 
   ReactiveUI 24 no longer uses System.Reactive. But removal has no value while other packages still depend on it. Thus, the assembly ships in all cases.
-
-  **Dock.** Dock now ships two lanes. The Dock documentation recommends the suffixed System.Reactive lane (`Dock.Model.ReactiveUI.Reactive`, with `ReactiveUI.Reactive`). It calls the unsuffixed family the optional ReactiveUI.Primitives lane (`docfx/articles/dock-reactiveui.md` in the Dock repository).
-
-  The unsuffixed lane keeps `System.Reactive`. Version 12.1.5 of `Dock.Model.ReactiveUI` declares `System.Reactive` 7.0.0, and so does the suffixed twin. On Dock master, the props file `build/ReactiveUI.Primitives.props` of the unsuffixed project references `ReactiveUI` and `System.Reactive` together. Thus, the Dock gate can stay closed for good. The earlier expectation, that the next unsuffixed release drops the reference, does not hold.
 
   **DynamicData.** `DynamicData` is the remaining hard blocker in released packages. Version 9.5.0 (2026-10-13) declares `System.Reactive` 6.1.0, and no suffixed twin exists. PR [reactivemarbles/DynamicData#1116](https://github.com/reactivemarbles/DynamicData/pull/1116) migrates DynamicData to ReactiveUI.Primitives. It is open, and it has conflicts with main.
 
@@ -481,17 +476,17 @@ This file lists the maintainer-internal engineering intents that must version wi
 
   On 2026-11-20, version 9.5.0 was still the newest version, and the PR had no later comment. nuget.org had no package of the DynamicData maintainers for Primitives.
 
-  **Watch.** Watch for the separate DynamicData package for Primitives, and for a Dock release whose unsuffixed package drops `System.Reactive`. If both packages keep the dependency, the assembly ships in all cases, and you cannot complete this entry. Then decide whether to delete the entry.
+  **Watch.** Watch for the separate DynamicData package for Primitives. If DynamicData keeps the dependency, the assembly ships in all cases, and you cannot complete this entry. Then decide whether to delete the entry.
 
   **Caution for version bumps.** This repository is deliberately in the unsuffixed Primitives lane. Do not adopt a package with the suffix `.Reactive`. The two families have distinct type identities, and you must not mix them.
 
-  **After both gates open.** Examine the migration of the own Rx use of this repository to `ReactiveUI.Primitives`. The migration must close these gaps:
+  **After the gate opens.** Examine the migration of the own Rx use of this repository to `ReactiveUI.Primitives`. The migration must close these gaps:
 
   - `FromEventPattern` does not exist. Two uses are the collection-changed bridges in the effort tracking manager.
   - `Subject` and `BehaviorSubject` do not exist. Primitives has different "Signal" abstractions.
   - `Observable.Create` does not exist. `MuteWhile` uses it.
 
-  **Starting points.** Comments above the `System.Reactive` reference in `Zametek.Graphs.Avalonia.csproj` and the Dock and DynamicData block in `Zametek.ViewModel.ProjectPlan.csproj` mark the places. The bridge `ObservableExtensions.ObserveOn(ISequencer)` is the seam where the unwinding starts.
+  **Starting points.** Comments above the `System.Reactive` reference in `Zametek.Graphs.Avalonia.csproj` and the DynamicData block in `Zametek.ViewModel.ProjectPlan.csproj` mark the places. The bridge `ObservableExtensions.ObserveOn(ISequencer)` is the seam where the unwinding starts.
 
 - [ ] **Remove `SyncedMultiComboBox` when Ursa follows `SelectedItems`** *(2026-10-31)*
 
@@ -512,12 +507,6 @@ This file lists the maintainer-internal engineering intents that must version wi
 - [ ] **Reduce UI-thread reads of locked view-model getters** *(2026-08-04)*
 
   A dotnet-trace profile of a burst of edits showed several seconds of Monitor contention. Bindings read locked getters again while the background compile cascade held the locks. Most of the contention disappeared with the fix for `IsBusy`. If input hitches appear again under heavy background activity, prefer lock-free snapshots (volatile fields or immutable models) for hot bound properties.
-
-- [ ] **Consider a report to Dock about the float and re-dock behavior** *(2026-08-02, optional)*
-
-  Under Dock 12.1, a drop can return a floating tool to the layout. Then Dock materializes the destination while the visual tree of the closed float window is still assembled. Version 12.0.0.2 did not show this. The crash was finally the own pattern of the application: a shared control as `Content`. The fix is by construction in `ScottPlotUserControl`.
-
-  A minimal reproduction is possibly worth a report to Dock. Any dockable that binds a shared control instance as `Content` shows the problem. Then the Dock maintainers can examine the order of the materialization across windows.
 
 - [ ] **Surgery for rule 6: no notifications and no calls to foreign components under a lock** *(2026-08-17)*
 
@@ -548,7 +537,7 @@ This file lists the maintainer-internal engineering intents that must version wi
   The reactive cascade is not the problem, and it does not need a rewrite. In all three dumps, the dependency graph behaved correctly. The failures were in the locking around it. But the current design is safe only by discipline and not by construction. Three properties combine badly:
 
   - Each view model has one lock, and calls across view models are free in both directions.
-  - Synchronous notification (`PropertyChanged` and `CollectionChanged`) re-enters arbitrary foreign components while it holds locks. The application does not own these locks and cannot inspect them. Examples are the `ExpressionChainSink` gates of ReactiveUI, DynamicData and Dock.
+  - Synchronous notification (`PropertyChanged` and `CollectionChanged`) re-enters arbitrary foreign components while it holds locks. The application does not own these locks and cannot inspect them. Examples are the `ExpressionChainSink` gates of ReactiveUI and DynamicData.
   - The `Scheduler.CurrentThread` subscriptions run on the thread that raised. Thus, no static analysis can tell which thread runs a given piece of work.
 
   Thus, the lock graph is also not fully knowable. A deadlock stays one refactor away, however carefully the application follows rules 6 and 9.
@@ -605,7 +594,7 @@ This file lists the maintainer-internal engineering intents that must version wi
 
 - [ ] **Bring the browser head up to the desktop application** *(2026-08-21)*
 
-  `Zametek.ProjectPlan.Browser` now presents the whole application. The dock layout, the data grids, the interactive graphs and the ScottPlot charts all render under WebAssembly. The behavior behind them remains. Seven items remain:
+  `Zametek.ProjectPlan.Browser` now presents the whole application. The workspaces, the data grids, the interactive graphs and the ScottPlot charts all render under WebAssembly. The behavior behind them remains. Seven items remain:
 
   1. ~~**Split `MainView`**~~ DONE on 2026-08-21. It is now a `UserControl` shell that both heads share. `Zametek.ProjectPlan.Desktop.MainWindow` is the thin `Window` wrapper. It carries the title, the icon and the handlers for the confirmation of closing. `File | Exit` became the event `MainView.ExitRequested`, and the host decides how to honor it. `MainView.CanExit` hides the item where there is no host window.
   2. **Make the file dialogs hand back streams.** The file layer below the dialogs already works in streams *(2026-09-26, phase 1 of the plan for the headless service)*. All of these types read or write a `Stream` that the caller owns, in an explicit format:
@@ -622,8 +611,8 @@ This file lists the maintainer-internal engineering intents that must version wi
      The dialogs remain. `IDialogService.ShowOpenFileDialogAsync` and `ShowSaveFileDialogAsync`, and `IGraphHost.PickSaveFileAsync` of the graph library, still return a local path. A browser has no local path. It has only opaque `IStorageFile` handles that the application must stream.
 
      Thus, the dialogs must return a handle. The handle gives a name from which to read the format, and a way to open it for reading or writing. `MainViewModel` and the Save-As paths of the charts and graphs then open the handle and not a path. Until then, the two file methods of `BrowserDialogService` throw, on purpose. A return of null looks the same as a cancellation by the user.
-  3. **Persist the settings.** `BrowserSettingService` holds everything for the life of the page. Back it with localStorage or IndexedDB, so that the dock layout, the layouts of the grids, the recents and the preferences survive a reload. `ISettingService` itself has the shape of a path (`SettingsFilename`, `DockLayoutFilename`, `ProjectDirectory`, `RecentProjectFilePaths`). Thus, this is partly a question of the contract and not only of the implementation. The list of recents cannot hold paths in a browser. A handle that the user gave access to is not a name that the application can open again.
-  4. **Disable floating dockables.** `DockFactory` sets `CanFloat = true` on 17 dockables. Floating creates host windows, and a browser has none. Nobody tested this so far. The obvious test is to drag a tool out of the layout.
+  3. **Persist the settings.** `BrowserSettingService` holds everything for the life of the page. Back it with localStorage or IndexedDB, so that the layouts of the grids, the recents and the preferences survive a reload. `ISettingService` itself has the shape of a path (`SettingsFilename`, `ProjectDirectory`, `RecentProjectFilePaths`). Thus, this is partly a question of the contract and not only of the implementation. The list of recents cannot hold paths in a browser. A handle that the user gave access to is not a name that the application can open again.
+  4. ~~**Disable floating dockables.**~~ GONE on 2026-12-21. The workspaces replaced the dock layout, and nothing floats.
   5. **Confirm the diagnostic channel.** The head configures Serilog to the console, with errors routed to stderr. Nobody verified that this output arrives. During bring-up, neither Serilog output nor a plain `Console.WriteLine` appeared in the browser console. But this observation is not trustworthy. At that time, the tool that read the console showed only `[error]` entries. A direct `console.log` from the page was also invisible until the UI began to compose, and then it appeared normally.
 
      Treat the channel as UNVERIFIED. Do not treat it as broken. The first step is to open the developer console against a running browser head and see if the startup line is there. The result matters either way. A web app with logging that goes nowhere reports a failure as a blank canvas and nothing else.
@@ -677,7 +666,7 @@ This file lists the maintainer-internal engineering intents that must version wi
 
   A deadlock freezes the application with no exception, no log line and no crash. The only diagnosis is a process dump that someone reads with ClrMD. This has already happened three times.
 
-  `System.Threading.Lock` exposes `IsHeldByCurrentThread`. Thus, an assertion with `[Conditional("DEBUG")]` at the boundary of the announcement changes this whole failure mode to a test failure that names the offending line. The assertion sees only the own locks of the application. It never sees the locks of ReactiveUI, DynamicData or Dock. This is the intent. The application controls its own half, and the rules govern that half.
+  `System.Threading.Lock` exposes `IsHeldByCurrentThread`. Thus, an assertion with `[Conditional("DEBUG")]` at the boundary of the announcement changes this whole failure mode to a test failure that names the offending line. The assertion sees only the own locks of the application. It never sees the locks of ReactiveUI or DynamicData. This is the intent. The application controls its own half, and the rules govern that half.
 
   The seam is `ViewModelBase`. It is an empty class that derives from `ReactiveObject`, and it sits between ReactiveUI and every view model. Confirm if ReactiveUI offers a suitable override there. If it does not, use a small helper that the raise sites call.
 

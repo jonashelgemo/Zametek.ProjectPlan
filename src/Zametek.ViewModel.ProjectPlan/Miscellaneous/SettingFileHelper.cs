@@ -10,7 +10,6 @@ namespace Zametek.ViewModel.ProjectPlan
         private const string c_ZametekHome = @".zametek";
         private const string c_Product = @"projectplan.net";
         private const string c_UserSettings = @"UserSettings.json";
-        private const string c_DockLayout = @"DockLayout.json";
         private const string c_DataGridLayout = @"DataGridLayout.json";
         private const string c_Recovery = @"recovery";
         private const string c_AgentSocket = @"mcp.sock";
@@ -82,12 +81,6 @@ namespace Zametek.ViewModel.ProjectPlan
         {
             string productFolderPath = ProductSettingsFolderLocation();
             return Path.Combine(productFolderPath, c_UserSettings);
-        }
-
-        public static string DefaultDockLayoutFileLocation()
-        {
-            string productFolderPath = ProductSettingsFolderLocation();
-            return Path.Combine(productFolderPath, c_DockLayout);
         }
 
         public static string DefaultDataGridLayoutFileLocation()

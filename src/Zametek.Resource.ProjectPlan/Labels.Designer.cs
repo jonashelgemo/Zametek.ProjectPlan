@@ -2553,5 +2553,86 @@ namespace Zametek.Resource.ProjectPlan {
                 return ResourceManager.GetString("Label_Yes", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start.
+        /// </summary>
+        public static string Label_SummaryStart {
+            get {
+                return ResourceManager.GetString("Label_SummaryStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Today.
+        /// </summary>
+        public static string Label_SummaryToday {
+            get {
+                return ResourceManager.GetString("Label_SummaryToday", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Finish.
+        /// </summary>
+        public static string Label_SummaryFinish {
+            get {
+                return ResourceManager.GetString("Label_SummaryFinish", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Duration.
+        /// </summary>
+        public static string Label_SummaryDuration {
+            get {
+                return ResourceManager.GetString("Label_SummaryDuration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cost.
+        /// </summary>
+        public static string Label_SummaryCost {
+            get {
+                return ResourceManager.GetString("Label_SummaryCost", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Risk.
+        /// </summary>
+        public static string Label_SummaryRisk {
+            get {
+                return ResourceManager.GetString("Label_SummaryRisk", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Up to date.
+        /// </summary>
+        public static string Label_StatusUpToDate {
+            get {
+                return ResourceManager.GetString("Label_StatusUpToDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not compiled.
+        /// </summary>
+        public static string Label_StatusStale {
+            get {
+                return ResourceManager.GetString("Label_StatusStale", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Errors.
+        /// </summary>
+        public static string Label_StatusErrors {
+            get {
+                return ResourceManager.GetString("Label_StatusErrors", resourceCulture);
+            }
+        }
     }
 }

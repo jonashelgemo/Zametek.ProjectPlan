@@ -1,0 +1,16 @@
+<!-- One workspace: each of its pages, of which only the selected one shows. Every page is made once, so
+     that a page keeps its state (scroll, selection, columns) while another page or workspace shows. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Zametek.ViewModel.ProjectPlan"
+             x:DataType="vm:WorkspaceViewModel"
+             x:Class="Zametek.View.ProjectPlan.WorkspaceView"
+             IsVisible="{Binding Path=IsSelected, Mode=OneWay}">
+	<ItemsControl ItemsSource="{Binding Path=Pages, Mode=OneWay}">
+		<ItemsControl.ItemsPanel>
+			<ItemsPanelTemplate>
+				<Panel />
+			</ItemsPanelTemplate>
+		</ItemsControl.ItemsPanel>
+	</ItemsControl>
+</UserControl>

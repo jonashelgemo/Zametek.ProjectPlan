@@ -318,9 +318,6 @@
   <data name="Message_UnableToDetermineUserSettingsDirectory" xml:space="preserve">
     <value>Unable to determine directory for User Settings</value>
   </data>
-  <data name="Message_UnableToDetermineDockLayoutDirectory" xml:space="preserve">
-    <value>Unable to determine directory for Dock Layout</value>
-  </data>
   <data name="Message_UnitBillingMustBeZeroOrGreater" xml:space="preserve">
     <value>Unit Billing must be equal to or greater than 0 </value>
   </data>

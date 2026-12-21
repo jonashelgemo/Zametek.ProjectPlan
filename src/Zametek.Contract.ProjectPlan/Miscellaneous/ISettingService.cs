@@ -6,8 +6,6 @@ namespace Zametek.Contract.ProjectPlan
     {
         string SettingsFilename { get; }
 
-        string DockLayoutFilename { get; }
-
         string DataGridLayoutFilename { get; }
 
         Guid ProjectId { get; }
@@ -19,8 +17,6 @@ namespace Zametek.Contract.ProjectPlan
         string ScenarioTitle { get; }
 
         string ProjectDirectory { get; }
-
-        string DockLayout { get; set; }
 
         IList<DataGridModel> GetDataGridLayout();
 

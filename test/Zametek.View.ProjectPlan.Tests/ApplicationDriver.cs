@@ -3,7 +3,6 @@ using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using Dock.Model.Core;
 using Shouldly;
 using Ursa.Controls;
 using Zametek.Common.ProjectPlan;
@@ -149,8 +148,7 @@ namespace Zametek.View.ProjectPlan.Tests
 
         public async Task ShowTabAsync(object toolViewModel)
         {
-            var dockable = (IDockable)toolViewModel;
-            dockable.Factory.ShouldNotBeNull().SetActiveDockable(dockable);
+            Main.Workspaces.Show(toolViewModel);
             await SettleAsync();
         }
 

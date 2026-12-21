@@ -277,7 +277,7 @@
 										CanUserReorder="True"
 										CanUserSort="True"
 										CustomSortComparer="{StaticResource nameSortComparer}"
-										Width="130">
+										Width="200">
           <DataGridTemplateColumn.HeaderTemplate>
             <DataTemplate>
               <TextBlock VerticalAlignment="Center"

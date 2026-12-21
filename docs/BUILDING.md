@@ -20,7 +20,7 @@ The application has one project that all hosts use, and one project for each hos
 
 | Project | Description |
 | ------- | ----------- |
-| `Zametek.Shell.ProjectPlan` | The source code of the application that all hosts use. It includes the composition root, the dock factory, the styles and the resources. |
+| `Zametek.Shell.ProjectPlan` | The source code of the application that all hosts use. It includes the composition root, the theme, the styles and the resources. |
 | `Zametek.ProjectPlan.Desktop` | The desktop host (`projectplandotnet`). It operates on Windows, Linux and macOS. |
 | `Zametek.ProjectPlan.Browser` | The web host. It is an Avalonia WebAssembly application (refer to [The web app](#the-web-app)). |
 | `Zametek.ProjectPlan.CommandLine` | The host that has no user interface: `zpp`. It can also operate as a server with the command `zpp serve` (refer to [Command line tool (zpp)](COMMAND-LINE.md)). |
@@ -106,7 +106,7 @@ The command `dotnet publish` writes a self-contained static site to `src/Zametek
 - Use HTTPS or `localhost` to supply the site. The web app uses some browser APIs, for example the file pickers. These APIs operate only in a secure context.
 - Send the header `Service-Worker-Allowed: /` for `_framework/sw.js`, or put that script in the root of the site. Avalonia registers its service worker at the root scope. Without the header, the registration cannot complete. Then Firefox and Safari cannot use their fallback to save files. They use this fallback and not the File System Access API. Chrome and Edge have the native API, and thus this problem has no effect on them.
 
-The web app shows the full application. The dock layout, the data grids, the interactive graphs and the charts all show. But the web app is not complete, and it does not have all the functions of the desktop application. The web app has these known differences:
+The web app shows the full application. The workspaces, the data grids, the interactive graphs and the charts all show. But the web app is not complete, and it does not have all the functions of the desktop application. The web app has these known differences:
 
 - **MS Project import is not available, and it cannot be available.** The importer is MPXJ, a Java library that IKVM compiles for .NET. It must have a native OpenJDK runtime image on a disk. Images are available for Windows, Linux and macOS only, and a browser has no disk for an image.
 - **The web app cannot open and save files at this time.** A browser gives a file handle and not a path. You cannot read the path from the handle. Thus, the file layer must use streams and not file names.

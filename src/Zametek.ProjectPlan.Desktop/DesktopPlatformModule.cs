@@ -26,9 +26,8 @@ namespace Zametek.ProjectPlan.Desktop
             // the constructor: the rest of the graph expects a service that already knows the user's
             // preferences, not one that will load them later.
             string settingsFilename = SettingFileHelper.DefaultUserSettingsFileLocation();
-            string dockLayoutFilename = SettingFileHelper.DefaultDockLayoutFileLocation();
             string dataGridLayoutFilename = SettingFileHelper.DefaultDataGridLayoutFileLocation();
-            var settingService = new SettingService(settingsFilename, dockLayoutFilename, dataGridLayoutFilename);
+            var settingService = new SettingService(settingsFilename, dataGridLayoutFilename);
 
             builder.RegisterInstance(settingService)
                 .As<ISettingService>()

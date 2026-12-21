@@ -1,4 +1,3 @@
-using Dock.Model.Core;
 using Microsoft.Extensions.Logging.Abstractions;
 using Shouldly;
 using System;
@@ -245,8 +244,7 @@ namespace Zametek.ViewModel.ProjectPlan.Tests
                     CoreViewModelFixture.CreateUIDispatcher());
 
                 var main = new MainViewModel(
-                    DoNothingProxy.Of<IFactory>(),
-                    DoNothingProxy.Of<IDockSerializer>(),
+                    DoNothingProxy.Of<IWorkspacesViewModel>(),
                     DoNothingProxy.Of<IDataGridLayoutManager>(),
                     project,
                     core,

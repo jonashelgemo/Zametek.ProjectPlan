@@ -28,7 +28,6 @@ namespace Zametek.ProjectPlan.Browser
         private readonly Lock m_Lock;
         private readonly List<DataGridModel> m_DataGridLayouts;
         private readonly List<string> m_RecentProjectFilePaths;
-        private string m_DockLayout;
         private string m_ProjectDirectory;
         private bool m_DefaultShowDates;
         private bool m_DefaultUseClassicDates;
@@ -48,7 +47,6 @@ namespace Zametek.ProjectPlan.Browser
             m_Lock = new();
             m_DataGridLayouts = [];
             m_RecentProjectFilePaths = [];
-            m_DockLayout = string.Empty;
             m_ProjectDirectory = string.Empty;
             m_SelectedTheme = string.Empty;
             m_CompilationTimeoutMilliseconds = AppSettingsModel.DefaultCompilationTimeoutMilliseconds;
@@ -69,18 +67,6 @@ namespace Zametek.ProjectPlan.Browser
                 lock (m_Lock)
                 {
                     m_ProjectDirectory = value;
-                }
-            }
-        }
-
-        public override string DockLayout
-        {
-            get => m_DockLayout;
-            set
-            {
-                lock (m_Lock)
-                {
-                    m_DockLayout = value;
                 }
             }
         }

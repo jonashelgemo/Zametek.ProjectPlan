@@ -234,4 +234,46 @@
   <data name="Title_RecoveryCopy" xml:space="preserve">
     <value>Recovery Copy</value>
   </data>
+  <data name="Title_WorkspacePlan" xml:space="preserve">
+    <value>Plan</value>
+  </data>
+  <data name="Title_WorkspaceGraphs" xml:space="preserve">
+    <value>Graphs</value>
+  </data>
+  <data name="Title_WorkspaceResources" xml:space="preserve">
+    <value>Resources</value>
+  </data>
+  <data name="Title_WorkspaceTracking" xml:space="preserve">
+    <value>Tracking</value>
+  </data>
+  <data name="Title_WorkspaceRisk" xml:space="preserve">
+    <value>Risk</value>
+  </data>
+  <data name="Title_WorkspaceScenarios" xml:space="preserve">
+    <value>Scenarios</value>
+  </data>
+  <data name="Title_WorkspaceSettings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Title_PageCalendar" xml:space="preserve">
+    <value>Calendar</value>
+  </data>
+  <data name="Title_PageWorkStreams" xml:space="preserve">
+    <value>Work Streams</value>
+  </data>
+  <data name="Title_PageResources" xml:space="preserve">
+    <value>Resources</value>
+  </data>
+  <data name="Title_PageProgress" xml:space="preserve">
+    <value>Progress</value>
+  </data>
+  <data name="Title_PageEffort" xml:space="preserve">
+    <value>Effort</value>
+  </data>
+  <data name="Title_PageEarnedValue" xml:space="preserve">
+    <value>Earned Value</value>
+  </data>
+  <data name="Title_PageSimulation" xml:space="preserve">
+    <value>Simulation</value>
+  </data>
 </root>

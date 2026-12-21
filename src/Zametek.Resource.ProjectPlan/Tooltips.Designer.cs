@@ -653,5 +653,32 @@ namespace Zametek.Resource.ProjectPlan {
                 return ResourceManager.GetString("ToolTip_AgentEditable", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The outputs show the latest changes of the plan..
+        /// </summary>
+        public static string ToolTip_StatusUpToDate {
+            get {
+                return ResourceManager.GetString("ToolTip_StatusUpToDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The outputs do not show the latest changes. Click to compile the plan..
+        /// </summary>
+        public static string ToolTip_StatusStale {
+            get {
+                return ResourceManager.GetString("ToolTip_StatusStale", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The plan has errors. Click to see them..
+        /// </summary>
+        public static string ToolTip_StatusErrors {
+            get {
+                return ResourceManager.GetString("ToolTip_StatusErrors", resourceCulture);
+            }
+        }
     }
 }

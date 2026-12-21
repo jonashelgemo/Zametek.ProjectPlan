@@ -57,17 +57,6 @@ namespace Zametek.Engine.ProjectPlan
             }
         }
 
-        public override string DockLayout
-        {
-            get
-            {
-                return string.Empty;
-            }
-            set
-            {
-            }
-        }
-
         // A job has no data grids, so layout persistence is inert: nothing is
         // stored and recording is a no-op.
 

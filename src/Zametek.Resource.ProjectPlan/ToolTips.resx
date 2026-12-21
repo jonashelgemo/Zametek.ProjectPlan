@@ -315,4 +315,13 @@
   <data name="ToolTip_AgentEditable" xml:space="preserve">
     <value>Agents may change this scenario (MCP)</value>
   </data>
+  <data name="ToolTip_StatusUpToDate" xml:space="preserve">
+    <value>The outputs show the latest changes of the plan.</value>
+  </data>
+  <data name="ToolTip_StatusStale" xml:space="preserve">
+    <value>The outputs do not show the latest changes. Click to compile the plan.</value>
+  </data>
+  <data name="ToolTip_StatusErrors" xml:space="preserve">
+    <value>The plan has errors. Click to see them.</value>
+  </data>
 </root>

@@ -1,7 +1,5 @@
 using Autofac;
 using Autofac.Extensions.DependencyInjection;
-using Dock.Model.Core;
-using Dock.Serializer;
 using Microsoft.Extensions.Logging;
 using Serilog.Extensions.Logging;
 using Splat;
@@ -221,21 +219,15 @@ namespace Zametek.Shell.ProjectPlan
                 .As<IMainViewModel>()
                 .As<MainViewModel>()
                 .SingleInstance();
-            s_Builder.RegisterType<DockFactory>()
-                .As<IFactory>()
-                .As<DockFactory>()
-                .SingleInstance();
-            s_Builder.RegisterType<DockSerializer>()
-                .As<IDockSerializer>()
-                .As<DockSerializer>()
+            s_Builder.RegisterType<WorkspacesViewModel>()
+                .As<IWorkspacesViewModel>()
+                .As<WorkspacesViewModel>()
                 .SingleInstance();
 
             // Views.
-            // Docked views must be transient: the ViewLocator resolves them from this
-            // container, and Dock re-materialises a dockable's content whenever it is
-            // floated, redocked, or the layout is reset. A singleton Control cannot live
-            // in two visual trees, so reparenting a shared instance leaves the previous
-            // location blank. InstancePerDependency hands out a fresh Control per resolve.
+            // The views of the tools are transient: the ViewLocator resolves them from this
+            // container for each place that shows a tool, and a Control cannot live in two
+            // visual trees. InstancePerDependency hands out a fresh Control per resolve.
             s_Builder.RegisterType<ActivitiesManagerView>()
                 .AsSelf()
                 .InstancePerDependency();

@@ -2423,15 +2423,6 @@ namespace Zametek.Resource.ProjectPlan {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Unable to determine directory for Dock Layout.
-        /// </summary>
-        public static string Message_UnableToDetermineDockLayoutDirectory {
-            get {
-                return ResourceManager.GetString("Message_UnableToDetermineDockLayoutDirectory", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Unable to determine folder path for product settings.
         /// </summary>
         public static string Message_UnableToDetermineProductSettingsFolderPath {

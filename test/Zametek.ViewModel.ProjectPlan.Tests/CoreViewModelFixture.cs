@@ -389,8 +389,6 @@ namespace Zametek.ViewModel.ProjectPlan.Tests
                 protected set => m_ProjectDirectory = value;
             }
 
-            public override string DockLayout { get; set; } = string.Empty;
-
             public override IList<DataGridModel> GetDataGridLayout() => [];
 
             public override void SetDataGridLayout(IList<DataGridModel> models)

@@ -249,9 +249,6 @@
   <data name="Menu_NonWorkingDaysCustomCalendar" xml:space="preserve">
     <value>Custom Calendar</value>
   </data>
-  <data name="Menu_ResetDockLayout" xml:space="preserve">
-    <value>Reset Layout</value>
-  </data>
   <data name="Menu_SaveLayout" xml:space="preserve">
     <value>Save _Layout</value>
   </data>
@@ -452,5 +449,8 @@
   </data>
   <data name="Menu_AllowAgentConnections" xml:space="preserve">
     <value>Allow Agent Connections (MCP)</value>
+  </data>
+  <data name="Menu_ResetLayout" xml:space="preserve">
+    <value>Reset Layout</value>
   </data>
 </root>

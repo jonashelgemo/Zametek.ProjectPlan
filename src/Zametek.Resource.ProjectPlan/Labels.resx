@@ -948,4 +948,31 @@
   <data name="Label_Ok" xml:space="preserve">
     <value>OK</value>
   </data>
+  <data name="Label_SummaryStart" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Label_SummaryToday" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="Label_SummaryFinish" xml:space="preserve">
+    <value>Finish</value>
+  </data>
+  <data name="Label_SummaryDuration" xml:space="preserve">
+    <value>Duration</value>
+  </data>
+  <data name="Label_SummaryCost" xml:space="preserve">
+    <value>Cost</value>
+  </data>
+  <data name="Label_SummaryRisk" xml:space="preserve">
+    <value>Risk</value>
+  </data>
+  <data name="Label_StatusUpToDate" xml:space="preserve">
+    <value>Up to date</value>
+  </data>
+  <data name="Label_StatusStale" xml:space="preserve">
+    <value>Not compiled</value>
+  </data>
+  <data name="Label_StatusErrors" xml:space="preserve">
+    <value>Errors</value>
+  </data>
 </root>

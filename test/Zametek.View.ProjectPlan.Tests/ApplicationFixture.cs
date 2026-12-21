@@ -140,11 +140,6 @@ namespace Zametek.View.ProjectPlan.Tests
             IContainer container = CompositionRoot.Container;
             IMainViewModel main = container.Resolve<IMainViewModel>();
 
-            if (((MainViewModel)main).Layout is null)
-            {
-                main.RestoreLayout();
-            }
-
             var window = new Window
             {
                 Width = 1400,

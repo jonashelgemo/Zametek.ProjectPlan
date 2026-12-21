@@ -1,0 +1,25 @@
+<!-- One page of a workspace: its tool, and an optional tool at its left that a splitter divides from it. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Zametek.ViewModel.ProjectPlan"
+             x:DataType="vm:WorkspacePageViewModel"
+             x:Class="Zametek.View.ProjectPlan.WorkspacePageView"
+             IsVisible="{Binding Path=IsSelected, Mode=OneWay}">
+	<Grid Name="PageGrid"
+		  ColumnDefinitions="0,0,*">
+		<ContentControl Grid.Column="0"
+						Content="{Binding Path=Side, Mode=OneWay}"
+						IsVisible="{Binding Path=HasSide, Mode=OneWay}" />
+		<Border Grid.Column="1"
+				Width="1"
+				HorizontalAlignment="Center"
+				Background="{DynamicResource SemiColorBorder}"
+				IsVisible="{Binding Path=HasSide, Mode=OneWay}" />
+		<GridSplitter Grid.Column="1"
+					  ResizeDirection="Columns"
+					  Background="Transparent"
+					  IsVisible="{Binding Path=HasSide, Mode=OneWay}" />
+		<ContentControl Grid.Column="2"
+						Content="{Binding Path=Content, Mode=OneWay}" />
+	</Grid>
+</UserControl>
