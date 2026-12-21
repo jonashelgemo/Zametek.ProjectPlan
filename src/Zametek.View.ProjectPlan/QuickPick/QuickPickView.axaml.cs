@@ -17,6 +17,7 @@ namespace Zametek.View.ProjectPlan
         private List<QuickPickItem> m_Shown = [];
         private bool m_StayOpen;
         private IInputElement? m_ReturnFocus;
+        private Action<string>? m_AcceptText;
 
         public QuickPickView()
         {
@@ -39,6 +40,8 @@ namespace Zametek.View.ProjectPlan
             m_ReturnFocus = TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement();
             m_Items = items;
             m_StayOpen = stayOpen;
+            m_AcceptText = null;
+            Results.IsVisible = true;
             Heading.Text = heading;
             Heading.IsVisible = !string.IsNullOrEmpty(heading);
             Query.PlaceholderText = watermark;
@@ -47,6 +50,19 @@ namespace Zametek.View.ProjectPlan
             Filter();
             IsVisible = true;
             Dispatcher.UIThread.Post(() => Query.Focus(), DispatcherPriority.Input);
+        }
+
+        /// <summary>
+        /// Asks for a text, such as a name: Enter gives the text to accept and closes the box.
+        /// </summary>
+        public void OpenInput(string heading, string watermark, string hint, string text, Action<string> accept)
+        {
+            ArgumentNullException.ThrowIfNull(accept);
+            Open(heading, watermark, hint, [], stayOpen: false);
+            m_AcceptText = accept;
+            Results.IsVisible = false;
+            Query.Text = text;
+            Dispatcher.UIThread.Post(() => Query.SelectAll(), DispatcherPriority.Input);
         }
 
         public void Close()
@@ -58,6 +74,7 @@ namespace Zametek.View.ProjectPlan
             IsVisible = false;
             m_Items = [];
             m_Shown = [];
+            m_AcceptText = null;
             Results.ItemsSource = null;
             m_ReturnFocus?.Focus();
         }
@@ -91,6 +108,16 @@ namespace Zametek.View.ProjectPlan
 
         private void AcceptSelected()
         {
+            if (m_AcceptText is Action<string> acceptText)
+            {
+                string text = (Query.Text ?? string.Empty).Trim();
+                if (text.Length > 0)
+                {
+                    Close();
+                    acceptText(text);
+                }
+                return;
+            }
             if (Results.SelectedItem is not QuickPickItem item)
             {
                 return;

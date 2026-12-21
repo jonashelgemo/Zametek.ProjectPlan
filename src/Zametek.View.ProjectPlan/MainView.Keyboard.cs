@@ -136,6 +136,9 @@ namespace Zametek.View.ProjectPlan
                 commands.Add(new AppCommand(Menus.Menu_ResetEstimates, () => Execute(activities.ResetEstimatesCommand, null), IsAvailable: onActivities));
             }
 
+            // The scenarios.
+            commands.AddRange(ScenarioCommands(workspaces, command));
+
             // The view.
             Add(Menus.Menu_ShowDates, main.ToggleShowDatesCommand, Key.D, command);
             Add(Menus.Menu_UseClassicDates, main.ToggleUseClassicDatesCommand, Key.D, commandShift);

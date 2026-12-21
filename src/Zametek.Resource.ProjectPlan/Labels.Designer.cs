@@ -2859,5 +2859,113 @@ namespace Zametek.Resource.ProjectPlan {
                 return ResourceManager.GetString("Label_ItemsHolidays", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fork this scenario….
+        /// </summary>
+        public static string Label_ForkScenario {
+            get {
+                return ResourceManager.GetString("Label_ForkScenario", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Go to scenario….
+        /// </summary>
+        public static string Label_GoToScenario {
+            get {
+                return ResourceManager.GetString("Label_GoToScenario", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rename this scenario….
+        /// </summary>
+        public static string Label_RenameScenario {
+            get {
+                return ResourceManager.GetString("Label_RenameScenario", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Compare scenarios.
+        /// </summary>
+        public static string Label_CompareScenarios {
+            get {
+                return ResourceManager.GetString("Label_CompareScenarios", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Compare this scenario.
+        /// </summary>
+        public static string Label_TrackScenarioOn {
+            get {
+                return ResourceManager.GetString("Label_TrackScenarioOn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stop comparing this scenario.
+        /// </summary>
+        public static string Label_TrackScenarioOff {
+            get {
+                return ResourceManager.GetString("Label_TrackScenarioOff", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fork {0} as.
+        /// </summary>
+        public static string Label_ForkHeading {
+            get {
+                return ResourceManager.GetString("Label_ForkHeading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rename {0} to.
+        /// </summary>
+        public static string Label_RenameHeading {
+            get {
+                return ResourceManager.GetString("Label_RenameHeading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search scenarios by name.
+        /// </summary>
+        public static string Label_ScenarioWatermark {
+            get {
+                return ResourceManager.GetString("Label_ScenarioWatermark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ↑↓ to move · Enter to show · Esc to close.
+        /// </summary>
+        public static string Label_ScenarioHint {
+            get {
+                return ResourceManager.GetString("Label_ScenarioHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter to confirm · Esc to cancel.
+        /// </summary>
+        public static string Label_NameHint {
+            get {
+                return ResourceManager.GetString("Label_NameHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name of the scenario.
+        /// </summary>
+        public static string Label_ScenarioNameWatermark {
+            get {
+                return ResourceManager.GetString("Label_ScenarioNameWatermark", resourceCulture);
+            }
+        }
     }
 }
