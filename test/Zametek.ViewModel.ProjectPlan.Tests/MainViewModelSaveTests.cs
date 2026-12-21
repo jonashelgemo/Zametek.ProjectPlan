@@ -113,6 +113,36 @@ namespace Zametek.ViewModel.ProjectPlan.Tests
         }
 
         // A main view model whose project has the name of a file in a folder of the test, so that a save writes there.
+        // Auto save saves a project with a file and changes, with the command Save, while the setting is on.
+        [Theory]
+        [InlineData(true, true, true)]
+        [InlineData(false, true, false)]
+        [InlineData(true, false, false)]
+        public async Task SaveIfDueAsync_Given_TheSettingAndAFile_Then_ItSavesOnlyWhenBothAreThere(bool autoSave, bool hasFile, bool saves)
+        {
+            using Harness harness = Harness.Make();
+            harness.Settings.AutoSave = autoSave;
+            if (!hasFile)
+            {
+                harness.Settings.SetProjectFilePath(harness.Filename, bindTitleToFilename: false);
+            }
+            harness.Core.IsProjectScenarioUpdated = true;
+            harness.Project.IsProjectUpdated = true;
+            using var autoSaver = new AutoSaver(
+                harness.Main,
+                harness.Core,
+                harness.Settings,
+                CoreViewModelFixture.CreateUIDispatcher(),
+                TimeProvider.System,
+                NullLogger<AutoSaver>.Instance);
+
+            await autoSaver.SaveIfDueAsync();
+
+            harness.Dialogs.Errors.ShouldBeEmpty();
+            File.Exists(harness.Filename).ShouldBe(saves);
+            harness.Main.ProjectHasChanges.ShouldBe(!saves);
+        }
+
         private sealed class Harness
             : IDisposable
         {
@@ -124,8 +154,10 @@ namespace Zametek.ViewModel.ProjectPlan.Tests
                 ScriptedDialogService dialogs,
                 ScriptedProjectFileSave saver,
                 MainViewModel main,
+                ISettingService settings,
                 string directory)
             {
+                Settings = settings;
                 Core = core;
                 Project = project;
                 Dialogs = dialogs;
@@ -144,6 +176,8 @@ namespace Zametek.ViewModel.ProjectPlan.Tests
             public ScriptedProjectFileSave Saver { get; }
 
             public MainViewModel Main { get; }
+
+            public ISettingService Settings { get; }
 
             public string Filename { get; }
 
@@ -172,7 +206,7 @@ namespace Zametek.ViewModel.ProjectPlan.Tests
                     NullLogger<MainViewModel>.Instance);
 
                 string directory = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), $"zpp-save-{Guid.NewGuid():N}")).FullName;
-                var harness = new Harness(core, project, dialogs, saver, main, directory);
+                var harness = new Harness(core, project, dialogs, saver, main, settings, directory);
                 settings.SetProjectFilePath(harness.Filename, bindTitleToFilename: true);
                 return harness;
             }

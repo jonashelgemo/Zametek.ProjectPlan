@@ -37,6 +37,10 @@
         // from before this setting has no word of it, and so the copies are on.
         public bool KeepRecoveryCopy { get; init; } = true;
 
+        // Whether the application saves a project that has a file after each edit. It is off until the user turns it
+        // on, and a settings file from before this setting has no word of it.
+        public bool AutoSave { get; init; } = false;
+
         // Whether the application takes agents (MCP) on its socket, so that an agent can work with the open plan. It is
         // off until the user turns it on, and a settings file from before this setting has no word of it.
         public bool AllowAgentConnections { get; init; } = false;

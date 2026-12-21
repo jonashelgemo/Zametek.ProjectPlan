@@ -111,5 +111,25 @@ namespace Zametek.Data.ProjectPlan.Tests
             mapper.FromV0_6_1ToCurrent(stored).KeepRecoveryCopy.ShouldBeTrue();
             mapper.FromV0_6_0ToCurrent(new v0_6_0.AppSettingsModel()).KeepRecoveryCopy.ShouldBeTrue();
         }
+
+        // Auto save came after v0.6.1 was released, as a member with a default. It is off by default.
+        [Fact]
+        public void VersionMapper_Given_AutoSaveOn_When_RoundTrippedThrough_v0_6_1_Then_ItStaysOn()
+        {
+            var mapper = new VersionMapper();
+            var current = new AppSettingsModel { Version = Versions.v0_6_1, AutoSave = true };
+
+            mapper.FromV0_6_1ToCurrent(mapper.FromCurrentToV0_6_1(current)).AutoSave.ShouldBeTrue();
+        }
+
+        [Fact]
+        public void VersionMapper_Given_ASettingsFileFromBeforeAutoSave_Then_ItIsOff()
+        {
+            var mapper = new VersionMapper();
+            v0_6_1.AppSettingsModel stored = Newtonsoft.Json.JsonConvert.DeserializeObject<v0_6_1.AppSettingsModel>(@"{ ""SelectedTheme"": ""Dark"" }")!;
+
+            mapper.FromV0_6_1ToCurrent(stored).AutoSave.ShouldBeFalse();
+            mapper.FromV0_6_0ToCurrent(new v0_6_0.AppSettingsModel()).AutoSave.ShouldBeFalse();
+        }
     }
 }

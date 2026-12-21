@@ -1067,5 +1067,14 @@ namespace Zametek.Resource.ProjectPlan {
                 return ResourceManager.GetString("Menu_ResetLayout", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save Automatically.
+        /// </summary>
+        public static string Menu_AutoSave {
+            get {
+                return ResourceManager.GetString("Menu_AutoSave", resourceCulture);
+            }
+        }
     }
 }

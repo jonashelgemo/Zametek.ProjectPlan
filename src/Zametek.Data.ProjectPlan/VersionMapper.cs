@@ -795,6 +795,7 @@ namespace Zametek.Data.ProjectPlan
         [MapperIgnoreTarget(nameof(AppSettingsModel.RecentProjectFilePaths))]
         [MapperIgnoreTarget(nameof(AppSettingsModel.CompilationTimeoutMilliseconds))]
         [MapperIgnoreTarget(nameof(AppSettingsModel.KeepRecoveryCopy))]
+        [MapperIgnoreTarget(nameof(AppSettingsModel.AutoSave))]
         [MapperIgnoreTarget(nameof(AppSettingsModel.AllowAgentConnections))]
         public partial AppSettingsModel FromV0_6_0ToCurrent(v0_6_0.AppSettingsModel src);
 

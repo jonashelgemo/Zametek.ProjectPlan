@@ -44,6 +44,9 @@ namespace Zametek.Contract.ProjectPlan
         // Whether the application writes a recovery copy of a plan with changes, at an interval.
         bool KeepRecoveryCopy { get; set; }
 
+        // Whether the application saves a project that has a file after each edit.
+        bool AutoSave { get; set; }
+
         // Whether the application takes agents (MCP) on its socket. Off by default.
         bool AllowAgentConnections { get; set; }
 

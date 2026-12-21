@@ -60,6 +60,8 @@ namespace Zametek.Contract.ProjectPlan
 
         bool KeepRecoveryCopy { get; set; }
 
+        bool AutoSave { get; set; }
+
         // Whether the application takes agents (MCP) on its socket. The host listens while it is on.
         bool AllowAgentConnections { get; set; }
 
@@ -118,6 +120,8 @@ namespace Zametek.Contract.ProjectPlan
         ICommand ToggleAutoCompileCommand { get; }
 
         ICommand ToggleKeepRecoveryCopyCommand { get; }
+
+        ICommand ToggleAutoSaveCommand { get; }
 
         ICommand ToggleAllowAgentConnectionsCommand { get; }
 

@@ -219,6 +219,9 @@ namespace Zametek.Shell.ProjectPlan
                 .As<IMainViewModel>()
                 .As<MainViewModel>()
                 .SingleInstance();
+            s_Builder.RegisterType<AutoSaver>()
+                .AsSelf()
+                .SingleInstance();
             s_Builder.RegisterType<UndoViewModel>()
                 .As<IUndoViewModel>()
                 .As<UndoViewModel>()

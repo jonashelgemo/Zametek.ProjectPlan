@@ -208,6 +208,7 @@ namespace Zametek.ViewModel.ProjectPlan
             CompileCommand = ReactiveCommand.CreateFromTask(ForceCompileAsync);
             ToggleAutoCompileCommand = ReactiveCommand.Create(ToggleAutoCompile);
             ToggleKeepRecoveryCopyCommand = ReactiveCommand.Create(ToggleKeepRecoveryCopy);
+            ToggleAutoSaveCommand = ReactiveCommand.Create(ToggleAutoSave);
             ToggleAllowAgentConnectionsCommand = ReactiveCommand.Create(ToggleAllowAgentConnections);
             TransitiveReductionCommand = ReactiveCommand.CreateFromTask(RunTransitiveReductionAsync);
             SyncTodayCommand = ReactiveCommand.Create(SyncToday);
@@ -407,6 +408,8 @@ namespace Zametek.ViewModel.ProjectPlan
         private void ToggleAutoCompile() => AutoCompile = !AutoCompile;
 
         private void ToggleKeepRecoveryCopy() => KeepRecoveryCopy = !KeepRecoveryCopy;
+
+        private void ToggleAutoSave() => AutoSave = !AutoSave;
 
         private void ToggleAllowAgentConnections() => AllowAgentConnections = !AllowAgentConnections;
 
@@ -929,6 +932,20 @@ namespace Zametek.ViewModel.ProjectPlan
             }
         }
 
+        // The setting is the value. AutoSaver saves while it is on.
+        public bool AutoSave
+        {
+            get => m_SettingService.AutoSave;
+            set
+            {
+                if (m_SettingService.AutoSave != value)
+                {
+                    m_SettingService.AutoSave = value;
+                    this.RaisePropertyChanged();
+                }
+            }
+        }
+
         // The setting is the value. The host of the agents listens while it is on (see App).
         public bool AllowAgentConnections
         {
@@ -1009,6 +1026,8 @@ namespace Zametek.ViewModel.ProjectPlan
         public ICommand ToggleAutoCompileCommand { get; }
 
         public ICommand ToggleKeepRecoveryCopyCommand { get; }
+
+        public ICommand ToggleAutoSaveCommand { get; }
 
         public ICommand ToggleAllowAgentConnectionsCommand { get; }
 

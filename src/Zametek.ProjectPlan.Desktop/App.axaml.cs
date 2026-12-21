@@ -221,6 +221,9 @@ namespace Zametek.ProjectPlan.Desktop
                         // agreed to lose the changes. A run that ends after an exception keeps it for the next run.
                         IProjectRecovery projectRecovery = GetRequiredService<IProjectRecovery>();
 
+                        // Saves a project that has a file after each edit, while the setting is on.
+                        GetRequiredService<AutoSaver>().Start();
+
                         // The host of the agents (MCP). It listens while the setting is on, and it removes its socket when
                         // the application ends.
                         AgentSocketHost agentHost = GetRequiredService<AgentSocketHost>();

@@ -287,6 +287,22 @@ namespace Zametek.ProjectPlan.Desktop
             }
         }
 
+        public override bool AutoSave
+        {
+            get
+            {
+                return m_AppSettingsModel.AutoSave;
+            }
+            set
+            {
+                lock (m_Lock)
+                {
+                    m_AppSettingsModel = m_AppSettingsModel with { AutoSave = value };
+                    SaveSettings();
+                }
+            }
+        }
+
         public override bool AllowAgentConnections
         {
             get

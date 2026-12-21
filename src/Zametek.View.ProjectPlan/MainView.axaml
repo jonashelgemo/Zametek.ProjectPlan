@@ -329,6 +329,15 @@
 													  IsChecked="{Binding Path=KeepRecoveryCopy, Mode=OneWay}" />
 										</MenuItem.Icon>
 									</MenuItem>
+									<MenuItem Header="{x:Static resources:Menus.Menu_AutoSave}"
+											  Command="{Binding Path=ToggleAutoSaveCommand, Mode=OneWay}">
+										<MenuItem.Icon>
+											<CheckBox BorderThickness="0"
+													  Theme="{StaticResource SimpleCheckBox}"
+													  IsHitTestVisible="False"
+													  IsChecked="{Binding Path=AutoSave, Mode=OneWay}" />
+										</MenuItem.Icon>
+									</MenuItem>
 									<MenuItem Name="AllowAgentConnectionsMenuItem"
 											  Header="{x:Static resources:Menus.Menu_AllowAgentConnections}"
 											  Command="{Binding Path=ToggleAllowAgentConnectionsCommand, Mode=OneWay}">

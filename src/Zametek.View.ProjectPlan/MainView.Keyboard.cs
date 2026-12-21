@@ -179,6 +179,7 @@ namespace Zametek.View.ProjectPlan
             Add(Menus.Menu_SaveLayout, main.SaveLayoutCommand, Key.L, command);
             Add(Menus.Menu_ResetLayout, main.ResetLayoutCommand);
             Add(Menus.Menu_KeepRecoveryCopy, main.ToggleKeepRecoveryCopyCommand);
+            Add(Menus.Menu_AutoSave, main.ToggleAutoSaveCommand);
             if (CanHostAgents)
             {
                 Add(Menus.Menu_AllowAgentConnections, main.ToggleAllowAgentConnectionsCommand);

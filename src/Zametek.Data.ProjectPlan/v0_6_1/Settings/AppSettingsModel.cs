@@ -29,6 +29,8 @@ namespace Zametek.Data.ProjectPlan.v0_6_1
 
         public bool KeepRecoveryCopy { get; init; } = true;
 
+        public bool AutoSave { get; init; } = false;
+
         public bool AllowAgentConnections { get; init; } = false;
     }
 }

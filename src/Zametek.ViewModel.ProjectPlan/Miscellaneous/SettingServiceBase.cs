@@ -220,6 +220,10 @@ namespace Zametek.ViewModel.ProjectPlan
         // this is a value that nothing reads.
         public virtual bool KeepRecoveryCopy { get; set; }
 
+        // Only the desktop saves files on its own, and it keeps the setting in its settings file. For the other hosts
+        // this is a value that nothing reads.
+        public virtual bool AutoSave { get; set; }
+
         // Only the desktop takes agents, and it keeps the setting in its settings file. For the other hosts this is a
         // value that nothing reads.
         public virtual bool AllowAgentConnections { get; set; }

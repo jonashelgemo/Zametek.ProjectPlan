@@ -682,6 +682,7 @@ namespace Zametek.Data.ProjectPlan.Tests
                 RecentProjectFilePaths = [],
                 CompilationTimeoutMilliseconds = defaults.CompilationTimeoutMilliseconds,
                 KeepRecoveryCopy = defaults.KeepRecoveryCopy,
+                AutoSave = defaults.AutoSave,
                 AllowAgentConnections = defaults.AllowAgentConnections,
             };
 
