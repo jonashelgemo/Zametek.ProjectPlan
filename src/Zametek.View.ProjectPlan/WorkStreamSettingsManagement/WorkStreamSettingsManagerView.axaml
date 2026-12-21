@@ -218,13 +218,9 @@
 						<DataTemplate>
 							<Grid VerticalAlignment="Stretch"
 								  Classes="editable">
-								<ToggleSwitch VerticalAlignment="Center"
-											  HorizontalAlignment="Center"
-											  Margin="0"
-											  Padding="3"
-											  OffContent="{x:Static resources:Labels.Label_No}"
-											  OnContent="{x:Static resources:Labels.Label_Yes}"
-											  IsChecked="{Binding Path=IsPhase, Mode=TwoWay}"/>
+								<CheckBox HorizontalAlignment="Center"
+									  VerticalAlignment="Center"
+									  IsChecked="{Binding Path=IsPhase, Mode=TwoWay}"/>
 							</Grid>
 						</DataTemplate>
 					</DataGridTemplateColumn.CellTemplate>
@@ -249,13 +245,9 @@
 						<DataTemplate>
 							<Grid VerticalAlignment="Stretch"
 								  Classes="editable">
-								<ToggleSwitch VerticalAlignment="Center"
-											  HorizontalAlignment="Center"
-											  Margin="0"
-											  Padding="3"
-											  OffContent="{x:Static resources:Labels.Label_No}"
-											  OnContent="{x:Static resources:Labels.Label_Yes}"
-											  IsChecked="{Binding Path=IsHiddenFromCharts, Mode=TwoWay}"/>
+								<CheckBox HorizontalAlignment="Center"
+									  VerticalAlignment="Center"
+									  IsChecked="{Binding Path=IsHiddenFromCharts, Mode=TwoWay}"/>
 							</Grid>
 						</DataTemplate>
 					</DataGridTemplateColumn.CellTemplate>

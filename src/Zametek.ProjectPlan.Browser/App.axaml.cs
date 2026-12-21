@@ -22,6 +22,7 @@ namespace Zametek.ProjectPlan.Browser
         public override void Initialize()
         {
             AvaloniaXamlLoader.Load(this);
+            SoftPalette.Apply(this);
         }
 
         private static T GetRequiredService<T>() =>

@@ -1188,13 +1188,9 @@
 						<DataTemplate>
 							<Grid VerticalAlignment="Stretch"
 								  Classes="editable">
-								<ToggleSwitch VerticalAlignment="Center"
-											  HorizontalAlignment="Center"
-											  Margin="0"
-											  Padding="3"
-											  OffContent="{x:Static resources:Labels.Label_No}"
-											  OnContent="{x:Static resources:Labels.Label_Yes}"
-											  IsChecked="{Binding Path=HasNoCost, Mode=TwoWay}"/>
+								<CheckBox HorizontalAlignment="Center"
+									  VerticalAlignment="Center"
+									  IsChecked="{Binding Path=HasNoCost, Mode=TwoWay}"/>
 							</Grid>
 						</DataTemplate>
 					</DataGridTemplateColumn.CellTemplate>
@@ -1220,13 +1216,9 @@
 						<DataTemplate>
 							<Grid VerticalAlignment="Stretch"
 								  Classes="editable">
-								<ToggleSwitch VerticalAlignment="Center"
-											  HorizontalAlignment="Center"
-											  Margin="0"
-											  Padding="3"
-											  OffContent="{x:Static resources:Labels.Label_No}"
-											  OnContent="{x:Static resources:Labels.Label_Yes}"
-											  IsChecked="{Binding Path=HasNoBilling, Mode=TwoWay}"/>
+								<CheckBox HorizontalAlignment="Center"
+									  VerticalAlignment="Center"
+									  IsChecked="{Binding Path=HasNoBilling, Mode=TwoWay}"/>
 							</Grid>
 						</DataTemplate>
 					</DataGridTemplateColumn.CellTemplate>
@@ -1251,13 +1243,9 @@
 						<DataTemplate>
 							<Grid VerticalAlignment="Stretch"
 								  Classes="editable">
-								<ToggleSwitch VerticalAlignment="Center"
-											  HorizontalAlignment="Center"
-											  Margin="0"
-											  Padding="3"
-											  OffContent="{x:Static resources:Labels.Label_No}"
-											  OnContent="{x:Static resources:Labels.Label_Yes}"
-											  IsChecked="{Binding Path=HasNoEffort, Mode=TwoWay}"/>
+								<CheckBox HorizontalAlignment="Center"
+									  VerticalAlignment="Center"
+									  IsChecked="{Binding Path=HasNoEffort, Mode=TwoWay}"/>
 							</Grid>
 						</DataTemplate>
 					</DataGridTemplateColumn.CellTemplate>
@@ -1282,13 +1270,9 @@
 						<DataTemplate>
 							<Grid VerticalAlignment="Stretch"
 								  Classes="editable">
-								<ToggleSwitch VerticalAlignment="Center"
-											  HorizontalAlignment="Center"
-											  Margin="0"
-											  Padding="3"
-											  OffContent="{x:Static resources:Labels.Label_No}"
-											  OnContent="{x:Static resources:Labels.Label_Yes}"
-											  IsChecked="{Binding Path=HasNoRisk, Mode=TwoWay}"/>
+								<CheckBox HorizontalAlignment="Center"
+									  VerticalAlignment="Center"
+									  IsChecked="{Binding Path=HasNoRisk, Mode=TwoWay}"/>
 							</Grid>
 						</DataTemplate>
 					</DataGridTemplateColumn.CellTemplate>
@@ -1313,13 +1297,9 @@
 						<DataTemplate>
 							<Grid VerticalAlignment="Stretch"
 								  Classes="editable">
-								<ToggleSwitch VerticalAlignment="Center"
-											  HorizontalAlignment="Center"
-											  Margin="0"
-											  Padding="3"
-											  OffContent="{x:Static resources:Labels.Label_No}"
-											  OnContent="{x:Static resources:Labels.Label_Yes}"
-											  IsChecked="{Binding Path=IsHiddenFromCharts, Mode=TwoWay}"/>
+								<CheckBox HorizontalAlignment="Center"
+									  VerticalAlignment="Center"
+									  IsChecked="{Binding Path=IsHiddenFromCharts, Mode=TwoWay}"/>
 							</Grid>
 						</DataTemplate>
 					</DataGridTemplateColumn.CellTemplate>
@@ -1344,13 +1324,9 @@
             <DataTemplate>
               <Grid VerticalAlignment="Stretch"
 								  Classes="editable">
-                <ToggleSwitch VerticalAlignment="Center"
-											  HorizontalAlignment="Center"
-											  Margin="0"
-											  Padding="3"
-											  OffContent="{x:Static resources:Labels.Label_No}"
-											  OnContent="{x:Static resources:Labels.Label_Yes}"
-											  IsChecked="{Binding Path=OverrideColor, Mode=TwoWay}"/>
+                <CheckBox HorizontalAlignment="Center"
+									  VerticalAlignment="Center"
+									  IsChecked="{Binding Path=OverrideColor, Mode=TwoWay}"/>
               </Grid>
             </DataTemplate>
           </DataGridTemplateColumn.CellTemplate>

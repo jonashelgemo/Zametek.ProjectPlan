@@ -3,18 +3,20 @@
                     xmlns:sys="using:System">
 
 	<!-- Merged into every head's Application.Resources, so all heads share one set of application-level
-	     resource overrides. Paired with Themes/AppStyles.axaml. -->
+	     resource overrides. Paired with Themes/AppStyles.axaml. Application.Resources win over the
+	     resources of Application.Styles, so the keys below override those of the Semi theme. -->
 
-	<sys:Double x:Key="DefaultFontSize">12</sys:Double>
+	<!-- Inter is registered by WithInterFont in each head; the Semi theme reads DefaultFontFamily. -->
+	<FontFamily x:Key="DefaultFontFamily">fonts:Inter#Inter, $Default</FontFamily>
 
-	<sys:Double x:Key="TextBlockFontSize">12</sys:Double>
+	<sys:Double x:Key="DefaultFontSize">13</sys:Double>
 
-	<sys:Double x:Key="ListBoxItemCheckFontSize">12</sys:Double>
+	<sys:Double x:Key="TextBlockFontSize">13</sys:Double>
 
-	<sys:Double x:Key="ButtonDefaultFontSize">12</sys:Double>
-	<!--<FontWeight x:Key="ButtonDefaultFontWeight">550</FontWeight>-->
-	<SolidColorBrush x:Key="ButtonDefaultBackground" Opacity="0.25" Color="Gray" />
-	<Thickness x:Key="ButtonDefaultPadding">6 6</Thickness>
+	<sys:Double x:Key="ListBoxItemCheckFontSize">13</sys:Double>
+
+	<sys:Double x:Key="ButtonDefaultFontSize">13</sys:Double>
+	<Thickness x:Key="ButtonDefaultPadding">10 5</Thickness>
 
 	<!--This needs to be here as empty strings don't work in the English theme-->
 
@@ -24,18 +26,20 @@
 	<SolidColorBrush x:Key="TextBoxDefaultBackground" Color="Transparent" />
 	<SolidColorBrush x:Key="TextBoxPointeroverBackground" Color="Transparent" />
 
+	<!-- The soft palette itself is in SoftPalette.axaml, which SoftPalette.cs applies to the Semi theme. -->
 	<ResourceDictionary.ThemeDictionaries>
 		<ResourceDictionary x:Key="Light">
-			<SolidColorBrush x:Key="EditableCellGridBackgroundBrush">#FFFFFFE0</SolidColorBrush>
-			<SolidColorBrush x:Key="EditableHoverCellGridBackgroundBrush">#FFF0E68C</SolidColorBrush>
-			<SolidColorBrush x:Key="EditableSelectedCellGridBackgroundBrush">#FFBDB76B</SolidColorBrush>
-			<SolidColorBrush x:Key="EditableSelectedCurrentFocusCellGridBackgroundBrush">#FFF0F8FF</SolidColorBrush>
+			<!-- Editable cells are paper on the off-white grid; the selection takes the accent tint. -->
+			<SolidColorBrush x:Key="EditableCellGridBackgroundBrush">#FDFCFA</SolidColorBrush>
+			<SolidColorBrush x:Key="EditableHoverCellGridBackgroundBrush">#F1EEE8</SolidColorBrush>
+			<SolidColorBrush x:Key="EditableSelectedCellGridBackgroundBrush">#E1ECEE</SolidColorBrush>
+			<SolidColorBrush x:Key="EditableSelectedCurrentFocusCellGridBackgroundBrush">#D3E5E8</SolidColorBrush>
 		</ResourceDictionary>
 		<ResourceDictionary x:Key="Dark">
-			<SolidColorBrush x:Key="EditableCellGridBackgroundBrush">#FF00001f</SolidColorBrush>
-			<SolidColorBrush x:Key="EditableHoverCellGridBackgroundBrush">#FF0f1973</SolidColorBrush>
-			<SolidColorBrush x:Key="EditableSelectedCellGridBackgroundBrush">#FF424894</SolidColorBrush>
-			<SolidColorBrush x:Key="EditableSelectedCurrentFocusCellGridBackgroundBrush">#FF0f0700</SolidColorBrush>
+			<SolidColorBrush x:Key="EditableCellGridBackgroundBrush">#24282C</SolidColorBrush>
+			<SolidColorBrush x:Key="EditableHoverCellGridBackgroundBrush">#2B3034</SolidColorBrush>
+			<SolidColorBrush x:Key="EditableSelectedCellGridBackgroundBrush">#22373B</SolidColorBrush>
+			<SolidColorBrush x:Key="EditableSelectedCurrentFocusCellGridBackgroundBrush">#2A454A</SolidColorBrush>
 		</ResourceDictionary>
 	</ResourceDictionary.ThemeDictionaries>
 </ResourceDictionary>
