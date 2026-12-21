@@ -16,30 +16,6 @@
 		xmlns:contract="using:Zametek.Contract.ProjectPlan"
 		x:DataType="vm:MainViewModel"
 		xmlns:u="https://irihi.tech/ursa">
-	<UserControl.KeyBindings>
-		<KeyBinding x:DataType="vm:MainViewModel"
-					Command="{Binding Path=OpenProjectFileCommand, Mode=OneWay}"
-					Gesture="Ctrl+O" />
-		<KeyBinding x:DataType="vm:MainViewModel"
-					Command="{Binding Path=SaveProjectFileCommand, Mode=OneWay}"
-					Gesture="Ctrl+S" />
-		<KeyBinding x:DataType="vm:MainViewModel"
-					Command="{Binding Path=ToggleShowDatesCommand, Mode=OneWay}"
-					Gesture="Ctrl+D" />
-		<KeyBinding x:DataType="vm:MainViewModel"
-					Command="{Binding Path=ToggleUseClassicDatesCommand, Mode=OneWay}"
-					Gesture="Ctrl+F" />
-		<KeyBinding x:DataType="vm:MainViewModel"
-					Command="{Binding Path=ToggleHideCostCommand, Mode=OneWay}"
-					Gesture="Ctrl+W" />
-		<KeyBinding x:DataType="vm:MainViewModel"
-					Command="{Binding Path=ToggleHideBillingCommand, Mode=OneWay}"
-					Gesture="Ctrl+E" />
-		<KeyBinding x:DataType="vm:MainViewModel"
-					Command="{Binding Path=SaveLayoutCommand, Mode=OneWay}"
-					Gesture="Ctrl+L" />
-	</UserControl.KeyBindings>
-
 	<UserControl.Styles>
 		<!-- The sidebar: one row for each workspace, with its icon, its name and its shortcut. -->
 		<Style Selector="ListBox.workspaces">
@@ -81,423 +57,431 @@
 	<u:LoadingContainer IsLoading="{Binding Path=IsBusy, Mode=OneWay}"
 						LoadingMessage="{x:Static resources:Labels.Label_PleaseWait}"
 						Name="LoadingPanel">
-		<DockPanel>
-			<!-- The workspaces. Ctrl+1 to Ctrl+7 (Cmd on macOS) select them as well. -->
-			<Border DockPanel.Dock="Left"
-					Width="200"
-					Background="{DynamicResource SemiColorNavBackground}"
-					BorderBrush="{DynamicResource SemiColorBorder}"
-					BorderThickness="0,0,1,0">
-				<ListBox Name="WorkspaceList"
-						 Classes="workspaces"
-						 Margin="8,10"
-						 ItemsSource="{Binding Path=Workspaces.Workspaces, Mode=OneWay}"
-						 SelectedItem="{Binding Path=Workspaces.SelectedWorkspace, Mode=TwoWay}">
-					<ListBox.ItemTemplate>
-						<DataTemplate x:DataType="contract:IWorkspaceViewModel">
-							<Grid ColumnDefinitions="Auto,*,Auto"
-								  Height="34">
-								<PathIcon Width="16"
-										  Height="16"
-										  VerticalAlignment="Center"
-										  Data="{Binding Path=Icon, Mode=OneWay, Converter={x:Static local:ResourceKeyConverter.Instance}}" />
-								<TextBlock Grid.Column="1"
-										   Classes="name"
-										   Margin="12,0,0,0"
-										   VerticalAlignment="Center"
-										   Text="{Binding Path=Title, Mode=OneWay}" />
-								<TextBlock Grid.Column="2"
-										   Classes="hint"
-										   VerticalAlignment="Center"
-										   Text="{Binding Path=Gesture, Mode=OneWay}" />
-							</Grid>
-						</DataTemplate>
-					</ListBox.ItemTemplate>
-				</ListBox>
-			</Border>
+		<Panel>
+			<DockPanel>
+				<!-- The workspaces. Ctrl+1 to Ctrl+7 (Cmd on macOS) select them as well. -->
+				<Border DockPanel.Dock="Left"
+						Width="200"
+						Background="{DynamicResource SemiColorNavBackground}"
+						BorderBrush="{DynamicResource SemiColorBorder}"
+						BorderThickness="0,0,1,0">
+					<ListBox Name="WorkspaceList"
+							 Classes="workspaces"
+							 Margin="8,10"
+							 ItemsSource="{Binding Path=Workspaces.Workspaces, Mode=OneWay}"
+							 SelectedItem="{Binding Path=Workspaces.SelectedWorkspace, Mode=TwoWay}">
+						<ListBox.ItemTemplate>
+							<DataTemplate x:DataType="contract:IWorkspaceViewModel">
+								<Grid ColumnDefinitions="Auto,*,Auto"
+									  Height="34">
+									<PathIcon Width="16"
+											  Height="16"
+											  VerticalAlignment="Center"
+											  Data="{Binding Path=Icon, Mode=OneWay, Converter={x:Static local:ResourceKeyConverter.Instance}}" />
+									<TextBlock Grid.Column="1"
+											   Classes="name"
+											   Margin="12,0,0,0"
+											   VerticalAlignment="Center"
+											   Text="{Binding Path=Title, Mode=OneWay}" />
+									<TextBlock Grid.Column="2"
+											   Classes="hint"
+											   VerticalAlignment="Center"
+											   Text="{Binding Path=Gesture, Mode=OneWay}" />
+								</Grid>
+							</DataTemplate>
+						</ListBox.ItemTemplate>
+					</ListBox>
+				</Border>
 
-			<!-- The header: the menu, then the summary of the plan and the state of its compilation. -->
-			<Border DockPanel.Dock="Top"
-					Padding="8,6,14,6"
-					BorderBrush="{DynamicResource SemiColorBorder}"
-					BorderThickness="0,0,0,1">
-				<DockPanel>
-						<Menu DockPanel.Dock="Left"
-							  VerticalAlignment="Center"
-							  Padding="0">
-							<MenuItem Header="{x:Static resources:Menus.Menu_File}">
-								<MenuItem Header="{x:Static resources:Menus.Menu_Open}"
-										  Command="{Binding Path=OpenProjectFileCommand, Mode=OneWay}"
-										  InputGesture="Ctrl+O"/>
-								<MenuItem Name="OpenRecentMenuItem"
-										  Header="{x:Static resources:Menus.Menu_OpenRecent}"
-										  IsEnabled="{Binding Path=HasRecentProjectFilePaths, Mode=OneWay}"
-										  ItemsSource="{Binding Path=RecentProjectFileMenuItems, Mode=OneWay}">
-									<MenuItem.Styles>
-										<Style Selector="MenuItem#OpenRecentMenuItem MenuItem"
-											   x:DataType="vm:RecentProjectFileMenuItemViewModel">
-											<Setter Property="Header" Value="{Binding Path=Header, Mode=OneWay}"/>
-											<Setter Property="Command" Value="{Binding Path=Command, Mode=OneWay}"/>
-											<Setter Property="CommandParameter" Value="{Binding Path=CommandParameter, Mode=OneWay}"/>
-										</Style>
-									</MenuItem.Styles>
-								</MenuItem>
-								<Separator />
-								<MenuItem Header="{x:Static resources:Menus.Menu_Save}"
-										  Command="{Binding Path=SaveProjectFileCommand, Mode=OneWay}"
-										  InputGesture="Ctrl+S"/>
-								<MenuItem Header="{x:Static resources:Menus.Menu_SaveAs}"
-										  Command="{Binding Path=SaveAsProjectFileCommand, Mode=OneWay}"/>
-								<Separator />
-								<MenuItem Header="{x:Static resources:Menus.Menu_Import}"
-										  Command="{Binding Path=ImportProjectScenarioFileCommand, Mode=OneWay}"/>
-								<MenuItem Header="{x:Static resources:Menus.Menu_Export}"
-										  Command="{Binding Path=ExportProjectScenarioFileCommand, Mode=OneWay}"/>
-								<Separator />
-								<MenuItem Header="{x:Static resources:Menus.Menu_Close}"
-										  Command="{Binding Path=CloseProjectCommand, Mode=OneWay}"/>
-								<Separator Name="ExitSeparator" />
-								<MenuItem Name="ExitMenuItem"
-										  Header="{x:Static resources:Menus.Menu_Exit}"
-										  Click="Exit_Click"/>
-							</MenuItem>
-
-							<MenuItem Header="{x:Static resources:Menus.Menu_Settings}">
-								<MenuItem Header="{x:Static resources:Menus.Menu_ShowDates}"
-										  Command="{Binding Path=ToggleShowDatesCommand, Mode=OneWay}"
-										  InputGesture="Ctrl+D">
-									<MenuItem.Icon>
-										<CheckBox BorderThickness="0"
-												  Theme="{StaticResource SimpleCheckBox}"
-												  IsHitTestVisible="False"
-												  IsChecked="{Binding Path=ShowDates, Mode=OneWay}" />
-									</MenuItem.Icon>
-								</MenuItem>
-								<MenuItem Header="{x:Static resources:Menus.Menu_UseClassicDates}"
-										  Command="{Binding Path=ToggleUseClassicDatesCommand, Mode=OneWay}"
-										  IsEnabled="{Binding Path=ShowDates, Mode=OneWay}"
-										  InputGesture="Ctrl+F">
-									<MenuItem.Icon>
-										<CheckBox BorderThickness="0"
-												  Theme="{StaticResource SimpleCheckBox}"
-												  IsHitTestVisible="False"
-												  IsChecked="{Binding Path=UseClassicDates, Mode=OneWay}" />
-									</MenuItem.Icon>
+				<!-- The header: the menu, then the summary of the plan and the state of its compilation. -->
+				<Border DockPanel.Dock="Top"
+						Padding="8,6,14,6"
+						BorderBrush="{DynamicResource SemiColorBorder}"
+						BorderThickness="0,0,0,1">
+					<DockPanel>
+							<Menu DockPanel.Dock="Left"
+								  VerticalAlignment="Center"
+								  Padding="0">
+								<MenuItem Header="{x:Static resources:Menus.Menu_File}">
+									<MenuItem Name="OpenMenuItem"
+									  Header="{x:Static resources:Menus.Menu_Open}"
+											  Command="{Binding Path=OpenProjectFileCommand, Mode=OneWay}"/>
+									<MenuItem Name="OpenRecentMenuItem"
+											  Header="{x:Static resources:Menus.Menu_OpenRecent}"
+											  IsEnabled="{Binding Path=HasRecentProjectFilePaths, Mode=OneWay}"
+											  ItemsSource="{Binding Path=RecentProjectFileMenuItems, Mode=OneWay}">
+										<MenuItem.Styles>
+											<Style Selector="MenuItem#OpenRecentMenuItem MenuItem"
+												   x:DataType="vm:RecentProjectFileMenuItemViewModel">
+												<Setter Property="Header" Value="{Binding Path=Header, Mode=OneWay}"/>
+												<Setter Property="Command" Value="{Binding Path=Command, Mode=OneWay}"/>
+												<Setter Property="CommandParameter" Value="{Binding Path=CommandParameter, Mode=OneWay}"/>
+											</Style>
+										</MenuItem.Styles>
+									</MenuItem>
+									<Separator />
+									<MenuItem Name="SaveMenuItem"
+									  Header="{x:Static resources:Menus.Menu_Save}"
+											  Command="{Binding Path=SaveProjectFileCommand, Mode=OneWay}"/>
+									<MenuItem Name="SaveAsMenuItem"
+									  Header="{x:Static resources:Menus.Menu_SaveAs}"
+											  Command="{Binding Path=SaveAsProjectFileCommand, Mode=OneWay}"/>
+									<Separator />
+									<MenuItem Header="{x:Static resources:Menus.Menu_Import}"
+											  Command="{Binding Path=ImportProjectScenarioFileCommand, Mode=OneWay}"/>
+									<MenuItem Header="{x:Static resources:Menus.Menu_Export}"
+											  Command="{Binding Path=ExportProjectScenarioFileCommand, Mode=OneWay}"/>
+									<Separator />
+									<MenuItem Name="CloseMenuItem"
+									  Header="{x:Static resources:Menus.Menu_Close}"
+											  Command="{Binding Path=CloseProjectCommand, Mode=OneWay}"/>
+									<Separator Name="ExitSeparator" />
+									<MenuItem Name="ExitMenuItem"
+											  Header="{x:Static resources:Menus.Menu_Exit}"
+											  Click="Exit_Click"/>
 								</MenuItem>
 
-								<MenuItem Header="{x:Static resources:Menus.Menu_NonWorkingDaysSettings}">
-									<MenuItem Header="{x:Static resources:Menus.Menu_NonWorkingDaysNone}"
-											  IsChecked="{Binding Path=NonWorkingDayMode, Converter={x:Static local:EnumConverters.IsNonWorkingDayModeMatch}, ConverterParameter={x:Static common:NonWorkingDayMode.None}, Mode=OneWay}"
-											  Command="{Binding Path=ChangeNonWorkingDayModeCommand, Mode=OneWay}"
-										      CommandParameter="{x:Static common:NonWorkingDayMode.None}"
-											  ToggleType="Radio"/>
-									<MenuItem Header="{x:Static resources:Menus.Menu_NonWorkingDaysWeekends}"
-											  IsChecked="{Binding Path=NonWorkingDayMode, Converter={x:Static local:EnumConverters.IsNonWorkingDayModeMatch}, ConverterParameter={x:Static common:NonWorkingDayMode.Weekends}, Mode=OneWay}"
-											  Command="{Binding Path=ChangeNonWorkingDayModeCommand, Mode=OneWay}"
-										      CommandParameter="{x:Static common:NonWorkingDayMode.Weekends}"
-											  ToggleType="Radio"/>
-									<MenuItem Header="{x:Static resources:Menus.Menu_NonWorkingDaysCustomCalendar}"
-											  IsChecked="{Binding Path=NonWorkingDayMode, Converter={x:Static local:EnumConverters.IsNonWorkingDayModeMatch}, ConverterParameter={x:Static common:NonWorkingDayMode.CustomCalendar}, Mode=OneWay}"
-											  Command="{Binding Path=ChangeNonWorkingDayModeCommand, Mode=OneWay}"
-										      CommandParameter="{x:Static common:NonWorkingDayMode.CustomCalendar}"
-											  ToggleType="Radio"/>
-								</MenuItem>
-
-								<MenuItem Header="{x:Static resources:Menus.Menu_HideCost}"
-										  Command="{Binding Path=ToggleHideCostCommand, Mode=OneWay}"
-										  InputGesture="Ctrl+W">
-									<MenuItem.Icon>
-										<CheckBox BorderThickness="0"
-												  Theme="{StaticResource SimpleCheckBox}"
-												  IsHitTestVisible="False"
-												  IsChecked="{Binding Path=HideCost, Mode=OneWay}" />
-									</MenuItem.Icon>
-								</MenuItem>
-								<MenuItem Header="{x:Static resources:Menus.Menu_HideBilling}"
-										  Command="{Binding Path=ToggleHideBillingCommand, Mode=OneWay}"
-										  InputGesture="Ctrl+E">
-									<MenuItem.Icon>
-										<CheckBox BorderThickness="0"
-												  Theme="{StaticResource SimpleCheckBox}"
-												  IsHitTestVisible="False"
-												  IsChecked="{Binding Path=HideBilling, Mode=OneWay}" />
-									</MenuItem.Icon>
-								</MenuItem>
-								<Separator />
-								<MenuItem Header="{x:Static resources:Menus.Menu_DefaultSettings}">
-									<MenuItem Header="{x:Static resources:Menus.Menu_ShowDates}"
-											  Command="{Binding Path=ToggleDefaultShowDatesCommand, Mode=OneWay}">
+								<MenuItem Header="{x:Static resources:Menus.Menu_Settings}">
+									<MenuItem Name="ShowDatesMenuItem"
+									  Header="{x:Static resources:Menus.Menu_ShowDates}"
+											  Command="{Binding Path=ToggleShowDatesCommand, Mode=OneWay}">
 										<MenuItem.Icon>
 											<CheckBox BorderThickness="0"
 													  Theme="{StaticResource SimpleCheckBox}"
 													  IsHitTestVisible="False"
-													  IsChecked="{Binding Path=DefaultShowDates, Mode=OneWay}" />
+													  IsChecked="{Binding Path=ShowDates, Mode=OneWay}" />
 										</MenuItem.Icon>
 									</MenuItem>
-									<MenuItem Header="{x:Static resources:Menus.Menu_UseClassicDates}"
-											  Command="{Binding Path=ToggleDefaultUseClassicDatesCommand, Mode=OneWay}"
-											  IsEnabled="{Binding Path=DefaultShowDates, Mode=OneWay}">
+									<MenuItem Name="ClassicDatesMenuItem"
+									  Header="{x:Static resources:Menus.Menu_UseClassicDates}"
+											  Command="{Binding Path=ToggleUseClassicDatesCommand, Mode=OneWay}"
+											  IsEnabled="{Binding Path=ShowDates, Mode=OneWay}">
 										<MenuItem.Icon>
 											<CheckBox BorderThickness="0"
 													  Theme="{StaticResource SimpleCheckBox}"
 													  IsHitTestVisible="False"
-													  IsChecked="{Binding Path=DefaultUseClassicDates, Mode=OneWay}" />
+													  IsChecked="{Binding Path=UseClassicDates, Mode=OneWay}" />
 										</MenuItem.Icon>
 									</MenuItem>
 
 									<MenuItem Header="{x:Static resources:Menus.Menu_NonWorkingDaysSettings}">
 										<MenuItem Header="{x:Static resources:Menus.Menu_NonWorkingDaysNone}"
-												  IsChecked="{Binding Path=DefaultNonWorkingDayMode, Converter={x:Static local:EnumConverters.IsNonWorkingDayModeMatch}, ConverterParameter={x:Static common:NonWorkingDayMode.None}, Mode=OneWay}"
-												  Command="{Binding Path=ChangeDefaultNonWorkingDayModeCommand, Mode=OneWay}"
-												  CommandParameter="{x:Static common:NonWorkingDayMode.None}"
+												  IsChecked="{Binding Path=NonWorkingDayMode, Converter={x:Static local:EnumConverters.IsNonWorkingDayModeMatch}, ConverterParameter={x:Static common:NonWorkingDayMode.None}, Mode=OneWay}"
+												  Command="{Binding Path=ChangeNonWorkingDayModeCommand, Mode=OneWay}"
+											      CommandParameter="{x:Static common:NonWorkingDayMode.None}"
 												  ToggleType="Radio"/>
 										<MenuItem Header="{x:Static resources:Menus.Menu_NonWorkingDaysWeekends}"
-												  IsChecked="{Binding Path=DefaultNonWorkingDayMode, Converter={x:Static local:EnumConverters.IsNonWorkingDayModeMatch}, ConverterParameter={x:Static common:NonWorkingDayMode.Weekends}, Mode=OneWay}"
-												  Command="{Binding Path=ChangeDefaultNonWorkingDayModeCommand, Mode=OneWay}"
-												  CommandParameter="{x:Static common:NonWorkingDayMode.Weekends}"
+												  IsChecked="{Binding Path=NonWorkingDayMode, Converter={x:Static local:EnumConverters.IsNonWorkingDayModeMatch}, ConverterParameter={x:Static common:NonWorkingDayMode.Weekends}, Mode=OneWay}"
+												  Command="{Binding Path=ChangeNonWorkingDayModeCommand, Mode=OneWay}"
+											      CommandParameter="{x:Static common:NonWorkingDayMode.Weekends}"
 												  ToggleType="Radio"/>
 										<MenuItem Header="{x:Static resources:Menus.Menu_NonWorkingDaysCustomCalendar}"
-												  IsChecked="{Binding Path=DefaultNonWorkingDayMode, Converter={x:Static local:EnumConverters.IsNonWorkingDayModeMatch}, ConverterParameter={x:Static common:NonWorkingDayMode.CustomCalendar}, Mode=OneWay}"
-												  Command="{Binding Path=ChangeDefaultNonWorkingDayModeCommand, Mode=OneWay}"
-												  CommandParameter="{x:Static common:NonWorkingDayMode.CustomCalendar}"
+												  IsChecked="{Binding Path=NonWorkingDayMode, Converter={x:Static local:EnumConverters.IsNonWorkingDayModeMatch}, ConverterParameter={x:Static common:NonWorkingDayMode.CustomCalendar}, Mode=OneWay}"
+												  Command="{Binding Path=ChangeNonWorkingDayModeCommand, Mode=OneWay}"
+											      CommandParameter="{x:Static common:NonWorkingDayMode.CustomCalendar}"
 												  ToggleType="Radio"/>
 									</MenuItem>
 
-									<MenuItem Header="{x:Static resources:Menus.Menu_HideCost}"
-											  Command="{Binding Path=ToggleDefaultHideCostCommand, Mode=OneWay}">
+									<MenuItem Name="HideCostMenuItem"
+									  Header="{x:Static resources:Menus.Menu_HideCost}"
+											  Command="{Binding Path=ToggleHideCostCommand, Mode=OneWay}">
 										<MenuItem.Icon>
 											<CheckBox BorderThickness="0"
 													  Theme="{StaticResource SimpleCheckBox}"
 													  IsHitTestVisible="False"
-													  IsChecked="{Binding Path=DefaultHideCost, Mode=OneWay}" />
+													  IsChecked="{Binding Path=HideCost, Mode=OneWay}" />
 										</MenuItem.Icon>
 									</MenuItem>
-									<MenuItem Header="{x:Static resources:Menus.Menu_HideBilling}"
-											  Command="{Binding Path=ToggleDefaultHideBillingCommand, Mode=OneWay}">
+									<MenuItem Name="HideBillingMenuItem"
+									  Header="{x:Static resources:Menus.Menu_HideBilling}"
+											  Command="{Binding Path=ToggleHideBillingCommand, Mode=OneWay}">
 										<MenuItem.Icon>
 											<CheckBox BorderThickness="0"
 													  Theme="{StaticResource SimpleCheckBox}"
 													  IsHitTestVisible="False"
-													  IsChecked="{Binding Path=DefaultHideBilling, Mode=OneWay}" />
+													  IsChecked="{Binding Path=HideBilling, Mode=OneWay}" />
+										</MenuItem.Icon>
+									</MenuItem>
+									<Separator />
+									<MenuItem Header="{x:Static resources:Menus.Menu_DefaultSettings}">
+										<MenuItem Header="{x:Static resources:Menus.Menu_ShowDates}"
+												  Command="{Binding Path=ToggleDefaultShowDatesCommand, Mode=OneWay}">
+											<MenuItem.Icon>
+												<CheckBox BorderThickness="0"
+														  Theme="{StaticResource SimpleCheckBox}"
+														  IsHitTestVisible="False"
+														  IsChecked="{Binding Path=DefaultShowDates, Mode=OneWay}" />
+											</MenuItem.Icon>
+										</MenuItem>
+										<MenuItem Header="{x:Static resources:Menus.Menu_UseClassicDates}"
+												  Command="{Binding Path=ToggleDefaultUseClassicDatesCommand, Mode=OneWay}"
+												  IsEnabled="{Binding Path=DefaultShowDates, Mode=OneWay}">
+											<MenuItem.Icon>
+												<CheckBox BorderThickness="0"
+														  Theme="{StaticResource SimpleCheckBox}"
+														  IsHitTestVisible="False"
+														  IsChecked="{Binding Path=DefaultUseClassicDates, Mode=OneWay}" />
+											</MenuItem.Icon>
+										</MenuItem>
+
+										<MenuItem Header="{x:Static resources:Menus.Menu_NonWorkingDaysSettings}">
+											<MenuItem Header="{x:Static resources:Menus.Menu_NonWorkingDaysNone}"
+													  IsChecked="{Binding Path=DefaultNonWorkingDayMode, Converter={x:Static local:EnumConverters.IsNonWorkingDayModeMatch}, ConverterParameter={x:Static common:NonWorkingDayMode.None}, Mode=OneWay}"
+													  Command="{Binding Path=ChangeDefaultNonWorkingDayModeCommand, Mode=OneWay}"
+													  CommandParameter="{x:Static common:NonWorkingDayMode.None}"
+													  ToggleType="Radio"/>
+											<MenuItem Header="{x:Static resources:Menus.Menu_NonWorkingDaysWeekends}"
+													  IsChecked="{Binding Path=DefaultNonWorkingDayMode, Converter={x:Static local:EnumConverters.IsNonWorkingDayModeMatch}, ConverterParameter={x:Static common:NonWorkingDayMode.Weekends}, Mode=OneWay}"
+													  Command="{Binding Path=ChangeDefaultNonWorkingDayModeCommand, Mode=OneWay}"
+													  CommandParameter="{x:Static common:NonWorkingDayMode.Weekends}"
+													  ToggleType="Radio"/>
+											<MenuItem Header="{x:Static resources:Menus.Menu_NonWorkingDaysCustomCalendar}"
+													  IsChecked="{Binding Path=DefaultNonWorkingDayMode, Converter={x:Static local:EnumConverters.IsNonWorkingDayModeMatch}, ConverterParameter={x:Static common:NonWorkingDayMode.CustomCalendar}, Mode=OneWay}"
+													  Command="{Binding Path=ChangeDefaultNonWorkingDayModeCommand, Mode=OneWay}"
+													  CommandParameter="{x:Static common:NonWorkingDayMode.CustomCalendar}"
+													  ToggleType="Radio"/>
+										</MenuItem>
+
+										<MenuItem Header="{x:Static resources:Menus.Menu_HideCost}"
+												  Command="{Binding Path=ToggleDefaultHideCostCommand, Mode=OneWay}">
+											<MenuItem.Icon>
+												<CheckBox BorderThickness="0"
+														  Theme="{StaticResource SimpleCheckBox}"
+														  IsHitTestVisible="False"
+														  IsChecked="{Binding Path=DefaultHideCost, Mode=OneWay}" />
+											</MenuItem.Icon>
+										</MenuItem>
+										<MenuItem Header="{x:Static resources:Menus.Menu_HideBilling}"
+												  Command="{Binding Path=ToggleDefaultHideBillingCommand, Mode=OneWay}">
+											<MenuItem.Icon>
+												<CheckBox BorderThickness="0"
+														  Theme="{StaticResource SimpleCheckBox}"
+														  IsHitTestVisible="False"
+														  IsChecked="{Binding Path=DefaultHideBilling, Mode=OneWay}" />
+											</MenuItem.Icon>
+										</MenuItem>
+									</MenuItem>
+									<Separator />
+									<MenuItem Header="{x:Static resources:Menus.Menu_Themes}">
+										<MenuItem Header="{x:Static resources:Themes.Theme_Default}"
+												  IsChecked="{Binding Path=SelectedTheme, Converter={x:Static local:StringConverters.IsMatch}, ConverterParameter={x:Static resources:Themes.Theme_Default}, Mode=OneWay}"
+												  Command="{Binding Path=ChangeThemeCommand, Mode=OneWay}"
+											      CommandParameter="{x:Static resources:Themes.Theme_Default}"
+												  ToggleType="Radio" />
+										<MenuItem Header="{x:Static resources:Themes.Theme_Light}"
+												  IsChecked="{Binding Path=SelectedTheme, Converter={x:Static local:StringConverters.IsMatch}, ConverterParameter={x:Static resources:Themes.Theme_Light}, Mode=OneWay}"
+												  Command="{Binding Path=ChangeThemeCommand, Mode=OneWay}"
+											      CommandParameter="{x:Static resources:Themes.Theme_Light}"
+												  ToggleType="Radio" />
+										<MenuItem Header="{x:Static resources:Themes.Theme_Dark}"
+												  IsChecked="{Binding Path=SelectedTheme, Converter={x:Static local:StringConverters.IsMatch}, ConverterParameter={x:Static resources:Themes.Theme_Dark}, Mode=OneWay}"
+												  Command="{Binding Path=ChangeThemeCommand, Mode=OneWay}"
+											      CommandParameter="{x:Static resources:Themes.Theme_Dark}"
+												  ToggleType="Radio" />
+										<MenuItem Header="{x:Static resources:Themes.Theme_Aquatic}"
+												  IsChecked="{Binding Path=SelectedTheme, Converter={x:Static local:StringConverters.IsMatch}, ConverterParameter={x:Static resources:Themes.Theme_Aquatic}, Mode=OneWay}"
+												  Command="{Binding Path=ChangeThemeCommand, Mode=OneWay}"
+											      CommandParameter="{x:Static resources:Themes.Theme_Aquatic}"
+												  ToggleType="Radio" />
+										<MenuItem Header="{x:Static resources:Themes.Theme_Desert}"
+												  IsChecked="{Binding Path=SelectedTheme, Converter={x:Static local:StringConverters.IsMatch}, ConverterParameter={x:Static resources:Themes.Theme_Desert}, Mode=OneWay}"
+												  Command="{Binding Path=ChangeThemeCommand, Mode=OneWay}"
+											      CommandParameter="{x:Static resources:Themes.Theme_Desert}"
+												  ToggleType="Radio" />
+										<MenuItem Header="{x:Static resources:Themes.Theme_Dusk}"
+												  IsChecked="{Binding Path=SelectedTheme, Converter={x:Static local:StringConverters.IsMatch}, ConverterParameter={x:Static resources:Themes.Theme_Dusk}, Mode=OneWay}"
+												  Command="{Binding Path=ChangeThemeCommand, Mode=OneWay}"
+											      CommandParameter="{x:Static resources:Themes.Theme_Dusk}"
+												  ToggleType="Radio" />
+										<MenuItem Header="{x:Static resources:Themes.Theme_NightSky}"
+												  IsChecked="{Binding Path=SelectedTheme, Converter={x:Static local:StringConverters.IsMatch}, ConverterParameter={x:Static resources:Themes.Theme_NightSky}, Mode=OneWay}"
+												  Command="{Binding Path=ChangeThemeCommand, Mode=OneWay}"
+											      CommandParameter="{x:Static resources:Themes.Theme_NightSky}"
+												  ToggleType="Radio" />
+									</MenuItem>
+
+									<MenuItem Name="SaveLayoutMenuItem"
+									  Header="{x:Static resources:Menus.Menu_SaveLayout}"
+											  Command="{Binding Path=SaveLayoutCommand, Mode=OneWay}"/>
+
+									<MenuItem Header="{x:Static resources:Menus.Menu_ResetLayout}"
+											  Command="{Binding Path=ResetLayoutCommand, Mode=OneWay}" />
+									<Separator />
+									<MenuItem Header="{x:Static resources:Menus.Menu_KeepRecoveryCopy}"
+											  Command="{Binding Path=ToggleKeepRecoveryCopyCommand, Mode=OneWay}">
+										<MenuItem.Icon>
+											<CheckBox BorderThickness="0"
+													  Theme="{StaticResource SimpleCheckBox}"
+													  IsHitTestVisible="False"
+													  IsChecked="{Binding Path=KeepRecoveryCopy, Mode=OneWay}" />
+										</MenuItem.Icon>
+									</MenuItem>
+									<MenuItem Name="AllowAgentConnectionsMenuItem"
+											  Header="{x:Static resources:Menus.Menu_AllowAgentConnections}"
+											  Command="{Binding Path=ToggleAllowAgentConnectionsCommand, Mode=OneWay}">
+										<MenuItem.Icon>
+											<CheckBox BorderThickness="0"
+													  Theme="{StaticResource SimpleCheckBox}"
+													  IsHitTestVisible="False"
+													  IsChecked="{Binding Path=AllowAgentConnections, Mode=OneWay}" />
 										</MenuItem.Icon>
 									</MenuItem>
 								</MenuItem>
-								<Separator />
-								<MenuItem Header="{x:Static resources:Menus.Menu_Themes}">
-									<MenuItem Header="{x:Static resources:Themes.Theme_Default}"
-											  IsChecked="{Binding Path=SelectedTheme, Converter={x:Static local:StringConverters.IsMatch}, ConverterParameter={x:Static resources:Themes.Theme_Default}, Mode=OneWay}"
-											  Command="{Binding Path=ChangeThemeCommand, Mode=OneWay}"
-										      CommandParameter="{x:Static resources:Themes.Theme_Default}"
-											  ToggleType="Radio" />
-									<MenuItem Header="{x:Static resources:Themes.Theme_Light}"
-											  IsChecked="{Binding Path=SelectedTheme, Converter={x:Static local:StringConverters.IsMatch}, ConverterParameter={x:Static resources:Themes.Theme_Light}, Mode=OneWay}"
-											  Command="{Binding Path=ChangeThemeCommand, Mode=OneWay}"
-										      CommandParameter="{x:Static resources:Themes.Theme_Light}"
-											  ToggleType="Radio" />
-									<MenuItem Header="{x:Static resources:Themes.Theme_Dark}"
-											  IsChecked="{Binding Path=SelectedTheme, Converter={x:Static local:StringConverters.IsMatch}, ConverterParameter={x:Static resources:Themes.Theme_Dark}, Mode=OneWay}"
-											  Command="{Binding Path=ChangeThemeCommand, Mode=OneWay}"
-										      CommandParameter="{x:Static resources:Themes.Theme_Dark}"
-											  ToggleType="Radio" />
-									<MenuItem Header="{x:Static resources:Themes.Theme_Aquatic}"
-											  IsChecked="{Binding Path=SelectedTheme, Converter={x:Static local:StringConverters.IsMatch}, ConverterParameter={x:Static resources:Themes.Theme_Aquatic}, Mode=OneWay}"
-											  Command="{Binding Path=ChangeThemeCommand, Mode=OneWay}"
-										      CommandParameter="{x:Static resources:Themes.Theme_Aquatic}"
-											  ToggleType="Radio" />
-									<MenuItem Header="{x:Static resources:Themes.Theme_Desert}"
-											  IsChecked="{Binding Path=SelectedTheme, Converter={x:Static local:StringConverters.IsMatch}, ConverterParameter={x:Static resources:Themes.Theme_Desert}, Mode=OneWay}"
-											  Command="{Binding Path=ChangeThemeCommand, Mode=OneWay}"
-										      CommandParameter="{x:Static resources:Themes.Theme_Desert}"
-											  ToggleType="Radio" />
-									<MenuItem Header="{x:Static resources:Themes.Theme_Dusk}"
-											  IsChecked="{Binding Path=SelectedTheme, Converter={x:Static local:StringConverters.IsMatch}, ConverterParameter={x:Static resources:Themes.Theme_Dusk}, Mode=OneWay}"
-											  Command="{Binding Path=ChangeThemeCommand, Mode=OneWay}"
-										      CommandParameter="{x:Static resources:Themes.Theme_Dusk}"
-											  ToggleType="Radio" />
-									<MenuItem Header="{x:Static resources:Themes.Theme_NightSky}"
-											  IsChecked="{Binding Path=SelectedTheme, Converter={x:Static local:StringConverters.IsMatch}, ConverterParameter={x:Static resources:Themes.Theme_NightSky}, Mode=OneWay}"
-											  Command="{Binding Path=ChangeThemeCommand, Mode=OneWay}"
-										      CommandParameter="{x:Static resources:Themes.Theme_NightSky}"
-											  ToggleType="Radio" />
-								</MenuItem>
 
-								<MenuItem Header="{x:Static resources:Menus.Menu_SaveLayout}"
-										  Command="{Binding Path=SaveLayoutCommand, Mode=OneWay}"
-										  InputGesture="Ctrl+L"/>
-
-								<MenuItem Header="{x:Static resources:Menus.Menu_ResetLayout}"
-										  Command="{Binding Path=ResetLayoutCommand, Mode=OneWay}" />
-								<Separator />
-								<MenuItem Header="{x:Static resources:Menus.Menu_KeepRecoveryCopy}"
-										  Command="{Binding Path=ToggleKeepRecoveryCopyCommand, Mode=OneWay}">
-									<MenuItem.Icon>
-										<CheckBox BorderThickness="0"
-												  Theme="{StaticResource SimpleCheckBox}"
-												  IsHitTestVisible="False"
-												  IsChecked="{Binding Path=KeepRecoveryCopy, Mode=OneWay}" />
-									</MenuItem.Icon>
+								<MenuItem Header="{x:Static resources:Menus.Menu_Compile}">
+									<MenuItem Name="CompileMenuItem"
+											  Header="{x:Static resources:Menus.Menu_Compile}"
+											  Command="{Binding Path=CompileCommand, Mode=OneWay}"/>
+									<MenuItem Header="{x:Static resources:Menus.Menu_AutoCompile}"
+											  Command="{Binding Path=ToggleAutoCompileCommand, Mode=OneWay}">
+										<MenuItem.Icon>
+											<CheckBox BorderThickness="0"
+													  Theme="{StaticResource SimpleCheckBox}"
+													  IsHitTestVisible="False"
+													  IsChecked="{Binding Path=AutoCompile, Mode=OneWay}" />
+										</MenuItem.Icon>
+									</MenuItem>
+									<MenuItem Header="{x:Static resources:Menus.Menu_TransitiveReduction}"
+											  Command="{Binding Path=TransitiveReductionCommand, Mode=OneWay}"/>
 								</MenuItem>
-								<MenuItem Name="AllowAgentConnectionsMenuItem"
-										  Header="{x:Static resources:Menus.Menu_AllowAgentConnections}"
-										  Command="{Binding Path=ToggleAllowAgentConnectionsCommand, Mode=OneWay}">
-									<MenuItem.Icon>
-										<CheckBox BorderThickness="0"
-												  Theme="{StaticResource SimpleCheckBox}"
-												  IsHitTestVisible="False"
-												  IsChecked="{Binding Path=AllowAgentConnections, Mode=OneWay}" />
-									</MenuItem.Icon>
-								</MenuItem>
-							</MenuItem>
-
-							<MenuItem Header="{x:Static resources:Menus.Menu_Compile}">
-								<MenuItem Header="{x:Static resources:Menus.Menu_Compile}"
-										  Command="{Binding Path=CompileCommand, Mode=OneWay}"/>
-								<MenuItem Header="{x:Static resources:Menus.Menu_AutoCompile}"
-										  Command="{Binding Path=ToggleAutoCompileCommand, Mode=OneWay}">
-									<MenuItem.Icon>
-										<CheckBox BorderThickness="0"
-												  Theme="{StaticResource SimpleCheckBox}"
-												  IsHitTestVisible="False"
-												  IsChecked="{Binding Path=AutoCompile, Mode=OneWay}" />
-									</MenuItem.Icon>
-								</MenuItem>
-								<MenuItem Header="{x:Static resources:Menus.Menu_TransitiveReduction}"
-										  Command="{Binding Path=TransitiveReductionCommand, Mode=OneWay}"/>
-							</MenuItem>
 					
-							<MenuItem Header="{x:Static resources:Menus.Menu_Help}">
-								<MenuItem Header="{x:Static resources:Menus.Menu_Documentation}"
-										  Command="{Binding Path=OpenDocumentationCommand, Mode=OneWay}"/>
-								<Separator />
-								<MenuItem Header="{x:Static resources:Menus.Menu_ReportIssue}"
-										  Command="{Binding Path=OpenReportIssueCommand, Mode=OneWay}"/>
-								<Separator />
-								<MenuItem Header="{x:Static resources:Menus.Menu_Donate}"
-										  Command="{Binding Path=OpenDonateCommand, Mode=OneWay}"/>
-								<MenuItem Header="{x:Static resources:Menus.Menu_ViewLicense}"
-										  Command="{Binding Path=OpenViewLicenseCommand, Mode=OneWay}"/>
-								<Separator />
-								<MenuItem Command="{Binding Path=OpenAboutCommand, Mode=OneWay}">
-									<MenuItem.Header>
-										<TextBlock>
-											<Run Text="{x:Static resources:Menus.Menu_About}"></Run>
-											<Run Text="{x:Static resources:Labels.Label_AppName}"></Run>
-										</TextBlock>
-									</MenuItem.Header>
+								<MenuItem Header="{x:Static resources:Menus.Menu_Help}">
+									<MenuItem Header="{x:Static resources:Menus.Menu_Documentation}"
+											  Command="{Binding Path=OpenDocumentationCommand, Mode=OneWay}"/>
+									<Separator />
+									<MenuItem Header="{x:Static resources:Menus.Menu_ReportIssue}"
+											  Command="{Binding Path=OpenReportIssueCommand, Mode=OneWay}"/>
+									<Separator />
+									<MenuItem Header="{x:Static resources:Menus.Menu_Donate}"
+											  Command="{Binding Path=OpenDonateCommand, Mode=OneWay}"/>
+									<MenuItem Header="{x:Static resources:Menus.Menu_ViewLicense}"
+											  Command="{Binding Path=OpenViewLicenseCommand, Mode=OneWay}"/>
+									<Separator />
+									<MenuItem Command="{Binding Path=OpenAboutCommand, Mode=OneWay}">
+										<MenuItem.Header>
+											<TextBlock>
+												<Run Text="{x:Static resources:Menus.Menu_About}"></Run>
+												<Run Text="{x:Static resources:Labels.Label_AppName}"></Run>
+											</TextBlock>
+										</MenuItem.Header>
+									</MenuItem>
 								</MenuItem>
-							</MenuItem>
-						</Menu>
-					<StackPanel DockPanel.Dock="Right"
-								Orientation="Horizontal"
-								VerticalAlignment="Center"
-								Spacing="20">
-						<StackPanel Orientation="Horizontal">
-							<TextBlock Classes="summaryName"
-									   Text="{x:Static resources:Labels.Label_SummaryStart}" />
-							<CalendarDatePicker Name="ProjectStartPicker"
-												SelectedDateChanged="ProjectStart_SelectedDateChanged"
-												ToolTip.Tip="{Binding Path=WorkStart, Mode=OneWay}"
-												Width="130" />
-						</StackPanel>
-						<StackPanel Orientation="Horizontal">
-							<TextBlock Classes="summaryName"
-									   Text="{x:Static resources:Labels.Label_SummaryToday}" />
-							<CalendarDatePicker Name="TodayPicker"
-												SelectedDateChanged="Today_SelectedDateChanged"
-												Width="130" />
-							<Button Command="{Binding Path=SyncTodayCommand, Mode=OneWay}"
-									ToolTip.Tip="{x:Static resources:ToolTips.ToolTip_SyncToday}"
-									Theme="{DynamicResource BorderlessButton}"
-									Content="↺"
-									FontSize="16"
-									Padding="6,0"
-									Margin="2,0,0,0" />
-						</StackPanel>
-						<StackPanel Orientation="Horizontal">
-							<TextBlock Classes="summaryName"
-									   Text="{x:Static resources:Labels.Label_SummaryFinish}" />
-							<TextBlock Classes="summaryValue"
-									   Text="{Binding Path=Workspaces.Metrics.ProjectFinish, Mode=OneWay}" />
-						</StackPanel>
-						<StackPanel Orientation="Horizontal">
-							<TextBlock Classes="summaryName"
-									   Text="{x:Static resources:Labels.Label_SummaryDuration}" />
-							<TextBlock Classes="summaryValue"
-									   Text="{Binding Path=Workspaces.Metrics.NetworkDuration, Mode=OneWay, StringFormat={}{0:N0}}" />
-						</StackPanel>
-						<StackPanel Orientation="Horizontal"
-									IsVisible="{Binding Path=!Workspaces.Metrics.HideCost, Mode=OneWay}">
-							<TextBlock Classes="summaryName"
-									   Text="{x:Static resources:Labels.Label_SummaryCost}" />
-							<TextBlock Classes="summaryValue"
-									   Text="{Binding Path=Workspaces.Metrics.TotalCost, Mode=OneWay, StringFormat={}{0:N0}}" />
-						</StackPanel>
-						<StackPanel Orientation="Horizontal">
-							<TextBlock Classes="summaryName"
-									   Text="{x:Static resources:Labels.Label_SummaryRisk}" />
-							<TextBlock Classes="summaryValue"
-									   Text="{Binding Path=Workspaces.Metrics.ActivityRisk, Mode=OneWay, StringFormat={}{0:N2}}" />
-						</StackPanel>
+							</Menu>
+						<StackPanel DockPanel.Dock="Right"
+									Orientation="Horizontal"
+									VerticalAlignment="Center"
+									Spacing="20">
+							<StackPanel Orientation="Horizontal">
+								<TextBlock Classes="summaryName"
+										   Text="{x:Static resources:Labels.Label_SummaryStart}" />
+								<CalendarDatePicker Name="ProjectStartPicker"
+													SelectedDateChanged="ProjectStart_SelectedDateChanged"
+													ToolTip.Tip="{Binding Path=WorkStart, Mode=OneWay}"
+													Width="130" />
+							</StackPanel>
+							<StackPanel Orientation="Horizontal">
+								<TextBlock Classes="summaryName"
+										   Text="{x:Static resources:Labels.Label_SummaryToday}" />
+								<CalendarDatePicker Name="TodayPicker"
+													SelectedDateChanged="Today_SelectedDateChanged"
+													Width="130" />
+								<Button Command="{Binding Path=SyncTodayCommand, Mode=OneWay}"
+										ToolTip.Tip="{x:Static resources:ToolTips.ToolTip_SyncToday}"
+										Theme="{DynamicResource BorderlessButton}"
+										Content="↺"
+										FontSize="16"
+										Padding="6,0"
+										Margin="2,0,0,0" />
+							</StackPanel>
+							<StackPanel Orientation="Horizontal">
+								<TextBlock Classes="summaryName"
+										   Text="{x:Static resources:Labels.Label_SummaryFinish}" />
+								<TextBlock Classes="summaryValue"
+										   Text="{Binding Path=Workspaces.Metrics.ProjectFinish, Mode=OneWay}" />
+							</StackPanel>
+							<StackPanel Orientation="Horizontal">
+								<TextBlock Classes="summaryName"
+										   Text="{x:Static resources:Labels.Label_SummaryDuration}" />
+								<TextBlock Classes="summaryValue"
+										   Text="{Binding Path=Workspaces.Metrics.NetworkDuration, Mode=OneWay, StringFormat={}{0:N0}}" />
+							</StackPanel>
+							<StackPanel Orientation="Horizontal"
+										IsVisible="{Binding Path=!Workspaces.Metrics.HideCost, Mode=OneWay}">
+								<TextBlock Classes="summaryName"
+										   Text="{x:Static resources:Labels.Label_SummaryCost}" />
+								<TextBlock Classes="summaryValue"
+										   Text="{Binding Path=Workspaces.Metrics.TotalCost, Mode=OneWay, StringFormat={}{0:N0}}" />
+							</StackPanel>
+							<StackPanel Orientation="Horizontal">
+								<TextBlock Classes="summaryName"
+										   Text="{x:Static resources:Labels.Label_SummaryRisk}" />
+								<TextBlock Classes="summaryValue"
+										   Text="{Binding Path=Workspaces.Metrics.ActivityRisk, Mode=OneWay, StringFormat={}{0:N2}}" />
+							</StackPanel>
 
-						<Panel>
-							<Button Classes="status Danger"
-									Theme="{DynamicResource BorderlessButton}"
-									Content="{x:Static resources:Labels.Label_StatusErrors}"
-									ToolTip.Tip="{x:Static resources:ToolTips.ToolTip_StatusErrors}"
-									Command="{Binding Path=Workspaces.ShowOutputCommand, Mode=OneWay}"
-									IsVisible="{Binding Path=HasCompilationErrors, Mode=OneWay}" />
-							<Button Classes="status Warning"
-									Theme="{DynamicResource BorderlessButton}"
-									Content="{x:Static resources:Labels.Label_StatusStale}"
-									ToolTip.Tip="{x:Static resources:ToolTips.ToolTip_StatusStale}"
-									Command="{Binding Path=CompileCommand, Mode=OneWay}">
-								<Button.IsVisible>
-									<MultiBinding Converter="{x:Static BoolConverters.And}">
-										<Binding Path="!HasCompilationErrors" Mode="OneWay" />
-										<Binding Path="HasStaleOutputs" Mode="OneWay" />
-									</MultiBinding>
-								</Button.IsVisible>
-							</Button>
-							<Button Classes="status Success"
-									Theme="{DynamicResource BorderlessButton}"
-									Content="{x:Static resources:Labels.Label_StatusUpToDate}"
-									ToolTip.Tip="{x:Static resources:ToolTips.ToolTip_StatusUpToDate}"
-									Command="{Binding Path=CompileCommand, Mode=OneWay}">
-								<Button.IsVisible>
-									<MultiBinding Converter="{x:Static BoolConverters.And}">
-										<Binding Path="!HasCompilationErrors" Mode="OneWay" />
-										<Binding Path="!HasStaleOutputs" Mode="OneWay" />
-									</MultiBinding>
-								</Button.IsVisible>
-							</Button>
-						</Panel>
-					</StackPanel>
-					<Grid />
-				</DockPanel>
-			</Border>
+							<Panel>
+								<Button Classes="status Danger"
+										Theme="{DynamicResource BorderlessButton}"
+										Content="{x:Static resources:Labels.Label_StatusErrors}"
+										ToolTip.Tip="{x:Static resources:ToolTips.ToolTip_StatusErrors}"
+										Command="{Binding Path=Workspaces.ShowOutputCommand, Mode=OneWay}"
+										IsVisible="{Binding Path=HasCompilationErrors, Mode=OneWay}" />
+								<Button Classes="status Warning"
+										Theme="{DynamicResource BorderlessButton}"
+										Content="{x:Static resources:Labels.Label_StatusStale}"
+										ToolTip.Tip="{x:Static resources:ToolTips.ToolTip_StatusStale}"
+										Command="{Binding Path=CompileCommand, Mode=OneWay}">
+									<Button.IsVisible>
+										<MultiBinding Converter="{x:Static BoolConverters.And}">
+											<Binding Path="!HasCompilationErrors" Mode="OneWay" />
+											<Binding Path="HasStaleOutputs" Mode="OneWay" />
+										</MultiBinding>
+									</Button.IsVisible>
+								</Button>
+								<Button Classes="status Success"
+										Theme="{DynamicResource BorderlessButton}"
+										Content="{x:Static resources:Labels.Label_StatusUpToDate}"
+										ToolTip.Tip="{x:Static resources:ToolTips.ToolTip_StatusUpToDate}"
+										Command="{Binding Path=CompileCommand, Mode=OneWay}">
+									<Button.IsVisible>
+										<MultiBinding Converter="{x:Static BoolConverters.And}">
+											<Binding Path="!HasCompilationErrors" Mode="OneWay" />
+											<Binding Path="!HasStaleOutputs" Mode="OneWay" />
+										</MultiBinding>
+									</Button.IsVisible>
+								</Button>
+							</Panel>
+						</StackPanel>
+						<Grid />
+					</DockPanel>
+				</Border>
 
-			<!-- The pages of the workspace, when it has more than one. Ctrl+Tab and Ctrl+Shift+Tab move between them. -->
-			<TabStrip DockPanel.Dock="Top"
-					  Margin="12,4,12,0"
-					  IsVisible="{Binding Path=Workspaces.SelectedWorkspace.HasManyPages, Mode=OneWay}"
-					  ItemsSource="{Binding Path=Workspaces.SelectedWorkspace.Pages, Mode=OneWay}"
-					  SelectedItem="{Binding Path=Workspaces.SelectedWorkspace.SelectedPage, Mode=TwoWay}">
-				<TabStrip.ItemTemplate>
-					<DataTemplate x:DataType="contract:IWorkspacePageViewModel">
-						<TextBlock Text="{Binding Path=Title, Mode=OneWay}" />
-					</DataTemplate>
-				</TabStrip.ItemTemplate>
-			</TabStrip>
+				<!-- The pages of the workspace, when it has more than one. Ctrl+Tab and Ctrl+Shift+Tab move between them. -->
+				<TabStrip DockPanel.Dock="Top"
+						  Margin="12,4,12,0"
+						  IsVisible="{Binding Path=Workspaces.SelectedWorkspace.HasManyPages, Mode=OneWay}"
+						  ItemsSource="{Binding Path=Workspaces.SelectedWorkspace.Pages, Mode=OneWay}"
+						  SelectedItem="{Binding Path=Workspaces.SelectedWorkspace.SelectedPage, Mode=TwoWay}">
+					<TabStrip.ItemTemplate>
+						<DataTemplate x:DataType="contract:IWorkspacePageViewModel">
+							<TextBlock Text="{Binding Path=Title, Mode=OneWay}" />
+						</DataTemplate>
+					</TabStrip.ItemTemplate>
+				</TabStrip>
 
-			<!-- Every workspace, of which only the selected one shows (see WorkspaceView). -->
-			<ItemsControl Margin="8,6,8,8"
-						  ItemsSource="{Binding Path=Workspaces.Workspaces, Mode=OneWay}">
-				<ItemsControl.ItemsPanel>
-					<ItemsPanelTemplate>
-						<Panel />
-					</ItemsPanelTemplate>
-				</ItemsControl.ItemsPanel>
-			</ItemsControl>
-		</DockPanel>
+				<!-- Every workspace, of which only the selected one shows (see WorkspaceView). -->
+				<ItemsControl Margin="8,6,8,8"
+							  ItemsSource="{Binding Path=Workspaces.Workspaces, Mode=OneWay}">
+					<ItemsControl.ItemsPanel>
+						<ItemsPanelTemplate>
+							<Panel />
+						</ItemsPanelTemplate>
+					</ItemsControl.ItemsPanel>
+				</ItemsControl>
+			</DockPanel>
+
+			<!-- The command palette (Ctrl+K, Cmd+K on macOS) and the dependency picker (Ctrl+E, Cmd+E). -->
+			<local:QuickPickView Name="QuickPick" />
+		</Panel>
 	</u:LoadingContainer>
 </UserControl>

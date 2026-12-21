@@ -48,5 +48,15 @@ namespace Zametek.Contract.ProjectPlan
         ICommand ResetEstimatesCommand { get; }
 
         Task ReportErrorAsync(string message);
+
+        // The selected activities, in the order of their ids.
+        IReadOnlyList<IManagedActivityViewModel> GetSelectedActivities();
+
+        // Whether each selected activity, other than the activity itself, depends on the activity.
+        bool SelectedActivitiesDependOn(int dependencyId);
+
+        // Removes the dependency from each selected activity when each of them has it; else adds it to each of them that
+        // does not. An activity does not depend on itself. Each change is an edit, as a cell of the grid makes it.
+        void ToggleDependencyOfSelectedActivities(int dependencyId);
     }
 }

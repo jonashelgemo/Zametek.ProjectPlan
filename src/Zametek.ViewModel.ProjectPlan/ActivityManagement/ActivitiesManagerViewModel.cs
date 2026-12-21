@@ -2,6 +2,7 @@ using Avalonia.Controls;
 using ReactiveUI;
 using System.Collections.Concurrent;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Reactive.Linq;
 using System.Windows.Input;
 using Zametek.Common.ProjectPlan;
@@ -515,6 +516,39 @@ namespace Zametek.ViewModel.ProjectPlan
                 Resource.ProjectPlan.Titles.Title_Error,
                 string.Empty,
                 message);
+        }
+
+        public IReadOnlyList<IManagedActivityViewModel> GetSelectedActivities()
+        {
+            lock (m_Lock)
+            {
+                return [.. SelectedActivities.Values.OrderBy(x => x.Id)];
+            }
+        }
+
+        public bool SelectedActivitiesDependOn(int dependencyId)
+        {
+            List<IManagedActivityViewModel> dependents = [.. GetSelectedActivities().Where(x => x.Id != dependencyId)];
+            return dependents.Count > 0 && dependents.All(x => x.Dependencies.Contains(dependencyId));
+        }
+
+        public void ToggleDependencyOfSelectedActivities(int dependencyId)
+        {
+            bool remove = SelectedActivitiesDependOn(dependencyId);
+
+            foreach (IManagedActivityViewModel activity in GetSelectedActivities().Where(x => x.Id != dependencyId))
+            {
+                SortedSet<int> dependencies = [.. activity.Dependencies];
+                bool changed = remove ? dependencies.Remove(dependencyId) : dependencies.Add(dependencyId);
+
+                if (changed)
+                {
+                    var editable = (IEditableObject)activity;
+                    editable.BeginEdit();
+                    activity.DependenciesString = string.Join(DependenciesStringValidationRule.Separator, dependencies);
+                    editable.EndEdit();
+                }
+            }
         }
 
         #endregion

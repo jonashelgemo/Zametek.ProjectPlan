@@ -1,0 +1,63 @@
+<!-- A box over the window that finds a choice by fuzzy search: the command palette, and the picker of the
+     dependencies of an activity. The keys: type to search, Up and Down to move, Enter to choose, Escape to close. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:Zametek.View.ProjectPlan"
+             x:Class="Zametek.View.ProjectPlan.QuickPickView"
+             IsVisible="False">
+	<Panel>
+		<Border Name="Backdrop"
+				Background="#33000000" />
+		<Border Width="600"
+				MaxHeight="480"
+				HorizontalAlignment="Center"
+				VerticalAlignment="Top"
+				Margin="0,72,0,0"
+				Padding="8"
+				CornerRadius="10"
+				Background="{DynamicResource SemiColorBackground2}"
+				BorderBrush="{DynamicResource SemiColorBorder}"
+				BorderThickness="1"
+				BoxShadow="0 12 40 0 #40000000">
+			<DockPanel>
+				<TextBlock Name="Heading"
+						   DockPanel.Dock="Top"
+						   Margin="6,2,6,8"
+						   FontWeight="SemiBold"
+						   TextTrimming="CharacterEllipsis" />
+				<TextBox Name="Query"
+						 DockPanel.Dock="Top" />
+				<TextBlock Name="Hint"
+						   DockPanel.Dock="Bottom"
+						   Margin="6,8,6,0"
+						   FontSize="11"
+						   Foreground="{DynamicResource SemiColorText2}" />
+				<ListBox Name="Results"
+						 Margin="0,6,0,0"
+						 Background="Transparent">
+					<ListBox.ItemTemplate>
+						<DataTemplate x:DataType="local:QuickPickItem">
+							<Grid ColumnDefinitions="22,*,Auto"
+								  Height="26">
+								<TextBlock Text="✓"
+										   VerticalAlignment="Center"
+										   Foreground="{DynamicResource SemiColorPrimary}"
+										   IsVisible="{Binding Path=IsChecked, Mode=OneWay}" />
+								<TextBlock Grid.Column="1"
+										   VerticalAlignment="Center"
+										   TextTrimming="CharacterEllipsis"
+										   Text="{Binding Path=Title, Mode=OneWay}" />
+								<TextBlock Grid.Column="2"
+										   Margin="12,0,0,0"
+										   VerticalAlignment="Center"
+										   FontSize="11"
+										   Foreground="{DynamicResource SemiColorText2}"
+										   Text="{Binding Path=Detail, Mode=OneWay}" />
+							</Grid>
+						</DataTemplate>
+					</ListBox.ItemTemplate>
+				</ListBox>
+			</DockPanel>
+		</Border>
+	</Panel>
+</UserControl>

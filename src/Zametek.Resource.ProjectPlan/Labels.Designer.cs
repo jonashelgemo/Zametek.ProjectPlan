@@ -2634,5 +2634,113 @@ namespace Zametek.Resource.ProjectPlan {
                 return ResourceManager.GetString("Label_StatusErrors", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search commands and places.
+        /// </summary>
+        public static string Label_PaletteWatermark {
+            get {
+                return ResourceManager.GetString("Label_PaletteWatermark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ↑↓ to move · Enter to run · Esc to close.
+        /// </summary>
+        public static string Label_PaletteHint {
+            get {
+                return ResourceManager.GetString("Label_PaletteHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search activities by name.
+        /// </summary>
+        public static string Label_DependencyWatermark {
+            get {
+                return ResourceManager.GetString("Label_DependencyWatermark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ↑↓ to move · Enter to add or remove the dependency · Esc to close.
+        /// </summary>
+        public static string Label_DependencyHint {
+            get {
+                return ResourceManager.GetString("Label_DependencyHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dependencies of {0}.
+        /// </summary>
+        public static string Label_DependenciesOf {
+            get {
+                return ResourceManager.GetString("Label_DependenciesOf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dependencies of {0} activities.
+        /// </summary>
+        public static string Label_DependenciesOfMany {
+            get {
+                return ResourceManager.GetString("Label_DependenciesOfMany", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Go to {0}.
+        /// </summary>
+        public static string Label_GoTo {
+            get {
+                return ResourceManager.GetString("Label_GoTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Next page.
+        /// </summary>
+        public static string Label_NextPage {
+            get {
+                return ResourceManager.GetString("Label_NextPage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Previous page.
+        /// </summary>
+        public static string Label_PreviousPage {
+            get {
+                return ResourceManager.GetString("Label_PreviousPage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit dependencies.
+        /// </summary>
+        public static string Label_EditDependencies {
+            get {
+                return ResourceManager.GetString("Label_EditDependencies", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Theme: {0}.
+        /// </summary>
+        public static string Label_ThemeNamed {
+            get {
+                return ResourceManager.GetString("Label_ThemeNamed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Non-working days: {0}.
+        /// </summary>
+        public static string Label_NonWorkingDaysNamed {
+            get {
+                return ResourceManager.GetString("Label_NonWorkingDaysNamed", resourceCulture);
+            }
+        }
     }
 }

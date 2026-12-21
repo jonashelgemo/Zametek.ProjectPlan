@@ -48,6 +48,42 @@ namespace Zametek.ViewModel.ProjectPlan.Tests
             core.IsProjectScenarioUpdated.ShouldBeTrue();
         }
 
+        // The dependency picker toggles a dependency of the selected activities, from the keyboard.
+        [Fact]
+        public void ToggleDependencyOfSelectedActivities_Given_ASelectedActivity_Then_TheFirstToggleChangesTheDependencyAndTheSecondUndoesIt()
+        {
+            using CoreViewModel core = CoreViewModelFixture.Create();
+            core.ProcessProjectScenario(CoreViewModelFixture.CreateProjectScenario(c_ActivityCount), Guid.NewGuid(), @"Test");
+            using var manager = new ActivitiesManagerViewModel(core, CoreViewModelFixture.CreateDialogService());
+            Select(manager, core, 3);
+            IManagedActivityViewModel activity = core.RawActivities.Single(x => x.Id == 3);
+            bool had = activity.Dependencies.Contains(1);
+
+            manager.ToggleDependencyOfSelectedActivities(1);
+
+            activity.Dependencies.Contains(1).ShouldBe(!had);
+            manager.SelectedActivitiesDependOn(1).ShouldBe(!had);
+            core.IsProjectScenarioUpdated.ShouldBeTrue();
+
+            manager.ToggleDependencyOfSelectedActivities(1);
+
+            activity.Dependencies.Contains(1).ShouldBe(had);
+        }
+
+        [Fact]
+        public void ToggleDependencyOfSelectedActivities_Given_TheSelectedActivityItself_Then_NothingChanges()
+        {
+            using CoreViewModel core = CoreViewModelFixture.Create();
+            core.ProcessProjectScenario(CoreViewModelFixture.CreateProjectScenario(c_ActivityCount), Guid.NewGuid(), @"Test");
+            using var manager = new ActivitiesManagerViewModel(core, CoreViewModelFixture.CreateDialogService());
+            Select(manager, core, c_SelectedId);
+
+            manager.ToggleDependencyOfSelectedActivities(c_SelectedId);
+
+            core.RawActivities.Single(x => x.Id == c_SelectedId).Dependencies.ShouldNotContain(c_SelectedId);
+            core.IsProjectScenarioUpdated.ShouldBeFalse();
+        }
+
         private static ICommand CommandOf(ActivitiesManagerViewModel manager, string commandName) => commandName switch
         {
             nameof(IActivitiesManagerViewModel.AddManagedActivityCommand) => manager.AddManagedActivityCommand,

@@ -148,6 +148,8 @@ namespace Zametek.View.ProjectPlan
                     .Subscribe(date => SetPicker(TodayPicker, date));
 
                 m_ViewModel.SelectedTheme = InitialTheme;
+
+                SetUpKeyboard(m_ViewModel);
             }
         }
 

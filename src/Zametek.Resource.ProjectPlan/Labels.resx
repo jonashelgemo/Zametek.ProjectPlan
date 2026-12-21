@@ -975,4 +975,40 @@
   <data name="Label_StatusErrors" xml:space="preserve">
     <value>Errors</value>
   </data>
+  <data name="Label_PaletteWatermark" xml:space="preserve">
+    <value>Search commands and places</value>
+  </data>
+  <data name="Label_PaletteHint" xml:space="preserve">
+    <value>↑↓ to move · Enter to run · Esc to close</value>
+  </data>
+  <data name="Label_DependencyWatermark" xml:space="preserve">
+    <value>Search activities by name</value>
+  </data>
+  <data name="Label_DependencyHint" xml:space="preserve">
+    <value>↑↓ to move · Enter to add or remove the dependency · Esc to close</value>
+  </data>
+  <data name="Label_DependenciesOf" xml:space="preserve">
+    <value>Dependencies of {0}</value>
+  </data>
+  <data name="Label_DependenciesOfMany" xml:space="preserve">
+    <value>Dependencies of {0} activities</value>
+  </data>
+  <data name="Label_GoTo" xml:space="preserve">
+    <value>Go to {0}</value>
+  </data>
+  <data name="Label_NextPage" xml:space="preserve">
+    <value>Next page</value>
+  </data>
+  <data name="Label_PreviousPage" xml:space="preserve">
+    <value>Previous page</value>
+  </data>
+  <data name="Label_EditDependencies" xml:space="preserve">
+    <value>Edit dependencies</value>
+  </data>
+  <data name="Label_ThemeNamed" xml:space="preserve">
+    <value>Theme: {0}</value>
+  </data>
+  <data name="Label_NonWorkingDaysNamed" xml:space="preserve">
+    <value>Non-working days: {0}</value>
+  </data>
 </root>
