@@ -71,8 +71,9 @@
 						Name="LoadingPanel">
 		<Panel>
 			<DockPanel>
-				<!-- The workspaces. Ctrl+1 to Ctrl+7 (Cmd on macOS) select them as well. -->
-				<Border DockPanel.Dock="Left"
+				<!-- The workspaces. Ctrl+1 to Ctrl+7 (Cmd on macOS) select them as well, and Ctrl+Cmd+S (Ctrl+Alt+S) hides them. -->
+				<Border Name="Sidebar"
+						DockPanel.Dock="Left"
 						Width="200"
 						Background="{DynamicResource SemiColorNavBackground}"
 						BorderBrush="{DynamicResource SemiColorBorder}"

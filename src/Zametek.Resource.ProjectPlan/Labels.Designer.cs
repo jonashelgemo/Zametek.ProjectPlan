@@ -2985,5 +2985,14 @@ namespace Zametek.Resource.ProjectPlan {
                 return ResourceManager.GetString("Label_Redo", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show or hide the sidebar.
+        /// </summary>
+        public static string Label_ToggleSidebar {
+            get {
+                return ResourceManager.GetString("Label_ToggleSidebar", resourceCulture);
+            }
+        }
     }
 }

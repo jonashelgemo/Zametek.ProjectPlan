@@ -101,6 +101,8 @@ namespace Zametek.View.ProjectPlan
                         () => GoTo(workspace, page)));
                 }
             }
+            // As Finder and Mail do it on macOS.
+            commands.Add(new AppCommand(Labels.Label_ToggleSidebar, ToggleSidebar, Key.S, isMac ? KeyModifiers.Control | KeyModifiers.Meta : KeyModifiers.Control | KeyModifiers.Alt));
             Add(Labels.Label_NextPage, workspaces.NextPageCommand, Key.Tab, KeyModifiers.Control);
             Add(Labels.Label_PreviousPage, workspaces.PreviousPageCommand, Key.Tab, KeyModifiers.Control | KeyModifiers.Shift);
             Add(Labels.Label_NextPage, workspaces.NextPageCommand, Key.PageDown, command);
@@ -249,6 +251,16 @@ namespace Zametek.View.ProjectPlan
                 workspace.SelectedPage = page;
             }
             FocusPage();
+        }
+
+        // A hidden sidebar cannot keep the keyboard, so the page takes it.
+        private void ToggleSidebar()
+        {
+            Sidebar.IsVisible = !Sidebar.IsVisible;
+            if (!Sidebar.IsVisible)
+            {
+                FocusPage();
+            }
         }
 
         // Gives the keyboard to the page on show: to its grid or tree when it has one, else to its first input.
