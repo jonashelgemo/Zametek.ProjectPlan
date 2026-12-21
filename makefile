@@ -1,4 +1,4 @@
-.PHONY: help clean build-desktop build-cli build-browser build publish-desktop publish-cli publish-browser run-browser publish hooks workloads format format-check lint lint-api test
+.PHONY: help clean build-desktop build-cli build-browser build publish-desktop publish-cli publish-browser run-browser publish hooks workloads format format-check lint lint-api test icons
 .DEFAULT_GOAL := help
 
 ARCH := x64
@@ -67,3 +67,12 @@ lint-api: ## Lint the API description (docs/openapi.yaml) with Spectral, as CI d
 
 test: ## Run all tests
 	dotnet test --configuration Release Zametek.ProjectPlan.slnf
+
+icons: ## Make the icon files from pkg/icon/zpp.svg - needs ImageMagick with librsvg
+	mkdir -p obj/icon
+	magick -background none pkg/icon/zpp.svg -crop 848x848+88+88 +repage -resize 256x256 PNG32:obj/icon/256.png
+	for size in 128 64 48 32 24 16; do magick obj/icon/256.png -resize $${size}x$${size} PNG32:obj/icon/$${size}.png; done
+	ruby pkg/icon/make-ico.rb src/Zametek.ProjectPlan.Desktop/Assets/zpp.ico obj/icon/256.png obj/icon/128.png obj/icon/64.png obj/icon/48.png obj/icon/32.png obj/icon/24.png obj/icon/16.png
+	cp src/Zametek.ProjectPlan.Desktop/Assets/zpp.ico src/Zametek.Resource.ProjectPlan/Icons/zpp.ico
+	cp src/Zametek.ProjectPlan.Desktop/Assets/zpp.ico pkg/Zametek.ProjectPlan.MsiPackager/zpp.ico
+	magick -background none pkg/icon/zpp.svg -resize 512x512 src/Zametek.ProjectPlan.Desktop/Assets/zpp.png

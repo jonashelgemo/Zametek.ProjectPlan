@@ -1,0 +1,45 @@
+<!-- The icon of the application. `make icons` makes the icon files from it. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4FA0AB"/>
+      <stop offset="1" stop-color="#2A5E67"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F6C46E"/>
+      <stop offset="1" stop-color="#EE9F45"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="14"/>
+      <feOffset dy="12"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.35"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="lift" x="-10%" y="-30%" width="120%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6"/>
+      <feOffset dy="6"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.25"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#tile)"/>
+    <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#sheen)"/>
+  </g>
+  <!-- A faint grid of weeks behind the bars. -->
+  <g stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="6">
+    <line x1="332" y1="230" x2="332" y2="794"/>
+    <line x1="512" y1="230" x2="512" y2="794"/>
+    <line x1="692" y1="230" x2="692" y2="794"/>
+  </g>
+  <!-- Three tasks of a plan, the last of them on the critical path. -->
+  <g filter="url(#lift)">
+    <rect x="222" y="290" width="330" height="112" rx="56" fill="#FFFFFF"/>
+    <rect x="402" y="456" width="390" height="112" rx="56" fill="#FFFFFF" fill-opacity="0.9"/>
+    <rect x="292" y="622" width="510" height="112" rx="56" fill="url(#amber)"/>
+  </g>
+</svg>

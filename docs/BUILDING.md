@@ -220,6 +220,7 @@ The table that follows gives a list of the targets:
 | `lint` | This target makes a `Release` build of the projects in the filter file, to make sure that the source code compiles. |
 | `lint-api` | This target does a check of the API description `docs/openapi.yaml` with Spectral and the rules in `.spectral.yaml`, as the CI does. Node.js is necessary. |
 | `test` | This target starts all the test suites in `Release`. |
+| `icons` | This target makes the icon files of the application from `pkg/icon/zpp.svg`. ImageMagick with librsvg, and Ruby, are necessary. It does not make the images of the MSIX packages. |
 
 The `build` and `publish` targets are different from the standard SDK commands. They build for an OS and an architecture that you give. The variables `ARCH`, `OS` and `CONFIGURATION` set these values. You can change the variables on the command line. These are the values:
 

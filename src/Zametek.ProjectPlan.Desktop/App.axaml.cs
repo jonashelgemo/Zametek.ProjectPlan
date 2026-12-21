@@ -176,6 +176,16 @@ namespace Zametek.ProjectPlan.Desktop
                     RuntimeInformation.FrameworkDescription,
                     RuntimeInformation.OSDescription);
 
+                // Only a picture: a failure must not stop the start.
+                try
+                {
+                    MacDockIcon.Apply();
+                }
+                catch (Exception ex)
+                {
+                    Log.Warning(ex, "Unable to set the icon of the Dock");
+                }
+
                 if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktopLifetime)
                 {
                     splashView = new SplashView();
