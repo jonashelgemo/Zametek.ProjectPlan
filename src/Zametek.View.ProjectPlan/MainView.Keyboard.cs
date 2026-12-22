@@ -172,7 +172,7 @@ namespace Zametek.View.ProjectPlan
             }
             foreach (string theme in new[]
             {
-                Themes.Theme_Default, Themes.Theme_Light, Themes.Theme_Dark, Themes.Theme_Aquatic,
+                Themes.Theme_Default, Themes.Theme_Light, Themes.Theme_Dark, Themes.Theme_GruvboxDark, Themes.Theme_Aquatic,
                 Themes.Theme_Desert, Themes.Theme_Dusk, Themes.Theme_NightSky,
             })
             {

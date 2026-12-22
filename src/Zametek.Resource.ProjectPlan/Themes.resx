@@ -138,4 +138,7 @@
   <data name="Theme_NightSky" xml:space="preserve">
     <value>NightSky</value>
   </data>
+  <data name="Theme_GruvboxDark" xml:space="preserve">
+    <value>Gruvbox Dark</value>
+  </data>
 </root>

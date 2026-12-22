@@ -29,20 +29,21 @@
 	<SolidColorBrush x:Key="TextBoxDefaultBackground" Color="Transparent" />
 	<SolidColorBrush x:Key="TextBoxPointeroverBackground" Color="Transparent" />
 
-	<!-- The soft palette itself is in SoftPalette.axaml, which SoftPalette.cs applies to the Semi theme. -->
+	<!-- The soft palette itself is in the View project (Themes/SoftPalette.axaml and Themes/Gruvbox.axaml), which Palettes.cs applies to the Semi theme. -->
 	<ResourceDictionary.ThemeDictionaries>
 		<ResourceDictionary x:Key="Light">
 			<!-- Editable cells are paper on the off-white grid; the selection takes the accent tint. -->
-			<SolidColorBrush x:Key="EditableCellGridBackgroundBrush">#FDFCFA</SolidColorBrush>
-			<SolidColorBrush x:Key="EditableHoverCellGridBackgroundBrush">#F1EEE8</SolidColorBrush>
-			<SolidColorBrush x:Key="EditableSelectedCellGridBackgroundBrush">#E1ECEE</SolidColorBrush>
-			<SolidColorBrush x:Key="EditableSelectedCurrentFocusCellGridBackgroundBrush">#D3E5E8</SolidColorBrush>
+			<SolidColorBrush x:Key="EditableCellGridBackgroundBrush" Color="#FDFCFA" />
+			<SolidColorBrush x:Key="EditableHoverCellGridBackgroundBrush" Color="#F1EEE8" />
+			<SolidColorBrush x:Key="EditableSelectedCellGridBackgroundBrush" Color="#E1ECEE" />
+			<SolidColorBrush x:Key="EditableSelectedCurrentFocusCellGridBackgroundBrush" Color="#D3E5E8" />
 		</ResourceDictionary>
 		<ResourceDictionary x:Key="Dark">
-			<SolidColorBrush x:Key="EditableCellGridBackgroundBrush">#24282C</SolidColorBrush>
-			<SolidColorBrush x:Key="EditableHoverCellGridBackgroundBrush">#2B3034</SolidColorBrush>
-			<SolidColorBrush x:Key="EditableSelectedCellGridBackgroundBrush">#22373B</SolidColorBrush>
-			<SolidColorBrush x:Key="EditableSelectedCurrentFocusCellGridBackgroundBrush">#2A454A</SolidColorBrush>
+			<!-- The colours of Tomorrow Night. The palettes recolour these brushes, as they recolour the Semi theme. -->
+			<SolidColorBrush x:Key="EditableCellGridBackgroundBrush" Color="#222427" />
+			<SolidColorBrush x:Key="EditableHoverCellGridBackgroundBrush" Color="#282A2E" />
+			<SolidColorBrush x:Key="EditableSelectedCellGridBackgroundBrush" Color="#2B3743" />
+			<SolidColorBrush x:Key="EditableSelectedCurrentFocusCellGridBackgroundBrush" Color="#313F4C" />
 		</ResourceDictionary>
 	</ResourceDictionary.ThemeDictionaries>
 </ResourceDictionary>

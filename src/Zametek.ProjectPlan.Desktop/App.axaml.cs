@@ -28,7 +28,7 @@ namespace Zametek.ProjectPlan.Desktop
         public override void Initialize()
         {
             AvaloniaXamlLoader.Load(this);
-            SoftPalette.Apply(this);
+            Palettes.Apply(this);
         }
 
         private static T GetRequiredService<T>() =>

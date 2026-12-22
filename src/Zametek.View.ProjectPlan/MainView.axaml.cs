@@ -222,6 +222,8 @@ namespace Zametek.View.ProjectPlan
             var app = Application.Current;
             if (app is not null)
             {
+                // Gruvbox Dark is the Dark variant with other colours.
+                Palettes.Apply(app, theme);
                 app.RequestedThemeVariant = ThemeHelper.GetThemeVariant(theme);
             }
             if (m_ViewModel is not null)

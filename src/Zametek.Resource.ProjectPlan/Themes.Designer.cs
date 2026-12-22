@@ -122,5 +122,14 @@ namespace Zametek.Resource.ProjectPlan {
                 return ResourceManager.GetString("Theme_NightSky", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gruvbox Dark.
+        /// </summary>
+        public static string Theme_GruvboxDark {
+            get {
+                return ResourceManager.GetString("Theme_GruvboxDark", resourceCulture);
+            }
+        }
     }
 }

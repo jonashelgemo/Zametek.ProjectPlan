@@ -1,0 +1,79 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+	<!-- The soft palette: warm paper for Light with one muted teal accent, and the colours of Tomorrow Night
+	     for Dark, with its blue as the accent. No pure black or white. Palettes.Apply copies each brush below
+	     into the brush of the same key in the application, so only keys that the Semi palette or
+	     AppResources.axaml has belong here. Only Light and Dark (and Default, which follows the system) take
+	     it; the other themes of Semi keep their own palettes. -->
+	<ResourceDictionary.ThemeDictionaries>
+		<ResourceDictionary x:Key="Light">
+			<SolidColorBrush x:Key="SemiColorBackground0" Color="#FAF9F6" />
+			<SolidColorBrush x:Key="SemiColorBackground1" Color="#F4F2EE" />
+			<SolidColorBrush x:Key="SemiColorBackground2" Color="#FDFCFA" />
+			<SolidColorBrush x:Key="SemiColorBackground3" Color="#FDFCFA" />
+			<SolidColorBrush x:Key="SemiColorBackground4" Color="#FDFCFA" />
+			<SolidColorBrush x:Key="SemiColorWindow" Color="#F4F2EE" />
+			<SolidColorBrush x:Key="SemiColorNavBackground" Color="#EFECE7" />
+
+			<SolidColorBrush x:Key="SemiColorText0" Color="#2C2B29" />
+			<SolidColorBrush x:Key="SemiColorText1" Color="#4A4844" />
+			<SolidColorBrush x:Key="SemiColorText2" Color="#75726C" />
+			<SolidColorBrush x:Key="SemiColorText3" Color="#A29E97" />
+
+			<SolidColorBrush x:Key="SemiColorBorder" Color="#E5E1DA" />
+			<SolidColorBrush x:Key="SemiColorFill0" Opacity="0.05" Color="#4A4032" />
+			<SolidColorBrush x:Key="SemiColorFill1" Opacity="0.09" Color="#4A4032" />
+			<SolidColorBrush x:Key="SemiColorFill2" Opacity="0.13" Color="#4A4032" />
+
+			<SolidColorBrush x:Key="SemiColorPrimary" Color="#3E7F8A" />
+			<SolidColorBrush x:Key="SemiColorPrimaryPointerover" Color="#356F79" />
+			<SolidColorBrush x:Key="SemiColorPrimaryActive" Color="#2C5F68" />
+			<SolidColorBrush x:Key="SemiColorPrimaryDisabled" Color="#A9C8CD" />
+			<SolidColorBrush x:Key="SemiColorPrimaryLight" Color="#E6EFF0" />
+			<SolidColorBrush x:Key="SemiColorPrimaryLightPointerover" Color="#D9E8EA" />
+			<SolidColorBrush x:Key="SemiColorPrimaryLightActive" Color="#C9DFE2" />
+			<SolidColorBrush x:Key="SemiColorFocusBorder" Color="#3E7F8A" />
+			<SolidColorBrush x:Key="SemiColorLink" Color="#3E7F8A" />
+			<SolidColorBrush x:Key="SemiColorLinkPointerover" Color="#356F79" />
+			<SolidColorBrush x:Key="SemiColorLinkActive" Color="#2C5F68" />
+		</ResourceDictionary>
+		<ResourceDictionary x:Key="Dark">
+			<SolidColorBrush x:Key="SemiColorBackground0" Color="#1D1F21" />
+			<SolidColorBrush x:Key="SemiColorBackground1" Color="#222427" />
+			<SolidColorBrush x:Key="SemiColorBackground2" Color="#282A2E" />
+			<SolidColorBrush x:Key="SemiColorBackground3" Color="#2E3135" />
+			<SolidColorBrush x:Key="SemiColorBackground4" Color="#373B41" />
+			<SolidColorBrush x:Key="SemiColorWindow" Color="#191B1D" />
+			<SolidColorBrush x:Key="SemiColorNavBackground" Color="#17191B" />
+
+			<SolidColorBrush x:Key="SemiColorText0" Color="#C5C8C6" />
+			<SolidColorBrush x:Key="SemiColorText1" Color="#B4B7B4" />
+			<SolidColorBrush x:Key="SemiColorText2" Color="#969896" />
+			<SolidColorBrush x:Key="SemiColorText3" Color="#6C6E6D" />
+
+			<SolidColorBrush x:Key="SemiColorBorder" Color="#34373B" />
+			<SolidColorBrush x:Key="SemiColorFill0" Opacity="0.05" Color="#C5C8C6" />
+			<SolidColorBrush x:Key="SemiColorFill1" Opacity="0.09" Color="#C5C8C6" />
+			<SolidColorBrush x:Key="SemiColorFill2" Opacity="0.13" Color="#C5C8C6" />
+
+			<SolidColorBrush x:Key="SemiColorPrimary" Color="#81A2BE" />
+			<SolidColorBrush x:Key="SemiColorPrimaryPointerover" Color="#93B0C8" />
+			<SolidColorBrush x:Key="SemiColorPrimaryActive" Color="#A5BED2" />
+			<SolidColorBrush x:Key="SemiColorPrimaryDisabled" Color="#3E4C58" />
+			<SolidColorBrush x:Key="SemiColorPrimaryLight" Color="#25303A" />
+			<SolidColorBrush x:Key="SemiColorPrimaryLightPointerover" Color="#2B3743" />
+			<SolidColorBrush x:Key="SemiColorPrimaryLightActive" Color="#313F4C" />
+			<SolidColorBrush x:Key="SemiColorFocusBorder" Color="#81A2BE" />
+			<SolidColorBrush x:Key="SemiColorLink" Color="#81A2BE" />
+			<SolidColorBrush x:Key="SemiColorLinkPointerover" Color="#93B0C8" />
+			<SolidColorBrush x:Key="SemiColorLinkActive" Color="#A5BED2" />
+
+			<!-- The editable cells of the grids, from AppResources.axaml. -->
+			<SolidColorBrush x:Key="EditableCellGridBackgroundBrush" Color="#222427" />
+			<SolidColorBrush x:Key="EditableHoverCellGridBackgroundBrush" Color="#282A2E" />
+			<SolidColorBrush x:Key="EditableSelectedCellGridBackgroundBrush" Color="#2B3743" />
+			<SolidColorBrush x:Key="EditableSelectedCurrentFocusCellGridBackgroundBrush" Color="#313F4C" />
+		</ResourceDictionary>
+	</ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

@@ -15,6 +15,7 @@ namespace Zametek.View.ProjectPlan
                 .Case(Resource.ProjectPlan.Themes.Theme_Default, _ => { themeVariant = ThemeVariant.Default; })
                 .Case(Resource.ProjectPlan.Themes.Theme_Light, _ => { themeVariant = ThemeVariant.Light; })
                 .Case(Resource.ProjectPlan.Themes.Theme_Dark, _ => { themeVariant = ThemeVariant.Dark; })
+                .Case(Resource.ProjectPlan.Themes.Theme_GruvboxDark, _ => { themeVariant = ThemeVariant.Dark; })
                 .Case(Resource.ProjectPlan.Themes.Theme_Aquatic, _ => { themeVariant = SemiTheme.Aquatic; })
                 .Case(Resource.ProjectPlan.Themes.Theme_Desert, _ => { themeVariant = SemiTheme.Desert; })
                 .Case(Resource.ProjectPlan.Themes.Theme_Dusk, _ => { themeVariant = SemiTheme.Dusk; })

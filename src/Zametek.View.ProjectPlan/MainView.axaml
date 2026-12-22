@@ -300,6 +300,11 @@
 												  Command="{Binding Path=ChangeThemeCommand, Mode=OneWay}"
 											      CommandParameter="{x:Static resources:Themes.Theme_Dark}"
 												  ToggleType="Radio" />
+										<MenuItem Header="{x:Static resources:Themes.Theme_GruvboxDark}"
+												  IsChecked="{Binding Path=SelectedTheme, Converter={x:Static local:StringConverters.IsMatch}, ConverterParameter={x:Static resources:Themes.Theme_GruvboxDark}, Mode=OneWay}"
+												  Command="{Binding Path=ChangeThemeCommand, Mode=OneWay}"
+											      CommandParameter="{x:Static resources:Themes.Theme_GruvboxDark}"
+												  ToggleType="Radio" />
 										<MenuItem Header="{x:Static resources:Themes.Theme_Aquatic}"
 												  IsChecked="{Binding Path=SelectedTheme, Converter={x:Static local:StringConverters.IsMatch}, ConverterParameter={x:Static resources:Themes.Theme_Aquatic}, Mode=OneWay}"
 												  Command="{Binding Path=ChangeThemeCommand, Mode=OneWay}"
