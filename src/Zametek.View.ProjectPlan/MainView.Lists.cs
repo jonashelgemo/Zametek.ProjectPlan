@@ -169,27 +169,76 @@ namespace Zametek.View.ProjectPlan
                 {
                     return;
                 }
-                Dispatcher.UIThread.Post(() =>
-                {
-                    void Prepare(object? sender, DataGridPreparingCellForEditEventArgs args)
-                    {
-                        grid.PreparingCellForEdit -= Prepare;
-                        if ((args.EditingElement as TextBox ?? args.EditingElement.GetVisualDescendants().OfType<TextBox>().FirstOrDefault()) is TextBox box)
-                        {
-                            Dispatcher.UIThread.Post(() =>
-                            {
-                                box.Focus();
-                                box.SelectAll();
-                            }, DispatcherPriority.Input);
-                        }
-                    }
-                    grid.PreparingCellForEdit += Prepare;
-                    if (!grid.BeginEdit())
-                    {
-                        grid.PreparingCellForEdit -= Prepare;
-                    }
-                }, DispatcherPriority.Background);
+                Dispatcher.UIThread.Post(() => StartEdit(grid), DispatcherPriority.Background);
             }, DispatcherPriority.Loaded);
+        }
+
+        // Starts the edit of the current cell, and gives the keyboard to its text box with all its text selected, so
+        // that what the user types replaces it. A cell that cannot be edited does nothing.
+        private static void StartEdit(DataGrid grid)
+        {
+            void Prepare(object? sender, DataGridPreparingCellForEditEventArgs args)
+            {
+                grid.PreparingCellForEdit -= Prepare;
+                if ((args.EditingElement as TextBox ?? args.EditingElement.GetVisualDescendants().OfType<TextBox>().FirstOrDefault()) is TextBox box)
+                {
+                    Dispatcher.UIThread.Post(() =>
+                    {
+                        box.Focus();
+                        box.SelectAll();
+                    }, DispatcherPriority.Input);
+                }
+            }
+            grid.PreparingCellForEdit += Prepare;
+            if (!grid.BeginEdit())
+            {
+                grid.PreparingCellForEdit -= Prepare;
+            }
+        }
+
+        // The keys of the cells work when the grid of the page has the keyboard: on a cell, or in the edit of a cell.
+        private DataGrid? GridWithKeyboard(bool editing)
+        {
+            if (CurrentGrid() is not DataGrid grid
+                || TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is not Visual focused
+                || (focused != grid && focused.FindAncestorOfType<DataGrid>() != grid))
+            {
+                return null;
+            }
+            return (focused is TextBox) == editing ? grid : null;
+        }
+
+        // Enter on a cell starts its edit.
+        private bool CanEditCell() => GridWithKeyboard(editing: false) is DataGrid grid && grid.CurrentColumn is not null;
+
+        private void EditCell()
+        {
+            if (GridWithKeyboard(editing: false) is DataGrid grid)
+            {
+                StartEdit(grid);
+            }
+        }
+
+        // Enter in the edit of a cell keeps the edit, and the cell stays where it is: the grid itself would go down a row.
+        private bool CanKeepEdit() => GridWithKeyboard(editing: true) is not null;
+
+        private void KeepEdit()
+        {
+            if (GridWithKeyboard(editing: true) is DataGrid grid)
+            {
+                grid.CommitEdit(DataGridEditingUnit.Cell, exitEditingMode: true);
+                grid.Focus();
+            }
+        }
+
+        // j and k go down and up a row in the same column, as Down and Up do.
+        private void MoveRow(Key key)
+        {
+            if (GridWithKeyboard(editing: false) is DataGrid grid
+                && TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is Avalonia.Interactivity.Interactive focused)
+            {
+                focused.RaiseEvent(new KeyEventArgs { RoutedEvent = KeyDownEvent, Key = key, Source = focused });
+            }
         }
 
         // The actions of the lists for the palette: Add for each list, which also goes to its page, and the actions on

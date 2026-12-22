@@ -144,6 +144,13 @@ namespace Zametek.View.ProjectPlan
             commands.Add(new AppCommand(string.Empty, AskToDelete, Key.Delete, KeyModifiers.None, CanAskToDelete));
             commands.Add(new AppCommand(string.Empty, AskToDelete, Key.Back, KeyModifiers.None, CanAskToDelete));
 
+            // The cells: Enter edits the cell and Enter again keeps the edit; j and k go down and up, as Down and Up do.
+            // Tab, Shift+Tab, Left and Right go sideways, as the grid does it.
+            commands.Add(new AppCommand(string.Empty, EditCell, Key.Enter, KeyModifiers.None, CanEditCell));
+            commands.Add(new AppCommand(string.Empty, KeepEdit, Key.Enter, KeyModifiers.None, CanKeepEdit));
+            commands.Add(new AppCommand(string.Empty, () => MoveRow(Key.Down), Key.J, KeyModifiers.None, () => GridWithKeyboard(editing: false) is not null));
+            commands.Add(new AppCommand(string.Empty, () => MoveRow(Key.Up), Key.K, KeyModifiers.None, () => GridWithKeyboard(editing: false) is not null));
+
             if (Activities(workspaces) is IActivitiesManagerViewModel activities)
             {
                 Func<bool> onActivities = () => IsActivitiesPage(workspaces);
