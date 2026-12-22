@@ -425,7 +425,8 @@ namespace Zametek.ViewModel.ProjectPlan
                                 activity,
                                 highlightActivityConnections);
 
-                            switch (annotationStyle)
+                            // Without the slack, the box of an activity covers its bar and no more: it only hides the colour of the bar.
+                            switch (showSlack ? annotationStyle : AnnotationStyle.None)
                             {
                                 case AnnotationStyle.None:
                                     break;
@@ -438,7 +439,7 @@ namespace Zametek.ViewModel.ProjectPlan
                                             dateTimeCalculator,
                                             projectStart,
                                             showDates,
-                                            labelGroups,
+                                            false, // The axis names each bar, and a label beside it would say it again.
                                             plotModel,
                                             minXValue,
                                             bars,
@@ -461,7 +462,7 @@ namespace Zametek.ViewModel.ProjectPlan
                                             dateTimeCalculator,
                                             projectStart,
                                             showDates,
-                                            labelGroups,
+                                            false, // The axis names each bar, and a label beside it would say it again.
                                             plotModel,
                                             minXValue,
                                             bars,
