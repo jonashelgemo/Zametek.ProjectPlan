@@ -176,6 +176,12 @@ namespace Zametek.View.ProjectPlan
             {
                 Add(string.Format(CultureInfo.CurrentCulture, Labels.Label_ThemeNamed, theme), main.ChangeThemeCommand, parameter: theme);
             }
+            // The keys of the text size are as in browsers. MainView_KeyDown gives the keys + and - by the character they
+            // type, so they work on each layout, with or without Shift.
+            Add(Menus.Menu_IncreaseFontSize, main.IncreaseFontSizeCommand, Key.Add, command);
+            Add(string.Empty, main.IncreaseFontSizeCommand, Key.Add, commandShift);
+            Add(Menus.Menu_DecreaseFontSize, main.DecreaseFontSizeCommand, Key.Subtract, command);
+            Add(Menus.Menu_ResetFontSize, main.ResetFontSizeCommand, Key.D0, command);
             Add(Menus.Menu_SaveLayout, main.SaveLayoutCommand, Key.L, command);
             Add(Menus.Menu_ResetLayout, main.ResetLayoutCommand);
             Add(Menus.Menu_KeepRecoveryCopy, main.ToggleKeepRecoveryCopyCommand);
@@ -219,8 +225,11 @@ namespace Zametek.View.ProjectPlan
             {
                 return;
             }
+            Key key = e.KeyModifiers.HasFlag(CommandModifier)
+                ? e.KeySymbol switch { "+" or "=" => Key.Add, "-" => Key.Subtract, _ => e.Key }
+                : e.Key;
             AppCommand? match = m_Commands.FirstOrDefault(x =>
-                x.Key == e.Key
+                x.Key == key
                 && x.Modifiers == e.KeyModifiers
                 && (x.IsAvailable?.Invoke() ?? true));
             if (match is not null)
@@ -341,6 +350,9 @@ namespace Zametek.View.ProjectPlan
             HideBillingMenuItem.InputGesture = new KeyGesture(Key.B, command | KeyModifiers.Shift);
             SaveLayoutMenuItem.InputGesture = new KeyGesture(Key.L, command);
             CompileMenuItem.InputGesture = new KeyGesture(Key.F5);
+            IncreaseFontSizeMenuItem.InputGesture = new KeyGesture(Key.Add, command);
+            DecreaseFontSizeMenuItem.InputGesture = new KeyGesture(Key.Subtract, command);
+            ResetFontSizeMenuItem.InputGesture = new KeyGesture(Key.D0, command);
         }
 
         // As the menus of the platform write a shortcut: ⇧⌘S on macOS, Ctrl+Shift+S elsewhere.
@@ -355,6 +367,8 @@ namespace Zametek.View.ProjectPlan
                 >= Key.D0 and <= Key.D9 => ((int)(key - Key.D0)).ToString(CultureInfo.InvariantCulture),
                 Key.Enter => OperatingSystem.IsMacOS() ? "↩" : "Enter",
                 Key.Back => "⌫",
+                Key.Add => "+",
+                Key.Subtract => "-",
                 Key.Tab => OperatingSystem.IsMacOS() ? "⇥" : "Tab",
                 Key.PageDown => "PgDn",
                 Key.PageUp => "PgUp",

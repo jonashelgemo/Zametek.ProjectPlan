@@ -224,6 +224,9 @@ namespace Zametek.ViewModel.ProjectPlan
         // this is a value that nothing reads.
         public virtual bool AutoSave { get; set; }
 
+        // The desktop keeps the size in its settings file. The other hosts keep it while they run.
+        public virtual double FontSize { get; set; } = AppSettingsModel.DefaultFontSize;
+
         // Only the desktop takes agents, and it keeps the setting in its settings file. For the other hosts this is a
         // value that nothing reads.
         public virtual bool AllowAgentConnections { get; set; }

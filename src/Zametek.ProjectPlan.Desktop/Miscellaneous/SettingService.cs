@@ -303,6 +303,22 @@ namespace Zametek.ProjectPlan.Desktop
             }
         }
 
+        public override double FontSize
+        {
+            get
+            {
+                return m_AppSettingsModel.FontSize;
+            }
+            set
+            {
+                lock (m_Lock)
+                {
+                    m_AppSettingsModel = m_AppSettingsModel with { FontSize = value };
+                    SaveSettings();
+                }
+            }
+        }
+
         public override bool AllowAgentConnections
         {
             get

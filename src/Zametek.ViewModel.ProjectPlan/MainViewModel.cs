@@ -209,6 +209,9 @@ namespace Zametek.ViewModel.ProjectPlan
             ToggleAutoCompileCommand = ReactiveCommand.Create(ToggleAutoCompile);
             ToggleKeepRecoveryCopyCommand = ReactiveCommand.Create(ToggleKeepRecoveryCopy);
             ToggleAutoSaveCommand = ReactiveCommand.Create(ToggleAutoSave);
+            IncreaseFontSizeCommand = ReactiveCommand.Create(() => { FontSize++; });
+            DecreaseFontSizeCommand = ReactiveCommand.Create(() => { FontSize--; });
+            ResetFontSizeCommand = ReactiveCommand.Create(() => { FontSize = AppSettingsModel.DefaultFontSize; });
             ToggleAllowAgentConnectionsCommand = ReactiveCommand.Create(ToggleAllowAgentConnections);
             TransitiveReductionCommand = ReactiveCommand.CreateFromTask(RunTransitiveReductionAsync);
             SyncTodayCommand = ReactiveCommand.Create(SyncToday);
@@ -933,6 +936,21 @@ namespace Zametek.ViewModel.ProjectPlan
         }
 
         // The setting is the value. AutoSaver saves while it is on.
+        // The setting is the value. The main view applies it to the theme.
+        public double FontSize
+        {
+            get => Math.Clamp(m_SettingService.FontSize, AppSettingsModel.MinFontSize, AppSettingsModel.MaxFontSize);
+            set
+            {
+                value = Math.Clamp(value, AppSettingsModel.MinFontSize, AppSettingsModel.MaxFontSize);
+                if (FontSize != value)
+                {
+                    m_SettingService.FontSize = value;
+                    this.RaisePropertyChanged();
+                }
+            }
+        }
+
         public bool AutoSave
         {
             get => m_SettingService.AutoSave;
@@ -1028,6 +1046,12 @@ namespace Zametek.ViewModel.ProjectPlan
         public ICommand ToggleKeepRecoveryCopyCommand { get; }
 
         public ICommand ToggleAutoSaveCommand { get; }
+
+        public ICommand IncreaseFontSizeCommand { get; }
+
+        public ICommand DecreaseFontSizeCommand { get; }
+
+        public ICommand ResetFontSizeCommand { get; }
 
         public ICommand ToggleAllowAgentConnectionsCommand { get; }
 

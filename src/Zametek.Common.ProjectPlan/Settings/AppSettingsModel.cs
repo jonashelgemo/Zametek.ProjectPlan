@@ -41,6 +41,15 @@
         // on, and a settings file from before this setting has no word of it.
         public bool AutoSave { get; init; } = false;
 
+        // The size of the text, in pixels. A settings file from before this setting has the size of the theme.
+        public double FontSize { get; init; } = DefaultFontSize;
+
+        public const double DefaultFontSize = 13;
+
+        public const double MinFontSize = 10;
+
+        public const double MaxFontSize = 24;
+
         // Whether the application takes agents (MCP) on its socket, so that an agent can work with the open plan. It is
         // off until the user turns it on, and a settings file from before this setting has no word of it.
         public bool AllowAgentConnections { get; init; } = false;

@@ -31,6 +31,8 @@ namespace Zametek.Data.ProjectPlan.v0_6_1
 
         public bool AutoSave { get; init; } = false;
 
+        public double FontSize { get; init; } = 13;
+
         public bool AllowAgentConnections { get; init; } = false;
     }
 }

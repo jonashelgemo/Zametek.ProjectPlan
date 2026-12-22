@@ -131,5 +131,25 @@ namespace Zametek.Data.ProjectPlan.Tests
             mapper.FromV0_6_1ToCurrent(stored).AutoSave.ShouldBeFalse();
             mapper.FromV0_6_0ToCurrent(new v0_6_0.AppSettingsModel()).AutoSave.ShouldBeFalse();
         }
+
+        // The text size came after v0.6.1 was released, as a member with a default: the size of the theme.
+        [Fact]
+        public void VersionMapper_Given_ATextSize_When_RoundTrippedThrough_v0_6_1_Then_ItStays()
+        {
+            var mapper = new VersionMapper();
+            var current = new AppSettingsModel { Version = Versions.v0_6_1, FontSize = 17 };
+
+            mapper.FromV0_6_1ToCurrent(mapper.FromCurrentToV0_6_1(current)).FontSize.ShouldBe(17);
+        }
+
+        [Fact]
+        public void VersionMapper_Given_ASettingsFileFromBeforeTheTextSize_Then_ItHasTheDefaultSize()
+        {
+            var mapper = new VersionMapper();
+            v0_6_1.AppSettingsModel stored = Newtonsoft.Json.JsonConvert.DeserializeObject<v0_6_1.AppSettingsModel>(@"{ ""SelectedTheme"": ""Dark"" }")!;
+
+            mapper.FromV0_6_1ToCurrent(stored).FontSize.ShouldBe(AppSettingsModel.DefaultFontSize);
+            mapper.FromV0_6_0ToCurrent(new v0_6_0.AppSettingsModel()).FontSize.ShouldBe(AppSettingsModel.DefaultFontSize);
+        }
     }
 }

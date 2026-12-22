@@ -24,11 +24,11 @@
 	<StyleInclude Source="avares://Xaml.Behaviors.Interactions.DragAndDrop.DataGrid/Styles.axaml" />
 
 	<Style Selector="TextBox">
-		<Setter Property="FontSize" Value="13"/>
+		<Setter Property="FontSize" Value="{DynamicResource DefaultFontSize}"/>
 	</Style>
 
 	<Style Selector="MenuItem">
-		<Setter Property="FontSize" Value="13"/>
+		<Setter Property="FontSize" Value="{DynamicResource DefaultFontSize}"/>
 	</Style>
 
 	<Style Selector="ComboBox">

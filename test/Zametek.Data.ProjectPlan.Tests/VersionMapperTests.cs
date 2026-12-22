@@ -683,6 +683,7 @@ namespace Zametek.Data.ProjectPlan.Tests
                 CompilationTimeoutMilliseconds = defaults.CompilationTimeoutMilliseconds,
                 KeepRecoveryCopy = defaults.KeepRecoveryCopy,
                 AutoSave = defaults.AutoSave,
+                FontSize = defaults.FontSize,
                 AllowAgentConnections = defaults.AllowAgentConnections,
             };
 

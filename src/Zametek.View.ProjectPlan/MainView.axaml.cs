@@ -21,6 +21,7 @@ namespace Zametek.View.ProjectPlan
     {
         private IDisposable? m_UpdateCursorSub;
         private IDisposable? m_UpdateThemeSub;
+        private IDisposable? m_FontSizeSub;
         private IDisposable? m_CompilationErrorSub;
         private IDisposable? m_ProjectStartSub;
         private IDisposable? m_TodaySub;
@@ -102,6 +103,7 @@ namespace Zametek.View.ProjectPlan
                 // previous subscriptions, so release them before resubscribing.
                 m_UpdateCursorSub?.Dispose();
                 m_UpdateThemeSub?.Dispose();
+                m_FontSizeSub?.Dispose();
                 m_CompilationErrorSub?.Dispose();
                 m_ProjectStartSub?.Dispose();
                 m_TodaySub?.Dispose();
@@ -133,6 +135,10 @@ namespace Zametek.View.ProjectPlan
                     .ObserveOn(RxSchedulers.MainThreadScheduler)
                     .Subscribe(UpdateTheme);
 
+                m_FontSizeSub = m_ViewModel.WhenAnyValue(main => main.FontSize)
+                    .ObserveOn(RxSchedulers.MainThreadScheduler)
+                    .Subscribe(size => { if (Application.Current is Application app) FontSizes.Apply(app, size); });
+
                 m_CompilationErrorSub = m_ViewModel.WhenAnyValue(main => main.HasCompilationErrors)
                     .ObserveOn(RxSchedulers.MainThreadScheduler)
                     .Subscribe(ShowCompilationError);
@@ -159,6 +165,7 @@ namespace Zametek.View.ProjectPlan
         {
             m_UpdateCursorSub?.Dispose();
             m_UpdateThemeSub?.Dispose();
+            m_FontSizeSub?.Dispose();
             m_CompilationErrorSub?.Dispose();
             m_ProjectStartSub?.Dispose();
             m_TodaySub?.Dispose();

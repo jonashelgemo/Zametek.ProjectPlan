@@ -47,6 +47,9 @@ namespace Zametek.Contract.ProjectPlan
         // Whether the application saves a project that has a file after each edit.
         bool AutoSave { get; set; }
 
+        // The size of the text, in pixels.
+        double FontSize { get; set; }
+
         // Whether the application takes agents (MCP) on its socket. Off by default.
         bool AllowAgentConnections { get; set; }
 

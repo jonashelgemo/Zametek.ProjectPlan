@@ -1076,5 +1076,32 @@ namespace Zametek.Resource.ProjectPlan {
                 return ResourceManager.GetString("Menu_AutoSave", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Larger Text.
+        /// </summary>
+        public static string Menu_IncreaseFontSize {
+            get {
+                return ResourceManager.GetString("Menu_IncreaseFontSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Smaller Text.
+        /// </summary>
+        public static string Menu_DecreaseFontSize {
+            get {
+                return ResourceManager.GetString("Menu_DecreaseFontSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Default Text Size.
+        /// </summary>
+        public static string Menu_ResetFontSize {
+            get {
+                return ResourceManager.GetString("Menu_ResetFontSize", resourceCulture);
+            }
+        }
     }
 }

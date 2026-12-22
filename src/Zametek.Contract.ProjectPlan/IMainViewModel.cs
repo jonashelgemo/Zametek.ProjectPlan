@@ -62,6 +62,9 @@ namespace Zametek.Contract.ProjectPlan
 
         bool AutoSave { get; set; }
 
+        // The size of the text, in pixels, within the limits of AppSettingsModel.
+        double FontSize { get; set; }
+
         // Whether the application takes agents (MCP) on its socket. The host listens while it is on.
         bool AllowAgentConnections { get; set; }
 
@@ -122,6 +125,12 @@ namespace Zametek.Contract.ProjectPlan
         ICommand ToggleKeepRecoveryCopyCommand { get; }
 
         ICommand ToggleAutoSaveCommand { get; }
+
+        ICommand IncreaseFontSizeCommand { get; }
+
+        ICommand DecreaseFontSizeCommand { get; }
+
+        ICommand ResetFontSizeCommand { get; }
 
         ICommand ToggleAllowAgentConnectionsCommand { get; }
 

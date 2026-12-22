@@ -456,4 +456,13 @@
   <data name="Menu_AutoSave" xml:space="preserve">
     <value>Save Automatically</value>
   </data>
+  <data name="Menu_IncreaseFontSize" xml:space="preserve">
+    <value>Larger Text</value>
+  </data>
+  <data name="Menu_DecreaseFontSize" xml:space="preserve">
+    <value>Smaller Text</value>
+  </data>
+  <data name="Menu_ResetFontSize" xml:space="preserve">
+    <value>Default Text Size</value>
+  </data>
 </root>

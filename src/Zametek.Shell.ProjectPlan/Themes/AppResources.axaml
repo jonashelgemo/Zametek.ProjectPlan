@@ -13,6 +13,9 @@
 
 	<sys:Double x:Key="TextBlockFontSize">13</sys:Double>
 
+	<!-- Small labels, such as the hints of the palette. FontSizes scales each size here with the setting FontSize. -->
+	<sys:Double x:Key="SmallFontSize">11</sys:Double>
+
 	<sys:Double x:Key="ListBoxItemCheckFontSize">13</sys:Double>
 
 	<sys:Double x:Key="ButtonDefaultFontSize">13</sys:Double>

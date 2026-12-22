@@ -34,7 +34,7 @@
 		</Style>
 		<Style Selector="TextBlock.hint">
 			<Setter Property="Foreground" Value="{DynamicResource SemiColorText3}" />
-			<Setter Property="FontSize" Value="11" />
+			<Setter Property="FontSize" Value="{DynamicResource SmallFontSize}" />
 		</Style>
 
 		<!-- The summary of the plan in the header: a muted name before each value. -->
@@ -51,7 +51,7 @@
 		<Style Selector="TextBlock.change">
 			<Setter Property="VerticalAlignment" Value="Center" />
 			<Setter Property="Margin" Value="5,0,0,0" />
-			<Setter Property="FontSize" Value="11" />
+			<Setter Property="FontSize" Value="{DynamicResource SmallFontSize}" />
 		</Style>
 		<Style Selector="TextBlock.change.worse">
 			<Setter Property="Foreground" Value="{DynamicResource SemiColorDanger}" />
@@ -275,6 +275,15 @@
 										</MenuItem>
 									</MenuItem>
 									<Separator />
+									<MenuItem Name="IncreaseFontSizeMenuItem"
+											  Header="{x:Static resources:Menus.Menu_IncreaseFontSize}"
+											  Command="{Binding Path=IncreaseFontSizeCommand, Mode=OneWay}" />
+									<MenuItem Name="DecreaseFontSizeMenuItem"
+											  Header="{x:Static resources:Menus.Menu_DecreaseFontSize}"
+											  Command="{Binding Path=DecreaseFontSizeCommand, Mode=OneWay}" />
+									<MenuItem Name="ResetFontSizeMenuItem"
+											  Header="{x:Static resources:Menus.Menu_ResetFontSize}"
+											  Command="{Binding Path=ResetFontSizeCommand, Mode=OneWay}" />
 									<MenuItem Header="{x:Static resources:Menus.Menu_Themes}">
 										<MenuItem Header="{x:Static resources:Themes.Theme_Default}"
 												  IsChecked="{Binding Path=SelectedTheme, Converter={x:Static local:StringConverters.IsMatch}, ConverterParameter={x:Static resources:Themes.Theme_Default}, Mode=OneWay}"
