@@ -29,6 +29,22 @@ The other documentation is in the [`docs`](docs) folder:
 - [TODO](docs/TODO.md): This document is the list of the technical work that the maintainers will do. The file is in the repository, and thus it changes with the code.
 - [Glossary](docs/GLOSSARY.md): This document explains the terms of the project and the rules for the language of the documentation.
 
+## Install from source on macOS
+
+The command that follows builds the app bundle `projectplan.net.app` for the architecture of the Mac, and copies it to `/Applications`. Finder, Spotlight, Launchpad and launchers such as Alfred then find it. Run the command again to install a new build.
+
+```
+devenv shell -- make install-macos
+```
+
+The file `devenv.nix` gives the .NET SDK that `global.json` asks for. If the SDK is installed on the computer, `make install-macos` is sufficient. [Build from source](docs/BUILDING.md) explains the targets of the makefile.
+
+## Notes for coding agents
+
+- Get the .NET SDK from the development shell: `devenv shell -- dotnet build`, `devenv shell -- dotnet test`. Do not install .NET globally.
+- To install the desktop application on macOS, run `devenv shell -- make install-macos`. The command does not start the application.
+- Do not start the desktop application to look at a change. Its window takes the focus from the work of the user. Render it headless: the tests in `test/Zametek.View.ProjectPlan.Tests` operate the main window in a headless Avalonia session with Skia (`ApplicationFixture`), and `Window.CaptureRenderedFrame()` gives an image that you can save as a PNG file. Start the application only when the user asks for it.
+
 ## Attributions
 
 All documentation in this repository is written loosely following [ASD-STE100 Simplified Technical English Issue 9](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf).
