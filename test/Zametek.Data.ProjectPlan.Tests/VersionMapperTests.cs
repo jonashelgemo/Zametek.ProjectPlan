@@ -684,6 +684,7 @@ namespace Zametek.Data.ProjectPlan.Tests
                 KeepRecoveryCopy = defaults.KeepRecoveryCopy,
                 AutoSave = defaults.AutoSave,
                 FontSize = defaults.FontSize,
+                Locale = defaults.Locale,
                 AllowAgentConnections = defaults.AllowAgentConnections,
             };
 

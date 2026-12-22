@@ -303,6 +303,22 @@ namespace Zametek.ProjectPlan.Desktop
             }
         }
 
+        public override string Locale
+        {
+            get
+            {
+                return m_AppSettingsModel.Locale;
+            }
+            set
+            {
+                lock (m_Lock)
+                {
+                    m_AppSettingsModel = m_AppSettingsModel with { Locale = value ?? string.Empty };
+                    SaveSettings();
+                }
+            }
+        }
+
         public override double FontSize
         {
             get

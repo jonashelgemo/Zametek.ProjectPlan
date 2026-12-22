@@ -16,11 +16,6 @@ namespace Zametek.ViewModel.ProjectPlan
         private readonly Lock m_Lock;
         private readonly TimeProvider m_TimeProvider;
 
-        private static readonly string s_DateFormat = DateTimeFormatInfo.CurrentInfo.ShortDatePattern;
-
-        private static readonly string s_DateTimeFormat = $@"{s_DateFormat} {DateTimeFormatInfo.CurrentInfo.LongTimePattern}";
-
-        private static readonly string s_DateTimeOffsetFormat = s_DateTimeFormat + (DateTimeFormatInfo.CurrentInfo.LongTimePattern.Contains('z') ? string.Empty : " zzz");
 
         private static readonly HolidayModel s_WeekendCalendarEvent = new()
         {
@@ -77,11 +72,12 @@ namespace Zametek.ViewModel.ProjectPlan
 
         #region Properties
 
-        public static string DateFormat => s_DateFormat;
+        // The formats follow the current culture, which the setting Locale can change while the application runs.
+        public static string DateFormat => DateTimeFormatInfo.CurrentInfo.ShortDatePattern;
 
-        public static string DateTimeFormat => s_DateTimeFormat;
+        public static string DateTimeFormat => $@"{DateFormat} {DateTimeFormatInfo.CurrentInfo.LongTimePattern}";
 
-        public static string DateTimeOffsetFormat => s_DateTimeOffsetFormat;
+        public static string DateTimeOffsetFormat => DateTimeFormat + (DateTimeFormatInfo.CurrentInfo.LongTimePattern.Contains('z') ? string.Empty : " zzz");
 
         public List<HolidayModel> NonWorkingDayCalendarEvents => [.. m_CustomCalendarNonWorkingCalendarEvents];
 

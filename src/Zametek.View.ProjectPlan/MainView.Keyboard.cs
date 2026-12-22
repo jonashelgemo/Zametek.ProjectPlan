@@ -184,6 +184,7 @@ namespace Zametek.View.ProjectPlan
             Add(string.Empty, main.IncreaseFontSizeCommand, Key.Add, commandShift);
             Add(Menus.Menu_DecreaseFontSize, main.DecreaseFontSizeCommand, Key.Subtract, command);
             Add(Menus.Menu_ResetFontSize, main.ResetFontSizeCommand, Key.D0, command);
+            commands.Add(new AppCommand(Labels.Label_ChangeLocale, () => OpenLocalePicker(main)));
             Add(Menus.Menu_SaveLayout, main.SaveLayoutCommand, Key.L, command);
             Add(Menus.Menu_ResetLayout, main.ResetLayoutCommand);
             Add(Menus.Menu_KeepRecoveryCopy, main.ToggleKeepRecoveryCopyCommand);
@@ -263,6 +264,33 @@ namespace Zametek.View.ProjectPlan
                 workspace.SelectedPage = page;
             }
             FocusPage();
+        }
+
+        // Each region of .NET, with today and a number as it writes them, so that the user sees the format they choose.
+        private void OpenLocalePicker(IMainViewModel main)
+        {
+            QuickPickItem Item(string title, CultureInfo culture, string name)
+            {
+                var item = new QuickPickItem(title, $@"{culture.Name} · {Locales.Sample(culture)}", _ => main.Locale = name)
+                {
+                    IsChecked = string.Equals(main.Locale, name, StringComparison.OrdinalIgnoreCase),
+                };
+                return item;
+            }
+
+            List<QuickPickItem> items = [Item(Labels.Label_LocaleSystem, Locales.System, string.Empty)];
+            items.AddRange(CultureInfo.GetCultures(CultureTypes.SpecificCultures)
+                .OrderBy(x => x.EnglishName, StringComparer.CurrentCulture)
+                .Select(x => Item(x.EnglishName, x, x.Name)));
+            QuickPick.Open(string.Empty, Labels.Label_LocaleWatermark, Labels.Label_LocaleHint, items, stayOpen: false);
+        }
+
+        private void LocaleMenuItem_Click(object? sender, RoutedEventArgs e)
+        {
+            if (m_ViewModel is not null)
+            {
+                OpenLocalePicker(m_ViewModel);
+            }
         }
 
         // A hidden sidebar cannot keep the keyboard, so the page takes it.

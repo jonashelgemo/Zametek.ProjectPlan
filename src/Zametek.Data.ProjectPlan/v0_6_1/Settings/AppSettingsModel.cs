@@ -33,6 +33,8 @@ namespace Zametek.Data.ProjectPlan.v0_6_1
 
         public double FontSize { get; init; } = 13;
 
+        public string Locale { get; init; } = string.Empty;
+
         public bool AllowAgentConnections { get; init; } = false;
     }
 }

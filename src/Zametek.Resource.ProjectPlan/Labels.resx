@@ -1104,4 +1104,16 @@
   <data name="Label_DeleteManyQuestion" xml:space="preserve">
     <value>Delete {0} {1}?</value>
   </data>
+  <data name="Label_ChangeLocale" xml:space="preserve">
+    <value>Change the format of dates and numbers</value>
+  </data>
+  <data name="Label_LocaleSystem" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Label_LocaleWatermark" xml:space="preserve">
+    <value>Type a region or a language</value>
+  </data>
+  <data name="Label_LocaleHint" xml:space="preserve">
+    <value>↩ choose · Esc close · The text stays English</value>
+  </data>
 </root>

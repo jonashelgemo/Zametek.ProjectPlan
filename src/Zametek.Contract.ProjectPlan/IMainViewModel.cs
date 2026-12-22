@@ -65,6 +65,9 @@ namespace Zametek.Contract.ProjectPlan
         // The size of the text, in pixels, within the limits of AppSettingsModel.
         double FontSize { get; set; }
 
+        // The name of the culture that formats the dates and the numbers. Empty for the culture of the system.
+        string Locale { get; set; }
+
         // Whether the application takes agents (MCP) on its socket. The host listens while it is on.
         bool AllowAgentConnections { get; set; }
 

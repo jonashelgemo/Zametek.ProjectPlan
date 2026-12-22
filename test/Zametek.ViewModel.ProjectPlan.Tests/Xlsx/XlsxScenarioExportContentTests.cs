@@ -215,7 +215,8 @@ namespace Zametek.ViewModel.ProjectPlan.Tests
             activities.Cell(2, column)!.ShouldSatisfyAllConditions(
                 x => x.Kind.ShouldBe(XlsxCellKind.Date),
                 x => x.Number.ShouldBe(start),
-                x => x.FormatCode.ShouldBe(DateTimeCalculator.DateFormat));
+                // The export runs in the culture of XlsxSampleExport, and the format of the short date follows the culture.
+                x => x.FormatCode.ShouldBe(System.Globalization.CultureInfo.GetCultureInfo(XlsxSampleExport.Culture).DateTimeFormat.ShortDatePattern));
 
             // The times of a sheet of trackers are the dates of the days, and the first is the day that the plan starts.
             XlsxSheet tracker = Sheet(book, Resource.ProjectPlan.Reporting.Reporting_WorksheetActivityTracker);

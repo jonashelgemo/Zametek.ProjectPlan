@@ -284,6 +284,8 @@
 									<MenuItem Name="ResetFontSizeMenuItem"
 											  Header="{x:Static resources:Menus.Menu_ResetFontSize}"
 											  Command="{Binding Path=ResetFontSizeCommand, Mode=OneWay}" />
+									<MenuItem Header="{x:Static resources:Menus.Menu_Locale}"
+											  Click="LocaleMenuItem_Click" />
 									<MenuItem Header="{x:Static resources:Menus.Menu_Themes}">
 										<MenuItem Header="{x:Static resources:Themes.Theme_Default}"
 												  IsChecked="{Binding Path=SelectedTheme, Converter={x:Static local:StringConverters.IsMatch}, ConverterParameter={x:Static resources:Themes.Theme_Default}, Mode=OneWay}"

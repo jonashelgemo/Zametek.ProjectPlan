@@ -465,4 +465,7 @@
   <data name="Menu_ResetFontSize" xml:space="preserve">
     <value>Default Text Size</value>
   </data>
+  <data name="Menu_Locale" xml:space="preserve">
+    <value>Format of Dates and Numbers…</value>
+  </data>
 </root>

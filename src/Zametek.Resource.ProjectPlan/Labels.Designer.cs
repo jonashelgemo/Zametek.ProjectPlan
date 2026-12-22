@@ -3021,5 +3021,41 @@ namespace Zametek.Resource.ProjectPlan {
                 return ResourceManager.GetString("Label_DeleteManyQuestion", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change the format of dates and numbers.
+        /// </summary>
+        public static string Label_ChangeLocale {
+            get {
+                return ResourceManager.GetString("Label_ChangeLocale", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to System.
+        /// </summary>
+        public static string Label_LocaleSystem {
+            get {
+                return ResourceManager.GetString("Label_LocaleSystem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Type a region or a language.
+        /// </summary>
+        public static string Label_LocaleWatermark {
+            get {
+                return ResourceManager.GetString("Label_LocaleWatermark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ↩ choose · Esc close · The text stays English.
+        /// </summary>
+        public static string Label_LocaleHint {
+            get {
+                return ResourceManager.GetString("Label_LocaleHint", resourceCulture);
+            }
+        }
     }
 }

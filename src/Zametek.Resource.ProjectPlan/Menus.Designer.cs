@@ -1103,5 +1103,14 @@ namespace Zametek.Resource.ProjectPlan {
                 return ResourceManager.GetString("Menu_ResetFontSize", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Format of Dates and Numbers….
+        /// </summary>
+        public static string Menu_Locale {
+            get {
+                return ResourceManager.GetString("Menu_Locale", resourceCulture);
+            }
+        }
     }
 }

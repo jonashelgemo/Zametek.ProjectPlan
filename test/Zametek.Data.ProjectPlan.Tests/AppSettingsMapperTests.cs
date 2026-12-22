@@ -132,6 +132,16 @@ namespace Zametek.Data.ProjectPlan.Tests
             mapper.FromV0_6_0ToCurrent(new v0_6_0.AppSettingsModel()).AutoSave.ShouldBeFalse();
         }
 
+        [Fact]
+        public void VersionMapper_Given_ALocale_When_RoundTrippedThrough_v0_6_1_Then_ItStays()
+        {
+            var mapper = new VersionMapper();
+            var current = new AppSettingsModel { Version = Versions.v0_6_1, Locale = @"nb-NO" };
+
+            mapper.FromV0_6_1ToCurrent(mapper.FromCurrentToV0_6_1(current)).Locale.ShouldBe(@"nb-NO");
+            mapper.FromV0_6_0ToCurrent(new v0_6_0.AppSettingsModel()).Locale.ShouldBeEmpty(@"a settings file from before the locale takes the culture of the system");
+        }
+
         // The text size came after v0.6.1 was released, as a member with a default: the size of the theme.
         [Fact]
         public void VersionMapper_Given_ATextSize_When_RoundTrippedThrough_v0_6_1_Then_ItStays()

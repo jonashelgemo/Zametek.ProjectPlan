@@ -22,6 +22,7 @@ namespace Zametek.View.ProjectPlan
         private IDisposable? m_UpdateCursorSub;
         private IDisposable? m_UpdateThemeSub;
         private IDisposable? m_FontSizeSub;
+        private IDisposable? m_LocaleSub;
         private IDisposable? m_CompilationErrorSub;
         private IDisposable? m_ProjectStartSub;
         private IDisposable? m_TodaySub;
@@ -104,6 +105,7 @@ namespace Zametek.View.ProjectPlan
                 m_UpdateCursorSub?.Dispose();
                 m_UpdateThemeSub?.Dispose();
                 m_FontSizeSub?.Dispose();
+                m_LocaleSub?.Dispose();
                 m_CompilationErrorSub?.Dispose();
                 m_ProjectStartSub?.Dispose();
                 m_TodaySub?.Dispose();
@@ -139,6 +141,10 @@ namespace Zametek.View.ProjectPlan
                     .ObserveOn(RxSchedulers.MainThreadScheduler)
                     .Subscribe(size => { if (Application.Current is Application app) FontSizes.Apply(app, size); });
 
+                m_LocaleSub = m_ViewModel.WhenAnyValue(main => main.Locale)
+                    .ObserveOn(RxSchedulers.MainThreadScheduler)
+                    .Subscribe(ApplyLocale);
+
                 m_CompilationErrorSub = m_ViewModel.WhenAnyValue(main => main.HasCompilationErrors)
                     .ObserveOn(RxSchedulers.MainThreadScheduler)
                     .Subscribe(ShowCompilationError);
@@ -166,6 +172,7 @@ namespace Zametek.View.ProjectPlan
             m_UpdateCursorSub?.Dispose();
             m_UpdateThemeSub?.Dispose();
             m_FontSizeSub?.Dispose();
+            m_LocaleSub?.Dispose();
             m_CompilationErrorSub?.Dispose();
             m_ProjectStartSub?.Dispose();
             m_TodaySub?.Dispose();
@@ -190,6 +197,22 @@ namespace Zametek.View.ProjectPlan
             if (m_ViewModel is not null && PickedDay(TodayPicker, m_ViewModel.Today) is DateTimeOffset date)
             {
                 m_ViewModel.Today = date;
+            }
+        }
+
+        // The pickers write their dates again in the new format. Other dates take it when the plan changes next.
+        private void ApplyLocale(string name)
+        {
+            Locales.Apply(name);
+            if (m_ViewModel is null)
+            {
+                return;
+            }
+            foreach ((CalendarDatePicker picker, DateTimeOffset date) in new[] { (ProjectStartPicker, m_ViewModel.ProjectStart), (TodayPicker, m_ViewModel.Today) })
+            {
+                m_PickerDates[picker] = date.Date;
+                picker.SelectedDate = null;
+                picker.SelectedDate = date.Date;
             }
         }
 

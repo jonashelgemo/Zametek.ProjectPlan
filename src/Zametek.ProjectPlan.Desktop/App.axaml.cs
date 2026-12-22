@@ -213,6 +213,9 @@ namespace Zametek.ProjectPlan.Desktop
                         ISettingService settingService = GetRequiredService<ISettingService>();
                         string selectedTheme = settingService.SelectedTheme;
 
+                        // Before the main view model makes a date into text.
+                        Locales.Apply(settingService.Locale);
+
                         IMainViewModel mainViewModel = GetRequiredService<IMainViewModel>();
 
                         DataContext = mainViewModel;

@@ -936,6 +936,21 @@ namespace Zametek.ViewModel.ProjectPlan
         }
 
         // The setting is the value. AutoSaver saves while it is on.
+        // The setting is the value. The main view applies it to the cultures of the threads.
+        public string Locale
+        {
+            get => m_SettingService.Locale;
+            set
+            {
+                value ??= string.Empty;
+                if (m_SettingService.Locale != value)
+                {
+                    m_SettingService.Locale = value;
+                    this.RaisePropertyChanged();
+                }
+            }
+        }
+
         // The setting is the value. The main view applies it to the theme.
         public double FontSize
         {

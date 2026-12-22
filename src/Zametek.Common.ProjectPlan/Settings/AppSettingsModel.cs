@@ -46,6 +46,10 @@
 
         public const double DefaultFontSize = 13;
 
+        // The name of the culture that formats the dates and the numbers, such as nb-NO. Empty for the culture of the
+        // system. It does not change the language of the text.
+        public string Locale { get; init; } = string.Empty;
+
         public const double MinFontSize = 10;
 
         public const double MaxFontSize = 24;
