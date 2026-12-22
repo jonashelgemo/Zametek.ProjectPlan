@@ -1,10 +1,15 @@
-.PHONY: help clean build-desktop build-cli build-browser build publish-desktop publish-cli publish-browser run-browser publish hooks workloads format format-check lint lint-api test icons
+.PHONY: help clean build-desktop build-cli build-browser build publish-desktop publish-cli publish-browser run-browser publish hooks workloads format format-check lint lint-api test icons app-macos install-macos
 .DEFAULT_GOAL := help
 
 ARCH := x64
 OS := win
 CONFIGURATION := Release
 DOTNET := net10.0
+
+# The macOS bundle is for the architecture of this Mac, unless ARCH is on the command line.
+MAC_ARCH := $(if $(filter command line,$(origin ARCH)),$(ARCH),$(if $(filter arm64,$(shell uname -m)),arm64,x64))
+MAC_INSTALL_DIR := /Applications
+MAC_APP := src/Zametek.ProjectPlan.Desktop/bin/$(CONFIGURATION)/$(DOTNET)/osx-$(MAC_ARCH)/projectplan.net.app
 
 help:
 	@echo "ARCH=x64|x86|arm64"
@@ -76,3 +81,23 @@ icons: ## Make the icon files from pkg/icon/zpp.svg - needs ImageMagick with lib
 	cp src/Zametek.ProjectPlan.Desktop/Assets/zpp.ico src/Zametek.Resource.ProjectPlan/Icons/zpp.ico
 	cp src/Zametek.ProjectPlan.Desktop/Assets/zpp.ico pkg/Zametek.ProjectPlan.MsiPackager/zpp.ico
 	magick -background none pkg/icon/zpp.svg -resize 512x512 src/Zametek.ProjectPlan.Desktop/Assets/zpp.png
+
+app-macos: ## Make projectplan.net.app for macOS - needs macOS (iconutil, codesign) and ImageMagick with librsvg
+	dotnet publish --self-contained=true -c $(CONFIGURATION) --os osx --arch $(MAC_ARCH) src/Zametek.ProjectPlan.Desktop/Zametek.ProjectPlan.Desktop.csproj --output obj/macos/publish-$(MAC_ARCH)/
+	rm -rf "$(MAC_APP)" obj/macos/zpp.iconset
+	mkdir -p "$(MAC_APP)/Contents/MacOS" "$(MAC_APP)/Contents/Resources" obj/macos/zpp.iconset
+	cp -R obj/macos/publish-$(MAC_ARCH)/. "$(MAC_APP)/Contents/MacOS/"
+	sed "s/@VERSION@/$$(dotnet msbuild src/Zametek.ProjectPlan.Desktop/Zametek.ProjectPlan.Desktop.csproj -getProperty:VersionPrefix)/" pkg/macos/Info.plist > "$(MAC_APP)/Contents/Info.plist"
+	for size in 16 32 128 256 512; do \
+		magick -background none pkg/icon/zpp.svg -resize $${size}x$${size} PNG32:obj/macos/zpp.iconset/icon_$${size}x$${size}.png; \
+		magick -background none pkg/icon/zpp.svg -resize $$(($${size} * 2))x$$(($${size} * 2)) PNG32:obj/macos/zpp.iconset/icon_$${size}x$${size}@2x.png; \
+	done
+	iconutil -c icns -o "$(MAC_APP)/Contents/Resources/zpp.icns" obj/macos/zpp.iconset
+	codesign --force --deep --sign - "$(MAC_APP)"
+	@echo "$(MAC_APP)"
+
+install-macos: app-macos ## Copy projectplan.net.app to /Applications (MAC_INSTALL_DIR), where Finder, Spotlight, Alfred and Launchpad find it
+	rm -rf "$(MAC_INSTALL_DIR)/projectplan.net.app"
+	mkdir -p "$(MAC_INSTALL_DIR)"
+	cp -R "$(MAC_APP)" "$(MAC_INSTALL_DIR)/"
+	@echo "$(MAC_INSTALL_DIR)/projectplan.net.app"

@@ -220,6 +220,8 @@ The table that follows gives a list of the targets:
 | `lint` | This target makes a `Release` build of the projects in the filter file, to make sure that the source code compiles. |
 | `lint-api` | This target does a check of the API description `docs/openapi.yaml` with Spectral and the rules in `.spectral.yaml`, as the CI does. Node.js is necessary. |
 | `test` | This target starts all the test suites in `Release`. |
+| `app-macos` | This target makes the macOS app bundle `projectplan.net.app`, for the architecture of the Mac, unless `ARCH` is given. It writes the bundle to `src/Zametek.ProjectPlan.Desktop/bin/<configuration>/net10.0/osx-<arch>/`. It operates only on macOS (`iconutil` and `codesign`), and it needs ImageMagick with librsvg. The bundle has an ad hoc signature: it runs on the Mac that made it, but it is not for distribution. |
+| `install-macos` | This target makes the bundle and copies it to `/Applications`. Finder, Spotlight, Launchpad and launchers such as Alfred then find it. To copy it to another folder, give `MAC_INSTALL_DIR`, for example `MAC_INSTALL_DIR=~/Applications`. |
 | `icons` | This target makes the icon files of the application from `pkg/icon/zpp.svg`. ImageMagick with librsvg, and Ruby, are necessary. It does not make the images of the MSIX packages. |
 
 The `build` and `publish` targets are different from the standard SDK commands. They build for an OS and an architecture that you give. The variables `ARCH`, `OS` and `CONFIGURATION` set these values. You can change the variables on the command line. These are the values:
