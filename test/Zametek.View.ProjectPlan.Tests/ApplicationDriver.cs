@@ -44,6 +44,10 @@ namespace Zametek.View.ProjectPlan.Tests
 
         public IMainViewModel Main { get; }
 
+        public TestDialogService Dialogs => m_Dialogs;
+
+        public Window Window => m_Window;
+
         public ICoreViewModel Core { get; }
 
         public IProjectScenarioManagerViewModel Project { get; }

@@ -9,6 +9,8 @@ using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
 using System.Windows.Input;
+using Avalonia;
+using Splat;
 using Zametek.Contract.ProjectPlan;
 using Labels = Zametek.Resource.ProjectPlan.Labels;
 
@@ -27,7 +29,8 @@ namespace Zametek.View.ProjectPlan
             ICommand Edit,
             ICommand Duplicate,
             ICommand? Insert,
-            Func<object, int> IdOf);
+            Func<object, int> IdOf,
+            Func<object, string> NameOf);
 
         private const int c_AddWaitTicks = 60;
         private static readonly TimeSpan s_AddWaitTick = TimeSpan.FromMilliseconds(50);
@@ -38,22 +41,26 @@ namespace Zametek.View.ProjectPlan
                 Labels.Label_ItemActivity, Labels.Label_ItemsActivities,
                 x.AddManagedActivityCommand, x.RemoveManagedActivitiesCommand, x.EditManagedActivitiesCommand,
                 x.DuplicateManagedActivityCommand, x.InsertManagedActivityCommand,
-                item => ((IManagedActivityViewModel)item).Id),
+                item => ((IManagedActivityViewModel)item).Id,
+                item => ((IManagedActivityViewModel)item).Name ?? string.Empty),
             IResourceSettingsManagerViewModel x => new PageList(
                 Labels.Label_ItemResource, Labels.Label_ItemsResources,
                 x.AddManagedResourceCommand, x.RemoveManagedResourcesCommand, x.EditManagedResourcesCommand,
                 x.DuplicateManagedResourceCommand, null,
-                item => ((IManagedResourceViewModel)item).Id),
+                item => ((IManagedResourceViewModel)item).Id,
+                item => ((IManagedResourceViewModel)item).Name),
             IWorkStreamSettingsManagerViewModel x => new PageList(
                 Labels.Label_ItemWorkStream, Labels.Label_ItemsWorkStreams,
                 x.AddManagedWorkStreamCommand, x.RemoveManagedWorkStreamsCommand, x.EditManagedWorkStreamsCommand,
                 x.DuplicateManagedWorkStreamCommand, null,
-                item => ((IManagedWorkStreamViewModel)item).Id),
+                item => ((IManagedWorkStreamViewModel)item).Id,
+                item => ((IManagedWorkStreamViewModel)item).Name),
             IHolidaySettingsManagerViewModel x => new PageList(
                 Labels.Label_ItemHoliday, Labels.Label_ItemsHolidays,
                 x.AddManagedHolidayCommand, x.RemoveManagedHolidaysCommand, x.EditManagedHolidayCommand,
                 x.DuplicateManagedHolidayCommand, null,
-                item => ((IManagedHolidayViewModel)item).Id),
+                item => ((IManagedHolidayViewModel)item).Id,
+                item => ((IManagedHolidayViewModel)item).Name),
             _ => null,
         };
 
@@ -66,6 +73,42 @@ namespace Zametek.View.ProjectPlan
         private DataGrid? CurrentGrid() =>
             this.GetVisualDescendants().OfType<WorkspacePageView>().FirstOrDefault(x => x.IsEffectivelyVisible)?
                 .GetVisualDescendants().OfType<DataGrid>().FirstOrDefault(x => x.IsEffectivelyVisible);
+
+        // Delete or Backspace on the selected rows of a list asks, and then deletes them. The grid must have the keyboard,
+        // and no cell may be in an edit, so that Backspace in a cell still deletes text. Cmd+Backspace deletes at once.
+        private bool CanAskToDelete() =>
+            CurrentList() is PageList list
+            && list.Delete.CanExecute(null)
+            && !IsTyping()
+            && CurrentGrid() is DataGrid grid
+            && grid.SelectedItems.Count > 0
+            && TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is Visual focused
+            && (focused == grid || focused.FindAncestorOfType<DataGrid>() == grid);
+
+        private async void AskToDelete()
+        {
+            PageList? list = CurrentList();
+            DataGrid? grid = CurrentGrid();
+            List<object> rows = grid is null ? [] : [.. grid.SelectedItems.Cast<object>()];
+            if (list is null || grid is null || rows.Count == 0
+                || Locator.Current.GetService<IDialogService>() is not IDialogService dialogs)
+            {
+                return;
+            }
+            string NameOrId(object row) => list.NameOf(row) is { Length: > 0 } name ? $@"“{name}”" : $@"#{list.IdOf(row)}";
+            string question = rows.Count == 1
+                ? string.Format(CultureInfo.CurrentCulture, Labels.Label_DeleteOneQuestion, list.One, NameOrId(rows[0]))
+                : string.Format(CultureInfo.CurrentCulture, Labels.Label_DeleteManyQuestion, rows.Count, list.Many);
+            const int shown = 10;
+            string names = string.Join(Environment.NewLine, rows.Take(shown).Select(NameOrId))
+                + (rows.Count > shown ? $@"{Environment.NewLine}…" : string.Empty);
+
+            if (await dialogs.ShowConfirmationAsync(Labels.Label_DeleteTitle, question, names))
+            {
+                Execute(list.Delete, null);
+            }
+            grid.Focus();
+        }
 
         // Runs a command that adds a row to the list of the page. Then it selects the new row and starts the edit of
         // its name, so that the next key the user types names it.

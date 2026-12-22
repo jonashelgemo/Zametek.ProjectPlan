@@ -2994,5 +2994,32 @@ namespace Zametek.Resource.ProjectPlan {
                 return ResourceManager.GetString("Label_ToggleSidebar", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete.
+        /// </summary>
+        public static string Label_DeleteTitle {
+            get {
+                return ResourceManager.GetString("Label_DeleteTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete the {0} {1}?.
+        /// </summary>
+        public static string Label_DeleteOneQuestion {
+            get {
+                return ResourceManager.GetString("Label_DeleteOneQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete {0} {1}?.
+        /// </summary>
+        public static string Label_DeleteManyQuestion {
+            get {
+                return ResourceManager.GetString("Label_DeleteManyQuestion", resourceCulture);
+            }
+        }
     }
 }

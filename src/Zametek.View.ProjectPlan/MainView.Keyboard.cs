@@ -141,6 +141,8 @@ namespace Zametek.View.ProjectPlan
             commands.Add(new AppCommand(string.Empty, () => AddRow(CurrentList()!.Insert!), Key.Enter, commandShift, () => CurrentList()?.Insert is not null && canAdd()));
             commands.Add(new AppCommand(string.Empty, () => Execute(CurrentList()!.Delete, null), isMac ? Key.Back : Key.Delete, command, canChange));
             commands.Add(new AppCommand(string.Empty, () => Execute(CurrentList()!.Edit, null), Key.I, command, canChange));
+            commands.Add(new AppCommand(string.Empty, AskToDelete, Key.Delete, KeyModifiers.None, CanAskToDelete));
+            commands.Add(new AppCommand(string.Empty, AskToDelete, Key.Back, KeyModifiers.None, CanAskToDelete));
 
             if (Activities(workspaces) is IActivitiesManagerViewModel activities)
             {

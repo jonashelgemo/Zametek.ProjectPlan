@@ -82,7 +82,16 @@ namespace Zametek.View.ProjectPlan.Tests
 
         public Task<bool> ShowContextAsync(string title, string header, string message, object context, double height, double width) => Task.FromResult(true);
 
-        public Task<bool> ShowConfirmationAsync(string title, string header, string message) => Task.FromResult(true);
+        // The questions asked, and the answer to each. A test that changes the answer sets it back.
+        public List<string> Confirmations { get; } = [];
+
+        public bool ConfirmationAnswer { get; set; } = true;
+
+        public Task<bool> ShowConfirmationAsync(string title, string header, string message)
+        {
+            Confirmations.Add(header);
+            return Task.FromResult(ConfirmationAnswer);
+        }
 
         public Task<int> ShowChoiceAsync(string title, string header, string message, IReadOnlyList<string> choices) => Task.FromResult(-1);
 
