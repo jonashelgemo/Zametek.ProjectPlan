@@ -42,7 +42,7 @@ namespace Zametek.View.ProjectPlan.Tests
             {
                 DataGrid grid = await NameCellAsync(app, 0);
                 var activity = (IManagedActivityViewModel)grid.SelectedItem!;
-                string before = activity.Name;
+                string? before = activity.Name;
                 try
                 {
                     app.Window.KeyPressQwerty(PhysicalKey.Enter, RawInputModifiers.None);
@@ -80,6 +80,63 @@ namespace Zametek.View.ProjectPlan.Tests
                 await app.SettleAsync();
                 grid.SelectedIndex.ShouldBe(0);
                 grid.CurrentColumn.ShouldBe(column);
+            });
+
+        [Fact]
+        public Task Backspace_Given_AnEdit_Then_ItDeletesACharacterAndAsksNothing() =>
+            m_Fixture.RunAsync(async app =>
+            {
+                DataGrid grid = await NameCellAsync(app, 0);
+                var activity = (IManagedActivityViewModel)grid.SelectedItem!;
+                string? before = activity.Name;
+                int rows = app.Core.RawActivities.Count;
+                app.Dialogs.Confirmations.Clear();
+                try
+                {
+                    app.Window.KeyPressQwerty(PhysicalKey.Enter, RawInputModifiers.None);
+                    await app.UntilAsync(() => Focus(app).GetFocusedElement() is TextBox, @"the edit of the cell");
+                    app.Window.KeyTextInput(@"abc");
+
+                    app.Window.KeyPressQwerty(PhysicalKey.Backspace, RawInputModifiers.None);
+                    await app.SettleAsync();
+
+                    Focus(app).GetFocusedElement().ShouldBeOfType<TextBox>().Text.ShouldBe(@"ab");
+                    app.Dialogs.Confirmations.ShouldBeEmpty();
+                    app.Core.RawActivities.Count.ShouldBe(rows);
+                }
+                finally
+                {
+                    grid.CancelEdit();
+                    activity.Name = before;
+                    await app.SettleAsync();
+                }
+            });
+
+        [Theory]
+        [InlineData(0)]
+        [InlineData(1)]
+        public Task Enter_Given_ACell_Then_ItSelectsAllItsTextToTypeOverIt(int afterName) =>
+            m_Fixture.RunAsync(async app =>
+            {
+                DataGrid grid = await NameCellAsync(app, 0);
+                grid.CurrentColumn = grid.Columns.OrderBy(x => x.DisplayIndex).SkipWhile(x => !Equals(x.Tag, @"Name")).Skip(afterName).First();
+                grid.Focus();
+                await app.SettleAsync();
+                try
+                {
+                    app.Window.KeyPressQwerty(PhysicalKey.Enter, RawInputModifiers.None);
+                    await app.UntilAsync(() => Focus(app).GetFocusedElement() is TextBox, @"the edit of the cell");
+                    await app.SettleAsync();
+
+                    TextBox box = Focus(app).GetFocusedElement().ShouldBeOfType<TextBox>();
+                    box.Text.ShouldNotBeNullOrEmpty();
+                    box.SelectedText.ShouldBe(box.Text, @"all of it, so that what the user types replaces it");
+                }
+                finally
+                {
+                    grid.CancelEdit();
+                    await app.SettleAsync();
+                }
             });
     }
 }

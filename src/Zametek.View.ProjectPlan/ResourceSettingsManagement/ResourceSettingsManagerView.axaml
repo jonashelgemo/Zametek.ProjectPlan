@@ -300,7 +300,7 @@
           </DataGridTemplateColumn.CellTemplate>
           <DataGridTemplateColumn.CellEditingTemplate>
             <DataTemplate>
-              <TextBox Text="{Binding Path=Name, Mode=TwoWay}"
+              <TextBox Text="{Binding Path=Name, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
 									 VerticalAlignment="Center"
 									 Focusable="True"
 									 Margin="0"
@@ -846,7 +846,7 @@
           </DataGridTemplateColumn.CellTemplate>
           <DataGridTemplateColumn.CellEditingTemplate>
             <DataTemplate>
-              <TextBox Text="{Binding Path=Notes, Mode=TwoWay}"
+              <TextBox Text="{Binding Path=Notes, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
 									 VerticalAlignment="Center"
 									 Focusable="True"
 									 Margin="0"

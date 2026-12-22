@@ -177,35 +177,55 @@ namespace Zametek.View.ProjectPlan
         // that what the user types replaces it. A cell that cannot be edited does nothing.
         private static void StartEdit(DataGrid grid)
         {
-            void Prepare(object? sender, DataGridPreparingCellForEditEventArgs args)
-            {
-                grid.PreparingCellForEdit -= Prepare;
-                if ((args.EditingElement as TextBox ?? args.EditingElement.GetVisualDescendants().OfType<TextBox>().FirstOrDefault()) is TextBox box)
-                {
-                    Dispatcher.UIThread.Post(() =>
-                    {
-                        box.Focus();
-                        box.SelectAll();
-                    }, DispatcherPriority.Input);
-                }
-            }
-            grid.PreparingCellForEdit += Prepare;
             if (!grid.BeginEdit())
             {
-                grid.PreparingCellForEdit -= Prepare;
+                return;
             }
+
+            // The text box of the cell in its edit. A text cell has it before the next key, and a number box only makes it
+            // when it has its template: then it is looked for again once the grid has laid the cell out.
+            if (SelectEditor(grid))
+            {
+                return;
+            }
+            Dispatcher.UIThread.Post(() =>
+            {
+                if (!SelectEditor(grid))
+                {
+                    Dispatcher.UIThread.Post(() => SelectEditor(grid), DispatcherPriority.Loaded);
+                }
+            }, DispatcherPriority.Input);
         }
 
-        // The keys of the cells work when the grid of the page has the keyboard: on a cell, or in the edit of a cell.
+        private static bool SelectEditor(DataGrid grid)
+        {
+            // The grid gives the keyboard to the control of the cell in its edit: a text box, or a number box with a text box
+            // inside it.
+            TextBox? box = TopLevel.GetTopLevel(grid)?.FocusManager?.GetFocusedElement() is Visual focused
+                && focused.FindAncestorOfType<DataGrid>() == grid
+                    ? focused as TextBox ?? focused.GetVisualDescendants().OfType<TextBox>().FirstOrDefault(x => !x.Classes.Contains(@"displayOnly"))
+                    : null;
+
+            // A box that the grid has not yet put on the screen cannot take the keyboard: then a later try finds it.
+            if (box is null || !box.Focus())
+            {
+                return false;
+            }
+            box.SelectAll();
+            return true;
+        }
+
+        // The keys of the cells work in the grid that has the keyboard, on a cell or in the edit of a cell: a page can have
+        // more than one grid, as the timesheets of the effort have. A number box in an edit counts as an edit.
         private DataGrid? GridWithKeyboard(bool editing)
         {
-            if (CurrentGrid() is not DataGrid grid
-                || TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is not Visual focused
-                || (focused != grid && focused.FindAncestorOfType<DataGrid>() != grid))
+            if (TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is not Visual focused
+                || (focused as DataGrid ?? focused.FindAncestorOfType<DataGrid>()) is not DataGrid grid)
             {
                 return null;
             }
-            return (focused is TextBox) == editing ? grid : null;
+            bool isEditing = focused is TextBox or Ursa.Controls.NumericUpDown || focused.FindAncestorOfType<Ursa.Controls.NumericUpDown>() is not null;
+            return isEditing == editing ? grid : null;
         }
 
         // Enter on a cell starts its edit.
