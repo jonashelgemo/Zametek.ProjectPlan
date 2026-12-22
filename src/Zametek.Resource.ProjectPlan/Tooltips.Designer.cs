@@ -689,5 +689,23 @@ namespace Zametek.Resource.ProjectPlan {
                 return ResourceManager.GetString("ToolTip_SummaryChange", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show the activities in the order they start.
+        /// </summary>
+        public static string ToolTip_GanttTimeline {
+            get {
+                return ResourceManager.GetString("ToolTip_GanttTimeline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show the activities grouped by work stream, such as the layers of the components, in the order they start inside each group.
+        /// </summary>
+        public static string ToolTip_GanttByWorkStream {
+            get {
+                return ResourceManager.GetString("ToolTip_GanttByWorkStream", resourceCulture);
+            }
+        }
     }
 }

@@ -3057,5 +3057,32 @@ namespace Zametek.Resource.ProjectPlan {
                 return ResourceManager.GetString("Label_LocaleHint", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Timeline.
+        /// </summary>
+        public static string Label_GanttTimeline {
+            get {
+                return ResourceManager.GetString("Label_GanttTimeline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to By Work Stream.
+        /// </summary>
+        public static string Label_GanttByWorkStream {
+            get {
+                return ResourceManager.GetString("Label_GanttByWorkStream", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gantt Chart: Timeline or By Work Stream.
+        /// </summary>
+        public static string Label_ToggleGanttOrder {
+            get {
+                return ResourceManager.GetString("Label_ToggleGanttOrder", resourceCulture);
+            }
+        }
     }
 }

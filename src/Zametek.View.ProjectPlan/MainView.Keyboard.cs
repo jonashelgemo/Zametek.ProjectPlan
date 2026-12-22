@@ -153,6 +153,13 @@ namespace Zametek.View.ProjectPlan
                 commands.Add(new AppCommand(Menus.Menu_ResetEstimates, () => Execute(activities.ResetEstimatesCommand, null), IsAvailable: onActivities));
             }
 
+            if (workspaces.Workspaces.SelectMany(x => x.Pages).Select(x => x.Content).OfType<IGanttChartManagerViewModel>().FirstOrDefault() is IGanttChartManagerViewModel gantt)
+            {
+                commands.Add(new AppCommand(Labels.Label_ToggleGanttOrder, () => Execute(
+                    gantt.ChangeGroupByModeCommand,
+                    gantt.GroupByMode == GroupByMode.WorkStream ? GroupByMode.None : GroupByMode.WorkStream)));
+            }
+
             // The scenarios.
             commands.AddRange(ScenarioCommands(workspaces, command));
 

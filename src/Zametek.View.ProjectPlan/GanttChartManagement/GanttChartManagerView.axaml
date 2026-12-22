@@ -18,6 +18,28 @@
 
   <DockPanel Margin="7">
     <DockPanel>
+      <!-- The order of the bars: the timeline, or grouped by work stream. The other groupings stay in the menu. -->
+      <StackPanel DockPanel.Dock="Top"
+                  Orientation="Horizontal"
+                  Margin="0,0,0,7">
+        <RadioButton x:Name="GanttTimelineButton"
+                     Theme="{DynamicResource ButtonRadioButton}"
+                     GroupName="GanttOrder"
+                     Content="{x:Static resources:Labels.Label_GanttTimeline}"
+                     ToolTip.Tip="{x:Static resources:ToolTips.ToolTip_GanttTimeline}"
+                     IsChecked="{Binding Path=GroupByMode, Converter={StaticResource enumToBool}, ConverterParameter={x:Static common:GroupByMode.None}, Mode=OneWay}"
+                     Command="{Binding Path=ChangeGroupByModeCommand, Mode=OneWay}"
+                     CommandParameter="{x:Static common:GroupByMode.None}"/>
+        <RadioButton x:Name="GanttByWorkStreamButton"
+                     Theme="{DynamicResource ButtonRadioButton}"
+                     GroupName="GanttOrder"
+                     Content="{x:Static resources:Labels.Label_GanttByWorkStream}"
+                     ToolTip.Tip="{x:Static resources:ToolTips.ToolTip_GanttByWorkStream}"
+                     IsChecked="{Binding Path=GroupByMode, Converter={StaticResource enumToBool}, ConverterParameter={x:Static common:GroupByMode.WorkStream}, Mode=OneWay}"
+                     Command="{Binding Path=ChangeGroupByModeCommand, Mode=OneWay}"
+                     CommandParameter="{x:Static common:GroupByMode.WorkStream}"/>
+      </StackPanel>
+
       <DockPanel DockPanel.Dock="Bottom">
         <Label VerticalContentAlignment="Center"
 					   HorizontalContentAlignment="Left"

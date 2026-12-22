@@ -726,12 +726,14 @@ namespace Zametek.ViewModel.ProjectPlan
                         }
 
                         // Order the set according to display order, followed by the start times of the first activity for each work stream.
+                        // The chart draws the groups from the bottom up, so the order is reversed: the first work stream shows at the top,
+                        // as the first activity does on the timeline.
 
                         IList<(int WorkStreamId, IList<ScheduledActivityModel>)> orderedActivitiesByWorkStream = activitiesByWorkStream
-                            .OrderBy(x => workStreamLookup[x.Key].DisplayOrder)
-                            .ThenBy(x => x.Value.OrderBy(y => y.StartTime)
+                            .OrderByDescending(x => workStreamLookup[x.Key].DisplayOrder)
+                            .ThenByDescending(x => x.Value.OrderBy(y => y.StartTime)
                                 .FirstOrDefault()?.StartTime ?? 0)
-                            .ThenByDescending(x => x.Value.OrderBy(y => y.FinishTime)
+                            .ThenBy(x => x.Value.OrderBy(y => y.FinishTime)
                                 .LastOrDefault()?.FinishTime ?? 0)
                             .Select(x => (x.Key, x.Value))
                             .ToList();

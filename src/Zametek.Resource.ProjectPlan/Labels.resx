@@ -1116,4 +1116,13 @@
   <data name="Label_LocaleHint" xml:space="preserve">
     <value>↩ choose · Esc close · The text stays English</value>
   </data>
+  <data name="Label_GanttTimeline" xml:space="preserve">
+    <value>Timeline</value>
+  </data>
+  <data name="Label_GanttByWorkStream" xml:space="preserve">
+    <value>By Work Stream</value>
+  </data>
+  <data name="Label_ToggleGanttOrder" xml:space="preserve">
+    <value>Gantt Chart: Timeline or By Work Stream</value>
+  </data>
 </root>

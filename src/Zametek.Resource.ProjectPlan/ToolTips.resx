@@ -327,4 +327,10 @@
   <data name="ToolTip_SummaryChange" xml:space="preserve">
     <value>The change from the previous compilation</value>
   </data>
+  <data name="ToolTip_GanttTimeline" xml:space="preserve">
+    <value>Show the activities in the order they start</value>
+  </data>
+  <data name="ToolTip_GanttByWorkStream" xml:space="preserve">
+    <value>Show the activities grouped by work stream, such as the layers of the components, in the order they start inside each group</value>
+  </data>
 </root>
