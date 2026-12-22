@@ -665,6 +665,8 @@ An exception on a thread that is not the UI thread ends the process, and nothing
 
 **Auto save is a save.** With the setting `AutoSave` on (menu "Settings", off by default), [`AutoSaver`](../src/Zametek.ViewModel.ProjectPlan/Recovery/AutoSaver.cs) runs the command Save 2 seconds after the edits come to rest (`AutoSaver.Delay`). It hears `ProjectScenarioUpdateRevision` of the core and `ProjectHasChanges` and `IsBusy` of the main view model. It saves only a project whose title is bound to its file, and so it never asks for a name. A project with no file keeps only its recovery copy. Only the desktop starts it.
 
+**A change to the file from outside loads it again.** [`FileReloader`](../src/Zametek.ViewModel.ProjectPlan/Recovery/FileReloader.cs) watches the file of the open project. When another program writes it, such as an agent or `zpp`, it opens the file again 500 ms after the writes stop (`FileReloader.Delay`). The open asks first when the window has unsaved edits. Save and auto save write the file too: the reloader keeps a SHA-256 hash of the content that the application read or wrote last, and the same content is no change. It asks once for each new content. Only the desktop starts it.
+
 ## 15. Undo and redo
 
 [`UndoViewModel`](../src/Zametek.ViewModel.ProjectPlan/Undo/UndoViewModel.cs) keeps the history of the scenario on show. It keeps whole copies of the scenario, and no list of commands. Thus each kind of edit has an undo: the grids, the dialogs, the dates, the settings and the edits of agents.

@@ -227,6 +227,9 @@ namespace Zametek.ProjectPlan.Desktop
                         // Saves a project that has a file after each edit, while the setting is on.
                         GetRequiredService<AutoSaver>().Start();
 
+                        // Loads the project again when another program, such as an agent, changes its file.
+                        GetRequiredService<FileReloader>().Start();
+
                         // The host of the agents (MCP). It listens while the setting is on, and it removes its socket when
                         // the application ends.
                         AgentSocketHost agentHost = GetRequiredService<AgentSocketHost>();

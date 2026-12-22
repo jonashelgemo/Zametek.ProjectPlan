@@ -222,6 +222,9 @@ namespace Zametek.Shell.ProjectPlan
             s_Builder.RegisterType<AutoSaver>()
                 .AsSelf()
                 .SingleInstance();
+            s_Builder.RegisterType<FileReloader>()
+                .AsSelf()
+                .SingleInstance();
             s_Builder.RegisterType<UndoViewModel>()
                 .As<IUndoViewModel>()
                 .As<UndoViewModel>()
